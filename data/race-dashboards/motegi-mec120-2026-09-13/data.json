@@ -1,0 +1,1914 @@
+{
+ "event": {
+  "name": "MEC120 Round 2 (Motegi Champion Cup Race Rd.4; 2026 MEC series Rd.2)",
+  "date": "2026-09-13",
+  "circuit": "Mobility Resort Motegi (Racing Course)",
+  "lengthM": 4801,
+  "start": "11:00'00 JST (sheet start time; started behind the safety car)",
+  "weather": "Rain/Cloudy",
+  "track": "Half Wet",
+  "raceDuration": "120 min",
+  "minPitRule": "Two pit stops with driver change, each at least 200 s (series rules 28-1, bulletin 2026-04); refuelling stops at least 200 s (28-2); first mandatory change allowed after 4 laps completed (from lap 5), must be completed by 10 min before the end; pit-stop time is measured between the pit-lane speed-limit start and end lines; pit-lane limit 60 km/h (briefing); short stops get a penalty stop (28-3)"
+ },
+ "results": [
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 1,
+   "no": 2,
+   "team": "TMR v.Granz",
+   "laps": 52,
+   "total": "2:02'10.691",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "萬雲 恒明",
+     6,
+     "2'20.326"
+    ],
+    [
+     "阪口 良平",
+     24,
+     "2'03.425"
+    ],
+    [
+     "迫 隆眞",
+     22,
+     "2'02.900"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7330.691,
+   "avgLapSec_derived": 140.975
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 2,
+   "no": 23,
+   "team": "JAYLOCK M&M v.G",
+   "laps": 52,
+   "total": "2:03'01.727",
+   "gap": "51.036",
+   "kmh": null,
+   "drivers": [
+    [
+     "DAISUKE",
+     9,
+     "2'18.292"
+    ],
+    [
+     "荒川 麟",
+     23,
+     "2'02.834"
+    ],
+    [
+     "呉 良亮",
+     20,
+     "2'02.639"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7381.727,
+   "avgLapSec_derived": 141.956
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 3,
+   "no": 31,
+   "team": "G-TECH",
+   "laps": 52,
+   "total": "2:03'14.150",
+   "gap": "1'03.459",
+   "kmh": null,
+   "drivers": [
+    [
+     "OOKA",
+     34,
+     "2'04.439"
+    ],
+    [
+     "徳升 広平",
+     18,
+     "2'01.509"
+    ]
+   ],
+   "note": "*4 30 s added to race result, fuel can carry-in (MEC unified rule 29-22 as printed) [ruling 13:07]",
+   "classified": true,
+   "totalSec": 7394.15,
+   "avgLapSec_derived": 142.195
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 4,
+   "no": 66,
+   "team": "KF MOTORSPORT vGranz",
+   "laps": 52,
+   "total": "2:03'34.217",
+   "gap": "1'23.526",
+   "kmh": null,
+   "drivers": [
+    [
+     "加納 康雅",
+     24,
+     "2'02.964"
+    ],
+    [
+     "小川 颯太",
+     10,
+     "2'02.458"
+    ],
+    [
+     "一條 拳吾",
+     18,
+     "2'02.240"
+    ]
+   ],
+   "note": "*3 48 s + 43 s (91 s total) added to race result, refuelling dwell time (MEC unified rule 29-2 as printed) [both ruled 12:53]",
+   "classified": true,
+   "totalSec": 7414.217,
+   "avgLapSec_derived": 142.581
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 5,
+   "no": 111,
+   "team": "NILZZ",
+   "laps": 52,
+   "total": "2:03'38.582",
+   "gap": "1'27.891",
+   "kmh": null,
+   "drivers": [
+    [
+     "Z.Falcon",
+     34,
+     "2'04.642"
+    ],
+    [
+     "兒島 弘訓",
+     18,
+     "2'02.813"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7418.582,
+   "avgLapSec_derived": 142.665
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 6,
+   "no": 22,
+   "team": "モノコレ",
+   "laps": 52,
+   "total": "2:03'51.749",
+   "gap": "1'41.058",
+   "kmh": null,
+   "drivers": [
+    [
+     "飯田 颯翔",
+     19,
+     "2'04.650"
+    ],
+    [
+     "本山 哲",
+     24,
+     "2'03.979"
+    ],
+    [
+     "阪 直純",
+     9,
+     "2'05.043"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7431.749,
+   "avgLapSec_derived": 142.918
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 7,
+   "no": 102,
+   "team": "アイフォア神戸v.Granz",
+   "laps": 51,
+   "total": "2:02'38.637",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "大原 学",
+     11,
+     "2'07.919"
+    ],
+    [
+     "富田 自然",
+     17,
+     "2'05.830"
+    ],
+    [
+     "甲野 将哉",
+     23,
+     "2'03.735"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7358.637,
+   "avgLapSec_derived": 144.287
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 8,
+   "no": 88,
+   "team": "金星工業たのしんじゃうv.Granz",
+   "laps": 51,
+   "total": "2:03'40.369",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "FUZZY",
+     30,
+     "2'10.243"
+    ],
+    [
+     "堤 優威",
+     21,
+     "2'03.659"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7420.369,
+   "avgLapSec_derived": 145.497
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": 9,
+   "no": 19,
+   "team": "SHINSEI with Kテック",
+   "laps": 51,
+   "total": "2:04'17.044",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "神頭 政志",
+     16,
+     "2'05.594"
+    ],
+    [
+     "神 晴也",
+     26,
+     "2'04.177"
+    ],
+    [
+     "片山 剛",
+     9,
+     "2'19.935"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7457.044,
+   "avgLapSec_derived": 146.217
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": null,
+   "no": 38,
+   "team": "AC MINDS v.Granz",
+   "laps": 43,
+   "total": "1:45'02.098",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "酒井 翔太",
+     25,
+     "2'03.066"
+    ],
+    [
+     "佐々木 孝太",
+     2,
+     "2'09.851"
+    ],
+    [
+     "坂田 元憲",
+     16,
+     "2'06.193"
+    ]
+   ],
+   "classified": false,
+   "totalSec": 6302.098,
+   "avgLapSec_derived": 146.56
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": null,
+   "no": 17,
+   "team": "アキランドv.G",
+   "laps": 8,
+   "total": "1:03'08.732",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "山本 龍司",
+     8,
+     "2'04.308"
+    ],
+    [
+     "藤原 優汰",
+     null,
+     null
+    ],
+    [
+     "斎藤 真紀雄",
+     null,
+     null
+    ]
+   ],
+   "classified": false,
+   "totalSec": 3788.732,
+   "avgLapSec_derived": 473.591
+  },
+  {
+   "cls": "v.Granz Pro-Ama",
+   "pos": null,
+   "no": 26,
+   "team": "TOUR TEE RACING v.G",
+   "laps": 0,
+   "total": null,
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "松井 厚憲",
+     null,
+     null
+    ],
+    [
+     "折目 遼",
+     null,
+     null
+    ],
+    [
+     "岡部 諒平",
+     null,
+     null
+    ]
+   ],
+   "note": "*1 drive-through penalty for spinning under the safety car (Intl Sporting Code App.H 2.10.10) [ruling 11:22]; not served because the car retired",
+   "classified": false,
+   "totalSec": null,
+   "avgLapSec_derived": null
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 1,
+   "no": 18,
+   "team": "オオハシ@ASLAN V.Granz",
+   "laps": 52,
+   "total": "2:02'50.355",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "大橋 孝行",
+     21,
+     "2'06.548"
+    ],
+    [
+     "太田 達也",
+     31,
+     "2'04.066"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7370.355,
+   "avgLapSec_derived": 141.738
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 2,
+   "no": 779,
+   "team": "SAKAE MOTORSPORTS v.Granz",
+   "laps": 52,
+   "total": "2:02'53.893",
+   "gap": "3.538",
+   "kmh": null,
+   "drivers": [
+    [
+     "瀬戸 惇吾",
+     34,
+     "2'03.780"
+    ],
+    [
+     "四倉 悠聖",
+     18,
+     "2'03.651"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7373.893,
+   "avgLapSec_derived": 141.806
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 3,
+   "no": 75,
+   "team": "ファイブコアジャパンv.Granz",
+   "laps": 52,
+   "total": "2:03'44.219",
+   "gap": "53.864",
+   "kmh": null,
+   "drivers": [
+    [
+     "金澤 力也",
+     39,
+     "2'02.205"
+    ],
+    [
+     "川村 克透",
+     13,
+     "2'05.742"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7424.219,
+   "avgLapSec_derived": 142.773
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 4,
+   "no": 27,
+   "team": "Zaki Racing v.Granz",
+   "laps": 52,
+   "total": "2:03'48.455",
+   "gap": "58.100",
+   "kmh": null,
+   "drivers": [
+    [
+     "西澤 嗣哲",
+     11,
+     "2'05.087"
+    ],
+    [
+     "上松 淳一",
+     17,
+     "2'05.999"
+    ],
+    [
+     "尾崎 俊介",
+     24,
+     "2'02.543"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7428.455,
+   "avgLapSec_derived": 142.855
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 5,
+   "no": 170,
+   "team": "BRP★NUTEC 制動屋v.Granz",
+   "laps": 51,
+   "total": "2:02'38.356",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "鈴木 建自",
+     10,
+     "2'18.856"
+    ],
+    [
+     "井本 大雅",
+     20,
+     "2'04.656"
+    ],
+    [
+     "加藤 達彦",
+     21,
+     "2'04.213"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7358.356,
+   "avgLapSec_derived": 144.281
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 6,
+   "no": 118,
+   "team": "スガワラくんレーシング☆Granz",
+   "laps": 51,
+   "total": "2:02'46.168",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "菅原 由一",
+     32,
+     "2'07.893"
+    ],
+    [
+     "山本 幸彦",
+     19,
+     "2'03.121"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7366.168,
+   "avgLapSec_derived": 144.435
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 7,
+   "no": 61,
+   "team": "KKヨネタニ アキランドv.Granz",
+   "laps": 51,
+   "total": "2:02'51.005",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "米谷 浩",
+     5,
+     "2'07.503"
+    ],
+    [
+     "畑 享志",
+     20,
+     "2'04.641"
+    ],
+    [
+     "山下 亮生",
+     26,
+     "2'03.989"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7371.005,
+   "avgLapSec_derived": 144.53
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 8,
+   "no": 15,
+   "team": "岡部自動車アイフォア神戸v.granz",
+   "laps": 51,
+   "total": "2:02'55.186",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "長島 正明",
+     6,
+     "2'07.213"
+    ],
+    [
+     "植田 正幸",
+     25,
+     "2'05.258"
+    ],
+    [
+     "霜野 誠友",
+     20,
+     "2'03.979"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7375.186,
+   "avgLapSec_derived": 144.611
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 9,
+   "no": 21,
+   "team": "オートルック V.GRANZ",
+   "laps": 51,
+   "total": "2:04'10.576",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "いむらせいじ",
+     33,
+     "2'05.344"
+    ],
+    [
+     "西濱 康行",
+     18,
+     "2'05.849"
+    ]
+   ],
+   "note": "*5 30 s added to race result, overtaking in a yellow-flag zone (MRM general rules art.27-5) [ruling 13:42]",
+   "classified": true,
+   "totalSec": 7450.576,
+   "avgLapSec_derived": 146.09
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 10,
+   "no": 58,
+   "team": "KAPUKA☆55MOTO☆vG",
+   "laps": 50,
+   "total": "2:02'28.370",
+   "gap": "2 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "入谷 敦司",
+     31,
+     "2'05.282"
+    ],
+    [
+     "MOTO TINO",
+     19,
+     "2'06.464"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7348.37,
+   "avgLapSec_derived": 146.967
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 11,
+   "no": 57,
+   "team": "FCJ 57 Granz",
+   "laps": 50,
+   "total": "2:02'40.201",
+   "gap": "2 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "TOSHIHIRO",
+     38,
+     "2'05.601"
+    ],
+    [
+     "RYO",
+     12,
+     "2'10.391"
+    ]
+   ],
+   "note": "*6 30 s added to race result, Intl Sporting Code App.H violation printed as 'ダブルチェッカー' [ruling 13:35]",
+   "classified": true,
+   "totalSec": 7360.201,
+   "avgLapSec_derived": 147.204
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 12,
+   "no": 99,
+   "team": "NILZZ",
+   "laps": 50,
+   "total": "2:03'45.765",
+   "gap": "2 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "スズキ タカシ",
+     25,
+     "2'07.454"
+    ],
+    [
+     "牧野 淳",
+     25,
+     "2'08.702"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7425.765,
+   "avgLapSec_derived": 148.515
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 13,
+   "no": 82,
+   "team": "群馬トヨペットTeamRiNoAアイザワ",
+   "laps": 49,
+   "total": "2:02'46.976",
+   "gap": "3 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "永井 歩夢",
+     35,
+     "2'04.498"
+    ],
+    [
+     "箱入娘*Mayu",
+     14,
+     "2'06.858"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7366.976,
+   "avgLapSec_derived": 150.346
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 14,
+   "no": 901,
+   "team": ":::DESIGN GROW:::",
+   "laps": 48,
+   "total": "2:03'08.338",
+   "gap": "4 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "HARUTO SAKAIRI",
+     26,
+     "2'03.549"
+    ],
+    [
+     "DAISUKE SAKAMOTO",
+     9,
+     "2'06.421"
+    ],
+    [
+     "KIWAMU KATAYAMA",
+     13,
+     "2'07.544"
+    ]
+   ],
+   "note": "*4 30 s added to race result, fuel can carry-in (MEC unified rule 29-22 as printed) [ruling 13:07]",
+   "classified": true,
+   "totalSec": 7388.338,
+   "avgLapSec_derived": 153.924
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": 15,
+   "no": 90,
+   "team": "AIZOME with K2garage",
+   "laps": 47,
+   "total": "2:02'39.330",
+   "gap": "5 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "小林 寛和",
+     14,
+     "2'07.856"
+    ],
+    [
+     "石垣 博基",
+     33,
+     "2'04.490"
+    ],
+    [
+     "山本 謙悟",
+     null,
+     null
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7359.33,
+   "avgLapSec_derived": 156.581
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": null,
+   "no": 213,
+   "team": "shinko1 with COR",
+   "laps": 46,
+   "total": "2:02'03.122",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "Kyle Wynne",
+     30,
+     "2'05.867"
+    ],
+    [
+     "Ross Ogilvie",
+     16,
+     "2'06.495"
+    ]
+   ],
+   "note": "Not classified: printed below the finishers' line with no gap, no penalty footnote and no reason on the official sheet (see notClassifiedObservation)",
+   "classified": false,
+   "totalSec": 7323.122,
+   "avgLapSec_derived": 159.198
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": null,
+   "no": 77,
+   "team": "ワッパクラブ v.Granz",
+   "laps": 43,
+   "total": "1:53'49.538",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "宇江 英正",
+     42,
+     "2'18.831"
+    ],
+    [
+     "宇江 祥平",
+     1,
+     "5'57.698"
+    ]
+   ],
+   "classified": false,
+   "totalSec": 6829.538,
+   "avgLapSec_derived": 158.826
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": null,
+   "no": 181,
+   "team": "RZERO RACING v.Granz",
+   "laps": 39,
+   "total": "1:42'12.883",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "藤井 政至",
+     20,
+     "2'09.113"
+    ],
+    [
+     "藤井 優紀",
+     19,
+     "2'07.412"
+    ],
+    [
+     "山本 裕之",
+     null,
+     null
+    ]
+   ],
+   "note": "*1 drive-through penalty for spinning under the safety car (Intl Sporting Code App.H 2.10.10) [ruling 11:22]",
+   "classified": false,
+   "totalSec": 6132.883,
+   "avgLapSec_derived": 157.253
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": null,
+   "no": 11,
+   "team": "GENGENちゃんねるグランツ",
+   "laps": 27,
+   "total": "1:10'35.379",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "酒井 仁",
+     12,
+     "2'15.675"
+    ],
+    [
+     "髙橋 裕史",
+     null,
+     null
+    ],
+    [
+     "髙橋 蓮",
+     15,
+     "2'07.911"
+    ]
+   ],
+   "note": "*3 76 s added to race result, refuelling dwell time (MEC unified rule 29-2 as printed) [ruling 13:33]",
+   "classified": false,
+   "totalSec": 4235.379,
+   "avgLapSec_derived": 156.866
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": null,
+   "no": 12,
+   "team": "KF MOTORSPORT vGranz",
+   "laps": 20,
+   "total": "57'34.137",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "杉本 雄作",
+     19,
+     "2'07.029"
+    ],
+    [
+     "出村 康作",
+     null,
+     null
+    ],
+    [
+     "小林 源吾",
+     1,
+     "6'10.245"
+    ]
+   ],
+   "classified": false,
+   "totalSec": 3454.137,
+   "avgLapSec_derived": 172.707
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "pos": null,
+   "no": 72,
+   "team": "ダイワN通商アキランドV.Granz",
+   "laps": 7,
+   "total": "19'45.505",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "大山 正芳",
+     null,
+     null
+    ],
+    [
+     "浦田 裕喜",
+     7,
+     "2'14.953"
+    ]
+   ],
+   "classified": false,
+   "totalSec": 1185.505,
+   "avgLapSec_derived": 169.358
+  },
+  {
+   "cls": "VITA Ama-Ama",
+   "pos": 1,
+   "no": 8,
+   "team": "東京IRC社員募集中vivoVITA",
+   "laps": 48,
+   "total": "2:03'10.163",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "川福 健太",
+     24,
+     "2'12.705"
+    ],
+    [
+     "菊地 靖",
+     19,
+     "2'14.113"
+    ],
+    [
+     "イシカワ ヨシオ",
+     5,
+     "2'15.362"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7390.163,
+   "avgLapSec_derived": 153.962
+  },
+  {
+   "cls": "VITA Ama-Ama",
+   "pos": 2,
+   "no": 3,
+   "team": "GETWILD緑のたぬきASLAN",
+   "laps": 48,
+   "total": "2:04'46.405",
+   "gap": "1'36.242",
+   "kmh": null,
+   "drivers": [
+    [
+     "新垣 拓也",
+     7,
+     "2'21.191"
+    ],
+    [
+     "新垣 颯海",
+     41,
+     "2'14.872"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7486.405,
+   "avgLapSec_derived": 155.967
+  },
+  {
+   "cls": "VITA Ama-Ama",
+   "pos": 3,
+   "no": 529,
+   "team": "スティルウェイwithフェイトVITA",
+   "laps": 46,
+   "total": "2:03'32.968",
+   "gap": "2 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "藤井 晃",
+     24,
+     "2'17.485"
+    ],
+    [
+     "古賀 ウララ",
+     13,
+     "2'22.844"
+    ],
+    [
+     "小西 隆詔",
+     9,
+     "2'24.741"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7412.968,
+   "avgLapSec_derived": 161.151
+  },
+  {
+   "cls": "VITA Ama-Ama",
+   "pos": null,
+   "no": 25,
+   "team": "なかてつ×金星工業 VITA",
+   "laps": 37,
+   "total": "1:35'17.571",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "YASU",
+     13,
+     "2'22.025"
+    ],
+    [
+     "TATSUKI",
+     24,
+     "2'16.246"
+    ]
+   ],
+   "classified": false,
+   "totalSec": 5717.571,
+   "avgLapSec_derived": 154.529
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "pos": 1,
+   "no": 714,
+   "team": "FinalLapRacing",
+   "laps": 49,
+   "total": "2:04'14.030",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "金本 きれい",
+     27,
+     "2'15.349"
+    ],
+    [
+     "藤原 大暉",
+     22,
+     "2'13.999"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7454.03,
+   "avgLapSec_derived": 152.123
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "pos": 2,
+   "no": 83,
+   "team": "プラチナ 恵比寿 制動屋 NUTEC",
+   "laps": 48,
+   "total": "2:02'11.401",
+   "gap": "1 lap",
+   "kmh": null,
+   "drivers": [
+    [
+     "柿沼 一峰",
+     19,
+     "2'15.442"
+    ],
+    [
+     "眞田 拓海",
+     20,
+     "2'14.022"
+    ],
+    [
+     "山口 心愛",
+     9,
+     "2'25.787"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7331.401,
+   "avgLapSec_derived": 152.738
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "pos": 3,
+   "no": 105,
+   "team": "ヨシムラオートvita",
+   "laps": 46,
+   "total": "2:02'38.000",
+   "gap": "3 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "吉村 雅一",
+     25,
+     "2'18.513"
+    ],
+    [
+     "谷川 達也",
+     21,
+     "2'13.452"
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7358.0,
+   "avgLapSec_derived": 159.957
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "pos": 4,
+   "no": 55,
+   "team": "RaiseUP GO&FUN VITA",
+   "laps": 42,
+   "total": "2:03'27.831",
+   "gap": "7 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "濱野 弘介",
+     21,
+     "2'17.349"
+    ],
+    [
+     "伊藤 鷹志",
+     21,
+     "2'15.834"
+    ],
+    [
+     "伊集 院克",
+     null,
+     null
+    ]
+   ],
+   "classified": true,
+   "totalSec": 7407.831,
+   "avgLapSec_derived": 176.377
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "pos": 5,
+   "no": 610,
+   "team": "恒志堂レーシングVITA ロト号",
+   "laps": 37,
+   "total": "2:02'53.526",
+   "gap": "12 laps",
+   "kmh": null,
+   "drivers": [
+    [
+     "佐藤 元春",
+     18,
+     "2'15.218"
+    ],
+    [
+     "有岡 綾平",
+     19,
+     "2'13.424"
+    ]
+   ],
+   "note": "*2 15 s penalty stop, driver-change dwell time (MEC unified rule 29-13 as printed) [ruling 12:40]",
+   "classified": true,
+   "totalSec": 7373.526,
+   "avgLapSec_derived": 199.284
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "pos": null,
+   "no": 120,
+   "team": "BIOAGEN・Shell・MARS01",
+   "laps": 47,
+   "total": "2:00'06.652",
+   "gap": null,
+   "kmh": null,
+   "drivers": [
+    [
+     "下垣 和也",
+     31,
+     "2'14.956"
+    ],
+    [
+     "加藤 正将",
+     16,
+     "2'13.738"
+    ]
+   ],
+   "classified": false,
+   "totalSec": 7206.652,
+   "avgLapSec_derived": 153.333
+  }
+ ],
+ "qualifyingVGranz": [
+  {
+   "pos": 1,
+   "no": 66,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'01.283",
+   "bestLap": 5,
+   "classPos": 1
+  },
+  {
+   "pos": 2,
+   "no": 31,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'01.509",
+   "bestLap": 4,
+   "classPos": 2
+  },
+  {
+   "pos": 3,
+   "no": 111,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'01.804",
+   "bestLap": 5,
+   "classPos": 3
+  },
+  {
+   "pos": 4,
+   "no": 23,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.074",
+   "bestLap": 4,
+   "classPos": 4
+  },
+  {
+   "pos": 5,
+   "no": 75,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'02.113",
+   "bestLap": 4,
+   "classPos": 1
+  },
+  {
+   "pos": 6,
+   "no": 27,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'02.230",
+   "bestLap": 5,
+   "classPos": 2
+  },
+  {
+   "pos": 7,
+   "no": 19,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.305",
+   "bestLap": 5,
+   "classPos": 5
+  },
+  {
+   "pos": 8,
+   "no": 2,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.357",
+   "bestLap": 5,
+   "classPos": 6
+  },
+  {
+   "pos": 9,
+   "no": 22,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.640",
+   "bestLap": 4,
+   "classPos": 7
+  },
+  {
+   "pos": 10,
+   "no": 38,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.723",
+   "bestLap": 7,
+   "classPos": 8
+  },
+  {
+   "pos": 11,
+   "no": 17,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.759",
+   "bestLap": 4,
+   "classPos": 9
+  },
+  {
+   "pos": 12,
+   "no": 102,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'02.813",
+   "bestLap": 6,
+   "classPos": 10
+  },
+  {
+   "pos": 13,
+   "no": 88,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'03.087",
+   "bestLap": 5,
+   "classPos": 11
+  },
+  {
+   "pos": 14,
+   "no": 901,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'03.406",
+   "bestLap": 4,
+   "classPos": 3
+  },
+  {
+   "pos": 15,
+   "no": 779,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'03.571",
+   "bestLap": 5,
+   "classPos": 4
+  },
+  {
+   "pos": 16,
+   "no": 72,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'03.741",
+   "bestLap": 5,
+   "classPos": 5
+  },
+  {
+   "pos": 17,
+   "no": 26,
+   "cls": "v.Granz Pro-Ama",
+   "best": "2'03.764",
+   "bestLap": 5,
+   "classPos": 12
+  },
+  {
+   "pos": 18,
+   "no": 213,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'03.991",
+   "bestLap": 6,
+   "classPos": 6
+  },
+  {
+   "pos": 19,
+   "no": 170,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'04.123",
+   "bestLap": 6,
+   "classPos": 7
+  },
+  {
+   "pos": 20,
+   "no": 82,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'04.306",
+   "bestLap": 5,
+   "classPos": 8
+  },
+  {
+   "pos": 21,
+   "no": 21,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'04.454",
+   "bestLap": 5,
+   "classPos": 9
+  },
+  {
+   "pos": 22,
+   "no": 90,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'04.526",
+   "bestLap": 6,
+   "classPos": 10
+  },
+  {
+   "pos": 23,
+   "no": 18,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'04.992",
+   "bestLap": 5,
+   "classPos": 11
+  },
+  {
+   "pos": 24,
+   "no": 15,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'05.010",
+   "bestLap": 3,
+   "classPos": 12
+  },
+  {
+   "pos": 25,
+   "no": 58,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'05.135",
+   "bestLap": 4,
+   "classPos": 13
+  },
+  {
+   "pos": 26,
+   "no": 57,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'05.202",
+   "bestLap": 3,
+   "classPos": 14
+  },
+  {
+   "pos": 27,
+   "no": 61,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'05.734",
+   "bestLap": 7,
+   "classPos": 15
+  },
+  {
+   "pos": 28,
+   "no": 99,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'05.787",
+   "bestLap": 7,
+   "classPos": 16
+  },
+  {
+   "pos": 29,
+   "no": 118,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'05.895",
+   "bestLap": 3,
+   "classPos": 17
+  },
+  {
+   "pos": 30,
+   "no": 12,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'06.219",
+   "bestLap": 4,
+   "classPos": 18
+  },
+  {
+   "pos": 31,
+   "no": 181,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'06.248",
+   "bestLap": 2,
+   "classPos": 19
+  },
+  {
+   "pos": 32,
+   "no": 77,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'06.365",
+   "bestLap": 3,
+   "classPos": 20
+  },
+  {
+   "pos": 33,
+   "no": 11,
+   "cls": "v.Granz Ama-Ama",
+   "best": "2'09.192",
+   "bestLap": 5,
+   "classPos": 21
+  }
+ ],
+ "qualifyingVITA": [
+  {
+   "pos": 1,
+   "no": 8,
+   "cls": "VITA Ama-Ama",
+   "best": "2'12.852",
+   "bestLap": 6,
+   "classPos": 1
+  },
+  {
+   "pos": 2,
+   "no": 610,
+   "cls": "VITA Pro-Ama",
+   "best": "2'13.281",
+   "bestLap": 4,
+   "classPos": 1
+  },
+  {
+   "pos": 3,
+   "no": 83,
+   "cls": "VITA Pro-Ama",
+   "best": "2'13.309",
+   "bestLap": 3,
+   "classPos": 2
+  },
+  {
+   "pos": 4,
+   "no": 120,
+   "cls": "VITA Pro-Ama",
+   "best": "2'13.482",
+   "bestLap": 3,
+   "classPos": 3
+  },
+  {
+   "pos": 5,
+   "no": 105,
+   "cls": "VITA Pro-Ama",
+   "best": "2'13.555",
+   "bestLap": 4,
+   "classPos": 4
+  },
+  {
+   "pos": 6,
+   "no": 714,
+   "cls": "VITA Pro-Ama",
+   "best": "2'14.024",
+   "bestLap": 4,
+   "classPos": 5
+  },
+  {
+   "pos": 7,
+   "no": 55,
+   "cls": "VITA Pro-Ama",
+   "best": "2'14.611",
+   "bestLap": 6,
+   "classPos": 6
+  },
+  {
+   "pos": 8,
+   "no": 3,
+   "cls": "VITA Ama-Ama",
+   "best": "2'15.792",
+   "bestLap": 3,
+   "classPos": 2
+  },
+  {
+   "pos": 9,
+   "no": 529,
+   "cls": "VITA Ama-Ama",
+   "best": "2'17.939",
+   "bestLap": 6,
+   "classPos": 3
+  },
+  {
+   "pos": 10,
+   "no": 25,
+   "cls": "VITA Ama-Ama",
+   "best": "2'18.760",
+   "bestLap": 2,
+   "classPos": 4
+  }
+ ],
+ "qualiNotes": [
+  "v.Granz official qualifying: Sat 12 Sep 2026 13:55'00-14:10'00 JST, Cloudy, Dry (official result sheet 009, 189780); 33 cars classified, 'Class' on the sheet: Pro-Ama 12, Ama-Ama 21",
+  "VITA official qualifying: Sat 12 Sep 2026 14:25'00-14:40'00 JST, Cloudy, Dry (official result sheet 010, 189781); 10 cars, no footnotes",
+  "Yellow-flag-zone laps deleted (MRM general rules art.32-5), v.Granz quali: #102 (2'05.823), #170 (2'04.240), #15 (2'04.838), #18 (2'04.751), #82 (2'05.509)",
+  "*PENALTY #181: 4-place grid drop (MRM general rules art.30-4 (1), 'collision') [ruling 14:20]",
+  "#213 qualified 18th of 33 (Ama-Ama 6th of 21) with 2'03.991 on lap 6, set by Kyle Wynne; Ross Ogilvie did not set a quali time (lap sheet 189766 lists no laps for Driver 2)",
+  "'bestLap' = the lap number of the best time (first number of the sheet's B/L column)"
+ ],
+ "grid": {
+  "note": "v.Granz grid = qualifying order with slot 1 left empty (pole #66 in slot 2) per sheet 011; #181 dropped 4 places to the last v.Granz slot (34); slot 35 empty; VITA from slot 36 (VITA pole #8). #213 starts slot 19 (quali 18th). Note: sheet marks 'start from behind the SC' (rolling start) so slots are the SC-start order.",
+  "n213Slot": 19,
+  "slots": {
+   "1": null,
+   "2": 66,
+   "3": 31,
+   "4": 111,
+   "5": 23,
+   "6": 75,
+   "7": 27,
+   "8": 19,
+   "9": 2,
+   "10": 22,
+   "11": 38,
+   "12": 17,
+   "13": 102,
+   "14": 88,
+   "15": 901,
+   "16": 779,
+   "17": 72,
+   "18": 26,
+   "19": 213,
+   "20": 170,
+   "21": 82,
+   "22": 21,
+   "23": 90,
+   "24": 18,
+   "25": 15,
+   "26": 58,
+   "27": 57,
+   "28": 61,
+   "29": 99,
+   "30": 118,
+   "31": 12,
+   "32": 77,
+   "33": 11,
+   "34": 181,
+   "35": null,
+   "36": 8,
+   "37": 610,
+   "38": 83,
+   "39": 120,
+   "40": 105,
+   "41": 714,
+   "42": 55,
+   "43": 3,
+   "44": 529,
+   "45": 25
+  }
+ },
+ "practice213": {
+  "session": "MEC120 フリー走行 Sat 12 Sep 2026 (Half Wet, sheet 001 / 189744)",
+  "pos": 20,
+  "classPos": 11,
+  "best": "2'05.744",
+  "by": "Kyle Wynne",
+  "lap": "22/22",
+  "rossTime": "2'06.502"
+ },
+ "practiceSessions213": [
+  {
+   "session": "MEC120 専有走行 Fri 11 Sep 2026 AM (Wet; lap sheet 189595)",
+   "best": "2'18.474",
+   "by": "Kyle Wynne",
+   "bestLapNo": 15,
+   "drivers": {
+    "Kyle Wynne": [
+     "19 laps",
+     "2'18.474"
+    ],
+    "Ross Ogilvie": [
+     null,
+     null
+    ]
+   },
+   "posUnavailable": true
+  },
+  {
+   "session": "MEC120 専有走行 Fri 11 Sep 2026 PM (Wet; lap sheet 189629)",
+   "best": "2'07.565",
+   "by": "Ross Ogilvie",
+   "bestLapNo": 19,
+   "drivers": {
+    "Kyle Wynne": [
+     "8 laps",
+     "2'11.278"
+    ],
+    "Ross Ogilvie": [
+     "13 laps",
+     "2'07.565"
+    ]
+   },
+   "posUnavailable": true
+  },
+  {
+   "session": "MEC120 フリー走行 Sat 12 Sep 2026 (Half Wet; sheet 001 / lap sheet 189669)",
+   "pos": 20,
+   "classPos": 11,
+   "best": "2'05.744",
+   "by": "Kyle Wynne",
+   "bestLapNo": 22,
+   "drivers": {
+    "Kyle Wynne": [
+     "14 laps",
+     "2'05.744"
+    ],
+    "Ross Ogilvie": [
+     "8 laps",
+     "2'06.502"
+    ]
+   }
+  },
+  {
+   "session": "MEC120 フリー走行 Sun 13 Sep 2026 (Half Wet; sheet 012 / 189874, lap sheet 189876)",
+   "pos": 14,
+   "classPos": 7,
+   "best": "2'09.739",
+   "by": "Ross Ogilvie",
+   "bestLapNo": 4,
+   "drivers": {
+    "Kyle Wynne": [
+     "2 laps",
+     "2'17.231"
+    ],
+    "Ross Ogilvie": [
+     "4 laps",
+     "2'09.739"
+    ]
+   }
+  }
+ ],
+ "fastestLaps": [
+  {
+   "cls": "v.Granz Pro-Ama",
+   "time": "2'01.509",
+   "lap": "16/52",
+   "kmh": 142.241,
+   "no": 31
+  },
+  {
+   "cls": "v.Granz Ama-Ama",
+   "time": "2'02.205",
+   "lap": "17/52",
+   "kmh": 141.431,
+   "no": 75
+  },
+  {
+   "cls": "VITA Pro-Ama",
+   "time": "2'13.424",
+   "lap": "18/37",
+   "kmh": 129.539,
+   "no": 610
+  },
+  {
+   "cls": "VITA Ama-Ama",
+   "time": "2'12.705",
+   "lap": "42/48",
+   "kmh": 130.241,
+   "no": 8
+  }
+ ],
+ "blackWhiteFlags": [],
+ "penalties": [
+  {
+   "no": 26,
+   "footnote": "*1",
+   "type": "drive-through",
+   "value": null,
+   "reason": "Spin under safety car (Intl Sporting Code App.H 2.10.10)",
+   "ruling": "11:22",
+   "served": "No - retired (printed 'リタイアのため未消化')",
+   "fuelRelated": false
+  },
+  {
+   "no": 181,
+   "footnote": "*1",
+   "type": "drive-through",
+   "value": null,
+   "reason": "Spin under safety car (Intl Sporting Code App.H 2.10.10)",
+   "ruling": "11:22",
+   "served": "not stated",
+   "fuelRelated": false
+  },
+  {
+   "no": 610,
+   "footnote": "*2",
+   "type": "penalty stop",
+   "value": "15 s",
+   "reason": "Driver-change dwell time (MEC unified rule 29-13 as printed)",
+   "ruling": "12:40",
+   "served": "not stated",
+   "fuelRelated": false
+  },
+  {
+   "no": 11,
+   "footnote": "*3",
+   "type": "time added to result",
+   "value": "76 s",
+   "reason": "Refuelling dwell time (MEC unified rule 29-2 as printed)",
+   "ruling": "13:33",
+   "served": "applied to result",
+   "fuelRelated": true
+  },
+  {
+   "no": 66,
+   "footnote": "*3",
+   "type": "time added to result",
+   "value": "48 s",
+   "reason": "Refuelling dwell time (MEC unified rule 29-2 as printed)",
+   "ruling": "12:53",
+   "served": "applied to result",
+   "fuelRelated": true
+  },
+  {
+   "no": 66,
+   "footnote": "*3",
+   "type": "time added to result",
+   "value": "43 s",
+   "reason": "Refuelling dwell time (MEC unified rule 29-2 as printed)",
+   "ruling": "12:53",
+   "served": "applied to result",
+   "fuelRelated": true
+  },
+  {
+   "no": 901,
+   "footnote": "*4",
+   "type": "time added to result",
+   "value": "30 s",
+   "reason": "Fuel can carry-in (MEC unified rule 29-22 as printed)",
+   "ruling": "13:07",
+   "served": "applied to result",
+   "fuelRelated": true
+  },
+  {
+   "no": 31,
+   "footnote": "*4",
+   "type": "time added to result",
+   "value": "30 s",
+   "reason": "Fuel can carry-in (MEC unified rule 29-22 as printed)",
+   "ruling": "13:07",
+   "served": "applied to result",
+   "fuelRelated": true
+  },
+  {
+   "no": 21,
+   "footnote": "*5",
+   "type": "time added to result",
+   "value": "30 s",
+   "reason": "Overtaking in a yellow-flag zone (MRM general rules art.27-5)",
+   "ruling": "13:42",
+   "served": "applied to result",
+   "fuelRelated": false
+  },
+  {
+   "no": 57,
+   "footnote": "*6",
+   "type": "time added to result",
+   "value": "30 s",
+   "reason": "Intl Sporting Code App.H violation printed as 'ダブルチェッカー'",
+   "ruling": "13:35",
+   "served": "applied to result",
+   "fuelRelated": false
+  }
+ ],
+ "safetyCar": [
+  {
+   "kind": "start",
+   "desc": "Race started behind the safety car because of bad weather (Intl Sporting Code App.H 2.10.18, printed on sheet 017)",
+   "startTime": null,
+   "endTime": null,
+   "published": false,
+   "derived": "Leader #66 laps 1-3 took 217.211 s, 187.583 s and 222.602 s against about 133-137 s from lap 4: consistent with an SC-led start. The end time of the SC start is not published."
+  },
+  {
+   "kind": "SC",
+   "desc": "Safety car period printed on sheet 017",
+   "startTime": "11:21'29",
+   "startLeaderLaps": 7,
+   "endTime": "11:29'15",
+   "endLeaderLaps": 10,
+   "published": true,
+   "derived": "Leader #66 completed lap 10 at 11:29'15.024 (lap sheet 189935, cumulative from 11:00'00); its laps 9 and 10 took 256.127 s and 200.487 s."
+  }
+ ],
+ "notClassifiedObservation": {
+  "observation": "DERIVED, not an official reason. #213's last recorded crossing is 13:02'03.122 (end of lap 46). That is 0.095 s before #66's last on-road crossing at 13:02'03.217, and the lap sheet shows no later crossing for #213. Caveat: the sheet header prints 'Finish Time 13:02'10' for every class, yet #66 (classified) crossed earlier, at 13:02'03.217, so the exact moment the flag fell is not stated and this is an observation only. Series rule 34-4 only classifies cars that complete their last lap and take the chequered flag on the main course. #120 (VITA Pro-Ama, 47 laps, last crossing 13:00'06.652) is likewise printed below the line although above the 34-lap minimum.",
+  "minLaps": "Sheet: classification minimum 36 laps for v.Granz (winner 52 laps, 70% rule 34-5); #213's 46 laps exceed it",
+  "amaDriverTimeRule": "Series rule 24 requires the Ama driver's driving time to exceed 1/3 of race time (Notice 15 defines the measure). The sheet does not say whether this applies to #213; no figure is derived here."
+ },
+ "entryNotes": [
+  "Entry list (5 Sep 2026, file 189124): 44 cars. #888 (Pro-Ama, Gallery Crane) is on the entry list but on no qualifying, grid or race sheet. #901 is Pro-Ama on the entry list but Ama-Ama on every official sheet. Quali/grid/race sheets show 43 cars (v.Granz 33 = 12 Pro-Ama + 21 Ama-Ama; VITA 10 = 6 Pro-Ama + 4 Ama-Ama). #26 is on the grid and result (0 laps) but has no lap sheet."
+ ],
+ "unavailable": [
+  "Black-and-white flag log: no flag log is printed on any official sheet for Motegi (blackWhiteFlags left empty)",
+  "Pit-stop durations, pit-in/out clock times and refuel amounts: not published (lap sheets only flag the lap on which the car crossed the line in the pit lane; pits.csv duration_sec is blank)",
+  "Average speed (kmh) per car: the Motegi result sheet has no average-speed column (kmh = null on every row)",
+  "Gap column for non-classified cars: sheet prints none (gap = null)",
+  "#213 not-classified reason: not stated on the official sheet; no penalty footnote against #213",
+  "Official post-race notices/bulletins listing penalties beyond the sheet footnotes: none found on the notices page (checked 14 Dec 2026)",
+  "Red flags: none printed on sheet 017; none seen in lap data",
+  "Live-timing archive (Speedhive/Orbits) and team logger data for #213: not collected in this build",
+  "Series 公式結果 Drive sub-folder for Rd.2 Motegi was empty when checked 14 Dec 2026"
+ ],
+ "lapDataNotes": [
+  "laps.csv / lap_sectors.csv come from the official per-car lap sheets (189935/189936/189937/189939); every car's cumulative lap times reproduce the sheet passing times exactly (checked for all 42 cars with laps)",
+  "'driver' follows the sheet's Driver No column. On a lap that ends in the pits with a transponder swap the sheet credits that lap to the incoming driver, so per-driver lap totals match the official result sheet but the in-lap itself was physically driven by the outgoing driver",
+  "position_overall = order of crossing the line at the end of each lap number (the lap chart ordering). It matches the printed lap chart 189938 for positions 1-29 on all 52 laps; positions 30+ were only partly cross-checked because the chart's lower block has no lap labels. It is NOT the final classification (penalties are not applied)",
+  "position_class = same ordering restricted to the car's class. gap_to_leader_sec (derived) = car's cumulative time at lap N minus the cumulative time of the lap-chart leader at lap N, so lapped cars show their time deficit at the same lap number, not lap-down gaps",
+  "in_pit = the sheet's 'Pit' flag on that lap. pits.csv: driver_out = driver credited with the lap before, driver_in = driver credited with the flagged lap; duration_sec is blank because pit-stop durations are not published. pit_lap_sectors_derived.csv gives the published sector times of the flagged lap only and is NOT a pit-stop duration",
+  "#213 lap 5 (flagged Pit, driver change Kyle Wynne to Ross Ogilvie) lasted 14'11.292 (851.292 s) with sector 1 = 6'37.741 and sector 4 = 6'19.534 against about 35 s and 31 s on normal laps; the sheets give no cause"
+ ],
+ "sources": {
+  "resultsIndex": "https://apps.mobilityland.co.jp/info/download/qIDJhG",
+  "noticesIndex": "https://apps.mobilityland.co.jp/info/download/rnR3oQ",
+  "raceOfficial": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189951",
+  "raceProvisional": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189945",
+  "raceLapSheets": [
+   "https://apps.mobilityland.co.jp/info/download/qIDJhG/189935 (v.Granz Pro-Ama)",
+   "https://apps.mobilityland.co.jp/info/download/qIDJhG/189936 (v.Granz Ama-Ama No.11-75)",
+   "https://apps.mobilityland.co.jp/info/download/qIDJhG/189937 (v.Granz Ama-Ama No.77-901)",
+   "https://apps.mobilityland.co.jp/info/download/qIDJhG/189939 (VITA-01)"
+  ],
+  "raceLapChart": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189938",
+  "qualiVGranzOfficial": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189780",
+  "qualiVGranzProvisional": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189772",
+  "qualiVGranzLaps": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189766",
+  "qualiVITAOfficial": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189781",
+  "qualiVITAProvisional": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189775",
+  "qualiVITALaps": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189776",
+  "grid": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189782",
+  "practiceSat": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189744",
+  "practiceSatLaps": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189669",
+  "practiceSun": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189874",
+  "practiceSunLaps": "https://apps.mobilityland.co.jp/info/download/qIDJhG/189876",
+  "privatePracticeFriLaps": [
+   "https://apps.mobilityland.co.jp/info/download/qIDJhG/189595",
+   "https://apps.mobilityland.co.jp/info/download/qIDJhG/189629"
+  ],
+  "briefing": "https://apps.mobilityland.co.jp/info/download/rnR3oQ/189641",
+  "notice15": "https://apps.mobilityland.co.jp/info/download/rnR3oQ/189879",
+  "specialRegulations": "https://apps.mobilityland.co.jp/info/download/rnR3oQ/189379",
+  "entryList": "https://apps.mobilityland.co.jp/info/download/rnR3oQ/189124",
+  "seriesRegulations2026": "https://drive.google.com/file/d/1v60LdqIe9u0toa4eflUfQu0OfZE0AWQT/view",
+  "bulletins": "https://drive.google.com/drive/folders/1Kq2VQMVZYUiqZvhpNod45ngt1x0x_6yQ",
+  "seriesFolderRd2Motegi": "https://drive.google.com/drive/folders/1vb0p-3hp31pNiGDbaYr4gvDM_RjJSDL- (sub-folder 公式結果 was empty when checked 14 Dec 2026)",
+  "seriesIndex": "https://vita-club.co.jp/mec120/"
+ }
+}

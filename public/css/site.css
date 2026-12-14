@@ -1720,7 +1720,17 @@ body.menu-open { overflow: hidden; }
 .dash-controls:not([data-chart="a"]) .dash-replay { display: none; }
 .dash-stage { max-width: 100%; margin: 0.4rem 0 1rem; }
 .dash-panel { max-width: 100%; }
-.bump, .star, .scatter {
+.lap-replay .lap-line, .gap-chart .gap-line, .trace-chart .trace { fill: none; stroke: var(--charcoal); stroke-opacity: 0.35; stroke-width: 1.25; stroke-linejoin: round; stroke-linecap: round; }
+.lap-replay .is-ours .lap-line, .gap-chart .is-ours, .trace-chart .is-ours { stroke: var(--red); stroke-opacity: 1; stroke-width: 2.5; }
+.lap-replay .dot { fill: var(--charcoal); }
+.lap-replay .is-ours .dot { fill: var(--red); }
+.pit-list { list-style: none; margin: 0; padding: 0; }
+.pit-row { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 2rem; gap: 0.4rem; align-items: center; min-height: 36px; border-top: 1px solid var(--ink); }
+.pit-row.is-ours { box-shadow: inset 3px 0 0 var(--red); }
+.pit-lane { position: relative; height: 0.7rem; background: transparent; }
+.pit-mark { position: absolute; top: 0; height: 100%; background: var(--ink); }
+.pit-row.is-ours .pit-mark { background: var(--red); }
+.bump, .star, .scatter, .lap-replay, .gap-chart, .trace-chart {
   display: block;
   width: 100%;
   max-width: 640px;

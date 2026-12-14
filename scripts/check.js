@@ -169,6 +169,9 @@ const pages = [
   "/races/2026-scr-final-suzuka",
   "/races/2026-mec120-rd4-fuji",
   "/races/2026-mec120-rd4-fuji/dashboard",
+  "/races/2026-mec120-rd1-suzuka/dashboard",
+  "/races/2026-mec120-rd2-motegi/dashboard",
+  "/races/2026-mec120-rd3-okayama/dashboard",
   "/circuits",
   "/circuits/motegi",
   "/circuits/suzuka",
@@ -507,9 +510,43 @@ assert.doesNotMatch(jaDash.text, /Haruto Miyake/);
 assert.equal(leaks.test(jaDash.text), false, "ja dashboard");
 const fujiPage = await get("/races/2026-mec120-rd4-fuji");
 assert.match(fujiPage.text, /href="\/races\/2026-mec120-rd4-fuji\/dashboard"/);
+const suzDash = await get("/races/2026-mec120-rd1-suzuka/dashboard");
+assert.equal(suzDash.status, 200);
+assert.match(suzDash.text, /KATANA1 with COR/);
+assert.doesNotMatch(suzDash.text, /shinko1 with COR/);
+assert.match(suzDash.text, /class="lap-replay"/);
+assert.match(suzDash.text, /Pit durations are not published/);
+assert.equal(leaks.test(suzDash.text), false, "suzuka dashboard");
+const motDash = await get("/races/2026-mec120-rd2-motegi/dashboard");
+assert.match(motDash.text, /was not classified/);
+assert.match(motDash.text, /shinko1 with COR/);
+assert.match(motDash.text, /class="lap-replay"/);
+assert.equal(leaks.test(motDash.text), false, "motegi dashboard");
+const okaDash = await get("/races/2026-mec120-rd3-okayama/dashboard");
+assert.match(okaDash.text, /shinko1 with COR/);
+assert.match(okaDash.text, /Kyle Wynne/);
+assert.match(okaDash.text, /no lap chart/i);
+assert.doesNotMatch(okaDash.text, /class="lap-replay"/);
+assert.equal(leaks.test(okaDash.text), false, "okayama dashboard");
+const jaSuz = await get("/ja/races/2026-mec120-rd1-suzuka/dashboard");
+assert.match(jaSuz.text, /KATANA1 with COR/);
+assert.match(jaSuz.text, /ピットの所要時間は公表されていない/);
+const jaMot = await get("/ja/races/2026-mec120-rd2-motegi/dashboard");
+assert.match(jaMot.text, /規定周回未達/);
+const jaOkaDash = await get("/ja/races/2026-mec120-rd3-okayama/dashboard");
+assert.match(jaOkaDash.text, /ラップチャートを公表していない/);
 
 const urls = enPaths.flatMap((pathname) => (pathname === "/" ? [pathname, "/ja"] : [pathname, `/ja${pathname}`]));
-urls.push("/races/2026-mec120-rd4-fuji/dashboard", "/ja/races/2026-mec120-rd4-fuji/dashboard");
+urls.push(
+  "/races/2026-mec120-rd4-fuji/dashboard",
+  "/ja/races/2026-mec120-rd4-fuji/dashboard",
+  "/races/2026-mec120-rd1-suzuka/dashboard",
+  "/ja/races/2026-mec120-rd1-suzuka/dashboard",
+  "/races/2026-mec120-rd2-motegi/dashboard",
+  "/ja/races/2026-mec120-rd2-motegi/dashboard",
+  "/races/2026-mec120-rd3-okayama/dashboard",
+  "/ja/races/2026-mec120-rd3-okayama/dashboard",
+);
 const browser = await webkit.launch();
 const page = await (await browser.newContext({ ...phone })).newPage();
 const overflows = [];
@@ -570,8 +607,12 @@ for (const url of urls) {
     assert.match(formation, /15:25 AEDT/);
   }
   if (url.endsWith("/dashboard")) {
-    for (const group of ["ama", "pro", "all"]) {
-      for (const chart of ["a", "b", "c", "d", "e", "f", "g"]) {
+    const modes = await page.evaluate(() => ({
+      groups: [...new Set([...document.querySelectorAll("[data-panel]")].map((el) => el.dataset.group))],
+      charts: [...new Set([...document.querySelectorAll("[data-panel]")].map((el) => el.dataset.chart))],
+    }));
+    for (const group of modes.groups) {
+      for (const chart of modes.charts) {
         await page.evaluate(({ group, chart }) => {
           document.querySelectorAll("[data-panel]").forEach((el) => {
             el.hidden = !(el.dataset.group === group && el.dataset.chart === chart);

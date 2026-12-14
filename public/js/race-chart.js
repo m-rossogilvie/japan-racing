@@ -103,7 +103,34 @@
     svg.dataset.t = String(t);
   }
 
+  function setLaps(svg, fraction) {
+    const total = Number(svg.dataset.laps) || 1;
+    const count = Math.max(1, Math.min(total, Math.round(fraction * total)));
+    svg.querySelectorAll(".lap-line").forEach((line) => {
+      const pts = (line.dataset.pts || "").split(" ").filter(Boolean);
+      const shown = pts.slice(0, Math.max(1, Math.round((count / total) * pts.length)));
+      line.setAttribute("points", shown.join(" "));
+      const dot = line.parentElement.querySelector(".dot");
+      const last = shown[shown.length - 1];
+      if (dot && last) {
+        const parts = last.split(",");
+        dot.setAttribute("cx", parts[0]);
+        dot.setAttribute("cy", parts[1]);
+      }
+    });
+    const stage = svg.querySelector(".stage-name");
+    if (stage) stage.textContent = ja ? `周回 ${count}` : `Lap ${count}`;
+    const ours = svg.querySelector(".is-ours .dot");
+    const read = svg.querySelector(".place-read");
+    if (ours && read) {
+      const place = Math.round(1 + (Number(ours.getAttribute("cy")) - 36) / 16);
+      read.textContent = `#213 ${ja ? `${place}位` : `P${place}`}`;
+    }
+    svg.dataset.t = String(fraction * 2);
+  }
+
   function play(svg) {
+    if (svg.classList.contains("lap-replay")) return playLaps(svg);
     const id = (runs.get(svg) || 0) + 1;
     runs.set(svg, id);
     if (reduced) {
@@ -117,6 +144,24 @@
       const t = Math.min(2, ((now - start) / 7000) * 2);
       setTime(svg, t);
       if (t < 2) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function playLaps(svg) {
+    const id = (runs.get(svg) || 0) + 1;
+    runs.set(svg, id);
+    if (reduced) {
+      setLaps(svg, 1);
+      svg.dataset.played = "1";
+      return;
+    }
+    const start = performance.now();
+    function frame(now) {
+      if (runs.get(svg) !== id) return;
+      const t = Math.min(1, (now - start) / 8000);
+      setLaps(svg, t);
+      if (t < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
@@ -170,12 +215,15 @@
     const select = controls.querySelector("[data-dash-select]");
     if (select) select.value = chart;
     writeUrl(group, chart);
-    const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump`);
+    const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump, [data-panel][data-group="${group}"][data-chart="a"] .lap-replay`);
     if (chart === "a" && svg) {
       if (replay) {
         svg.dataset.played = "";
         runs.set(svg, (runs.get(svg) || 0) + 1);
-        if (!reduced) setTime(svg, 0);
+        if (!reduced) {
+          if (svg.classList.contains("lap-replay")) setLaps(svg, 1 / Number(svg.dataset.laps || 1));
+          else setTime(svg, 0);
+        }
       }
       maybePlay(svg);
     }
@@ -293,22 +341,27 @@
     replay.addEventListener("click", () => {
       const group = controls.dataset.group || "ama";
       if ((controls.dataset.chart || "a") !== "a") show(group, "a", true);
-      const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump`);
+      const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump, [data-panel][data-group="${group}"][data-chart="a"] .lap-replay`);
       if (!svg) return;
       svg.dataset.played = "";
       runs.set(svg, (runs.get(svg) || 0) + 1);
       if (reduced) {
-        setTime(svg, 2);
+        if (svg.classList.contains("lap-replay")) setLaps(svg, 1);
+        else setTime(svg, 2);
         svg.dataset.played = "1";
         return;
       }
-      setTime(svg, 0);
+      if (svg.classList.contains("lap-replay")) setLaps(svg, 1 / Number(svg.dataset.laps || 1));
+      else setTime(svg, 0);
       svg.dataset.played = "1";
       play(svg);
     });
   }
 
-  if (!reduced) root.querySelectorAll(".bump").forEach((svg) => setTime(svg, 0));
+  if (!reduced) {
+    root.querySelectorAll(".bump").forEach((svg) => setTime(svg, 0));
+    root.querySelectorAll(".lap-replay").forEach((svg) => setLaps(svg, 1 / Number(svg.dataset.laps || 1)));
+  }
   const initialGroup = controls.dataset.group || "ama";
   const initialChart = controls.dataset.chart || "a";
   show(initialGroup, initialChart, false);
@@ -317,6 +370,6 @@
       if (entry.isIntersecting) maybePlay(entry.target);
     });
   }, { threshold: 0.3 });
-  root.querySelectorAll(".bump").forEach((svg) => seen.observe(svg));
-  maybePlay(root.querySelector(`[data-panel][data-group="${initialGroup}"][data-chart="a"] .bump`));
+  root.querySelectorAll(".bump, .lap-replay").forEach((svg) => seen.observe(svg));
+  maybePlay(root.querySelector(`[data-panel][data-group="${initialGroup}"][data-chart="a"] .bump, [data-panel][data-group="${initialGroup}"][data-chart="a"] .lap-replay`));
 })();

@@ -3,6 +3,7 @@ import http from "node:http";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
+import { dashboardFor } from "./lib/dashboard.js";
 import { renderCalendar } from "./lib/calendar.js";
 import { loadSeason } from "./lib/prepare.js";
 import {
@@ -95,8 +96,8 @@ function handle(req, res) {
 
   const dashboard = bare.match(/^\/races\/([^/]+)\/dashboard$/);
   if (dashboard) {
-    if (dashboard[1] !== "2026-mec120-rd4-fuji") return page(renderNotFound(lang, origin, bare), 404);
-    return page(renderRaceDashboard(seasonData(), lang, origin, bare, url.searchParams));
+    if (!dashboardFor(dashboard[1])) return page(renderNotFound(lang, origin, bare), 404);
+    return page(renderRaceDashboard(seasonData(), dashboard[1], lang, origin, bare, url.searchParams));
   }
 
   const race = bare.match(/^\/races\/([^/]+)$/);
