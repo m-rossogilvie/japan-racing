@@ -3,7 +3,9 @@ import http from "node:http";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { renderShell } from "./lib/shell.js";
+import { dashboardFor, renderDashboard } from "./lib/dashboard.js";
+import { makeLocale } from "./lib/i18n.js";
+import { frame, renderShell } from "./lib/shell.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, "public");
@@ -47,6 +49,20 @@ function handle(req, res) {
 
   const { lang, path: bare } = stripLang(pathname);
   if (serveStatic(bare, req, res) || serveStatic(pathname, req, res)) return;
+
+  const dashboard = bare.match(/^\/races\/([^/]+)\/dashboard$/);
+  if (dashboard && dashboardFor(dashboard[1])) {
+    const built = renderDashboard(makeLocale(lang), url.searchParams, dashboard[1]);
+    const html = frame({
+      lang,
+      path: bare,
+      title: built.title,
+      current: "dashboard",
+      main: built.body,
+      scripts: ["/js/race-chart.js?v=shell"],
+    });
+    return sendHtml(req, res, html, 200, lang);
+  }
 
   const name = PAGES[bare];
   const status = name ? 200 : 404;

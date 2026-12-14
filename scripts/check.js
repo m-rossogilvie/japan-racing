@@ -36,9 +36,38 @@ for (const route of routes) {
     assert.match(page.text, /data-slot=/);
     assert.match(page.text, /class="grid"/);
     assert.equal(leaks.test(page.text), false, path);
-    assert.doesNotMatch(page.text, /shinko1 with COR|KATANA1 with COR|Time TBC|1'51\.898/);
   }
 }
+for (const quiet of ["/races/weekend", "/drivers/profile", "/about"]) {
+  const page = await get(quiet);
+  assert.doesNotMatch(page.text, /KATANA1 with COR|1'51\.898/);
+}
+const home = await get("/");
+assert.match(home.text, /four MEC120 rounds/);
+for (const id of ["2026-mec120-rd1-suzuka", "2026-mec120-rd2-motegi", "2026-mec120-rd3-okayama", "2026-mec120-rd4-fuji"]) {
+  assert.match(home.text, new RegExp(`/races/${id}/dashboard`));
+  const dash = await get(`/races/${id}/dashboard`);
+  const jaDash = await get(`/ja/races/${id}/dashboard`);
+  assert.equal(dash.status, 200, id);
+  assert.equal(jaDash.status, 200, id);
+  assert.match(dash.text, /class="chart /);
+  assert.match(dash.text, /data-dash-root/);
+  assert.match(dash.text, /Derived|derived/);
+  assert.match(jaDash.text, /算出値/);
+  assert.equal(leaks.test(dash.text), false, id);
+  assert.equal(leaks.test(jaDash.text), false, id);
+}
+const suz = await get("/races/2026-mec120-rd1-suzuka/dashboard");
+assert.match(suz.text, /KATANA1 with COR/);
+assert.match(suz.text, /class="lap-replay"/);
+assert.match(suz.text, /Pit durations are not published/);
+const mot = await get("/races/2026-mec120-rd2-motegi/dashboard");
+assert.match(mot.text, /not classified/i);
+assert.match(mot.text, /class="lap-replay"/);
+const fuji = await get("/races/2026-mec120-rd4-fuji/dashboard");
+assert.match(fuji.text, /shinko1 with COR/);
+assert.match(fuji.text, /class="bump"/);
+assert.match(fuji.text, /no lap chart/i);
 
 const ja = await get("/ja");
 assert.match(ja.text, /<html lang="ja">/);
@@ -53,7 +82,7 @@ const overflows = [];
 for (const width of [1440, 390]) {
   const context = await browser.newContext({ viewport: { width, height: width === 1440 ? 900 : 844 } });
   const page = await context.newPage();
-  for (const route of ["/", "/ja", "/races/weekend", "/ja/races/weekend/dashboard", "/about", "/ja/drivers/profile"]) {
+  for (const route of ["/", "/ja", "/races", "/ja/races/2026-mec120-rd4-fuji/dashboard", "/races/2026-mec120-rd1-suzuka/dashboard", "/about"]) {
     await page.goto(base + route, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     const snap = await page.evaluate(() => ({
