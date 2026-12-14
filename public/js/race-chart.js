@@ -204,6 +204,26 @@
     });
   }
 
+  function fitType() {
+    root.querySelectorAll("svg").forEach((svg) => {
+      const box = svg.viewBox && svg.viewBox.baseVal;
+      const width = svg.getBoundingClientRect().width;
+      if (!box || !box.width || width < 8) return;
+      const svgScale = width / box.width;
+      svg.querySelectorAll("text").forEach((node) => {
+        const small = node.classList.contains("axis-label") || node.classList.contains("col") || node.classList.contains("stage-name") || node.closest(".flag");
+        const size = small ? 11 : 12;
+        const room = 16 * svgScale;
+        const target = Math.min(size, Math.max(8, room * 0.72));
+        const counter = target / (size * svgScale);
+        node.setAttribute("font-size", String(size));
+        const x = Number(node.getAttribute("x") || 0);
+        const y = Number(node.getAttribute("y") || 0);
+        node.setAttribute("transform", `translate(${x} ${y}) scale(${counter}) translate(${-x} ${-y})`);
+      });
+    });
+  }
+
   function show(group, chart, replay) {
     controls.dataset.group = group;
     controls.dataset.chart = chart;
@@ -227,6 +247,7 @@
       }
       maybePlay(svg);
     }
+    fitType();
   }
 
   function follow(svg, no) {
@@ -372,4 +393,6 @@
   }, { threshold: 0.3 });
   root.querySelectorAll(".bump, .lap-replay").forEach((svg) => seen.observe(svg));
   maybePlay(root.querySelector(`[data-panel][data-group="${initialGroup}"][data-chart="a"] .bump, [data-panel][data-group="${initialGroup}"][data-chart="a"] .lap-replay`));
+  fitType();
+  window.addEventListener("resize", fitType);
 })();

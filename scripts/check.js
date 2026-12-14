@@ -13,6 +13,20 @@ for (const hex of hexes) assert.ok(allowed.has(hex.toLowerCase()), `unexpected c
 assert.equal(/rgb\(|hsl\(|oklch\(/i.test(css), false);
 assert.match(css, /repeat\(var\(--cols\)/);
 assert.match(css, /position: sticky/);
+assert.match(css, /Figtree-Light\.woff2/);
+assert.match(css, /Figtree-Medium\.woff2/);
+assert.match(css, /Figtree-Bold\.woff2/);
+assert.match(css, /NotoSansJP-300\.woff2/);
+assert.match(css, /NotoSansJP-500\.woff2/);
+assert.match(css, /NotoSansJP-700\.woff2/);
+assert.match(css, /NotoSerifJP-700\.woff2/);
+assert.equal(/font-weight:\s*(100|200|400|600|800|900)/.test(css), false);
+assert.equal(/Hiragino|Yu Gothic|system-ui|ui-sans|ui-monospace|monospace|Arial|Inter|Roboto|Georgia/.test(css), false);
+for (const file of ["Figtree-Light.woff2", "Figtree-Medium.woff2", "Figtree-Bold.woff2", "NotoSansJP-300.woff2", "NotoSansJP-500.woff2", "NotoSansJP-700.woff2", "NotoSerifJP-700.woff2"]) {
+  assert.equal(fs.existsSync(path.join(root, "public/fonts", file)), true, file);
+}
+assert.equal(fs.existsSync(path.join(root, "public/fonts/NotoSansJP-400.woff2")), false);
+assert.equal(fs.existsSync(path.join(root, "public/fonts/NotoSerifJP-600.woff2")), false);
 
 const leaks = /fairfield|marriott|dormy|mitsui|peninsula|yunomori|yunogo|mashikokan|accommodation|check_in|\bJL51\b|RO_ICV_|ticket #51293|\/home\/|agent-data|gmail|google calendar/i;
 
@@ -82,14 +96,35 @@ const overflows = [];
 for (const width of [1440, 390]) {
   const context = await browser.newContext({ viewport: { width, height: width === 1440 ? 900 : 844 } });
   const page = await context.newPage();
-  for (const route of ["/", "/ja", "/races", "/ja/races/2026-mec120-rd4-fuji/dashboard", "/races/2026-mec120-rd1-suzuka/dashboard", "/about"]) {
+  const routesAtWidth = ["/", "/ja", "/races", "/ja/races", "/about"];
+  for (const id of ["2026-mec120-rd1-suzuka", "2026-mec120-rd2-motegi", "2026-mec120-rd3-okayama", "2026-mec120-rd4-fuji"]) {
+    routesAtWidth.push(`/races/${id}/dashboard`, `/ja/races/${id}/dashboard`);
+  }
+  for (const route of routesAtWidth) {
     await page.goto(base + route, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
-    const snap = await page.evaluate(() => ({
-      inner: window.innerWidth,
-      scroll: document.documentElement.scrollWidth,
-    }));
+    const snap = await page.evaluate(() => {
+      const h1 = document.querySelector("h1");
+      const h1Size = h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0;
+      let max = 0;
+      for (const el of document.querySelectorAll("body *")) {
+        const size = parseFloat(getComputedStyle(el).fontSize);
+        if (size > max) max = size;
+      }
+      const nav = [...document.querySelectorAll(".nav a")];
+      const navTops = nav.map((el) => Math.round(el.getBoundingClientRect().top));
+      return {
+        inner: window.innerWidth,
+        scroll: document.documentElement.scrollWidth,
+        h1Size,
+        max,
+        navWrapped: new Set(navTops).size > 1,
+      };
+    });
     if (snap.scroll > snap.inner) overflows.push(`${route} @${width} ${snap.scroll}>${snap.inner}`);
+    if (snap.max > 40) overflows.push(`${route} @${width} text ${snap.max}px`);
+    if (snap.h1Size && snap.max > snap.h1Size + 0.5) overflows.push(`${route} @${width} text ${snap.max}px above h1 ${snap.h1Size}px`);
+    if (width === 1440 && snap.navWrapped) overflows.push(`${route} @${width} nav wrapped`);
     const selector = width === 390 ? ".menu summary" : ".nav a";
     const target = await page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().height);
     if (target < 44) overflows.push(`${route} @${width} tap target ${target}`);
