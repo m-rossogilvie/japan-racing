@@ -1,0 +1,322 @@
+(function () {
+  const root = document.querySelector("[data-dash-root]");
+  const controls = document.querySelector(".dash-controls");
+  if (!root || !controls) return;
+
+  const XS = [92, 230, 368];
+  const Y0 = 62;
+  const ROW = 22;
+  const ja = document.documentElement.lang === "ja";
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const runs = new WeakMap();
+
+  function yOf(place) {
+    return Y0 + (place - 1) * ROW;
+  }
+
+  function bumpPoint(p0, p1, u) {
+    return [
+      p0[0] + (p1[0] - p0[0]) * (1.5 * u - 1.5 * u * u + u * u * u),
+      p0[1] + (p1[1] - p0[1]) * (3 * u * u - 2 * u * u * u),
+    ];
+  }
+
+  function travelU(local) {
+    if (local <= 0.12) return 0;
+    if (local >= 0.88) return 1;
+    return (local - 0.12) / 0.76;
+  }
+
+  function stageAndU(t) {
+    const clamped = Math.max(0, Math.min(2, t));
+    if (clamped >= 2) return { stage: 1, u: 1 };
+    const stage = clamped >= 1 ? 1 : 0;
+    return { stage, u: travelU(stage === 0 ? clamped : clamped - 1) };
+  }
+
+  function samples(p0, p1, u) {
+    const steps = 13;
+    const pts = [p0];
+    const last = Math.max(1, Math.round(u * steps));
+    for (let i = 1; i <= last; i += 1) pts.push(bumpPoint(p0, p1, Math.min(u, i / steps)));
+    pts[pts.length - 1] = bumpPoint(p0, p1, u);
+    return pts;
+  }
+
+  function coords(car) {
+    return {
+      q: [XS[0], yOf(Number(car.dataset.q))],
+      g: [XS[1], yOf(Number(car.dataset.g))],
+      f: [XS[2], yOf(Number(car.dataset.f))],
+    };
+  }
+
+  function pathFor(car, t) {
+    const c = coords(car);
+    const { stage, u } = stageAndU(t);
+    if (stage === 0) return samples(c.q, c.g, u);
+    return samples(c.q, c.g, 1).concat(samples(c.g, c.f, u).slice(1));
+  }
+
+  function placeCode(n) {
+    return ja ? `${n}位` : `P${n}`;
+  }
+
+  function setTime(svg, t) {
+    const { stage } = stageAndU(t);
+    svg.querySelectorAll(".car").forEach((car) => {
+      const pts = pathFor(car, t);
+      const end = pts[pts.length - 1];
+      car.querySelector(".trail").setAttribute("points", pts.map((p) => `${Math.round(p[0] * 10) / 10},${Math.round(p[1] * 10) / 10}`).join(" "));
+      const dot = car.querySelector(".dot");
+      dot.setAttribute("cx", String(Math.round(end[0] * 10) / 10));
+      dot.setAttribute("cy", String(Math.round(end[1] * 10) / 10));
+      const flag = car.querySelector(".flag");
+      if (flag) flag.setAttribute("transform", `translate(${Math.round(end[0] - 18)} ${Math.round(end[1] - 22)})`);
+    });
+    svg.querySelectorAll(".fin").forEach((label) => {
+      label.setAttribute("opacity", t > 1.6 ? String(Math.min(1, (t - 1.6) / 0.4)) : "0");
+    });
+    const note = svg.querySelector(".back-note");
+    if (note) {
+      note.setAttribute("opacity", t >= 0.88 && t <= 1.25 ? "1" : "0");
+      svg.appendChild(note);
+    }
+    const col = t < 0.88 ? 0 : t < 1.88 ? 1 : 2;
+    svg.querySelectorAll(".guide").forEach((line) => {
+      line.classList.toggle("is-now", Number(line.dataset.col) === col);
+    });
+    const stageName = svg.querySelector(".stage-name");
+    if (stageName) stageName.textContent = svg.dataset[`s${t < 0.88 ? 0 : t < 1.88 ? 1 : 2}`] || "";
+    const read = svg.querySelector(".place-read");
+    const subjectNo = svg.dataset.hasOurs === "1" ? "213" : (svg.dataset.follow || "");
+    const subject = subjectNo ? svg.querySelector(`.car[data-no="${subjectNo}"]`) : null;
+    if (read) {
+      if (!subject) read.textContent = "";
+      else {
+        const y = Number(subject.querySelector(".dot").getAttribute("cy"));
+        const place = Math.round(1 + (y - Y0) / ROW);
+        const prefix = svg.dataset.placeLabel || "";
+        read.textContent = `#${subjectNo} ${prefix} ${placeCode(place)}`;
+      }
+    }
+    svg.dataset.t = String(t);
+  }
+
+  function play(svg) {
+    const id = (runs.get(svg) || 0) + 1;
+    runs.set(svg, id);
+    if (reduced) {
+      setTime(svg, 2);
+      svg.dataset.played = "1";
+      return;
+    }
+    const start = performance.now();
+    function frame(now) {
+      if (runs.get(svg) !== id) return;
+      const t = Math.min(2, ((now - start) / 7000) * 2);
+      setTime(svg, t);
+      if (t < 2) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function maybePlay(svg) {
+    if (!svg || svg.dataset.played === "1") return;
+    if (reduced) {
+      setTime(svg, 2);
+      svg.dataset.played = "1";
+      return;
+    }
+    const rect = svg.getBoundingClientRect();
+    if (rect.width < 2 || rect.bottom < 0 || rect.top > window.innerHeight * 0.92) return;
+    svg.dataset.played = "1";
+    play(svg);
+  }
+
+  function press(group, value) {
+    group.querySelectorAll("button[data-value]").forEach((button) => {
+      button.setAttribute("aria-pressed", button.getAttribute("data-value") === value ? "true" : "false");
+    });
+  }
+
+  function writeUrl(group, chart) {
+    const url = new URL(location.href);
+    if (group === "ama") url.searchParams.delete("group");
+    else url.searchParams.set("group", group);
+    if (chart === "a") url.searchParams.delete("chart");
+    else url.searchParams.set("chart", chart);
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    if (next !== `${location.pathname}${location.search}${location.hash}`) history.replaceState(null, "", next);
+    document.querySelectorAll(".langs a").forEach((link) => {
+      const target = new URL(link.getAttribute("href"), location.origin);
+      ["group", "chart"].forEach((key) => {
+        const value = url.searchParams.get(key);
+        if (value) target.searchParams.set(key, value);
+        else target.searchParams.delete(key);
+      });
+      link.setAttribute("href", `${target.pathname}${target.search}${target.hash}`);
+    });
+  }
+
+  function show(group, chart, replay) {
+    controls.dataset.group = group;
+    controls.dataset.chart = chart;
+    root.querySelectorAll("[data-panel]").forEach((panel) => {
+      panel.hidden = panel.dataset.group !== group || panel.dataset.chart !== chart;
+    });
+    press(controls.querySelector('[data-dash="group"]'), group);
+    press(controls.querySelector('[data-dash="chart"]'), chart);
+    const select = controls.querySelector("[data-dash-select]");
+    if (select) select.value = chart;
+    writeUrl(group, chart);
+    const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump`);
+    if (chart === "a" && svg) {
+      if (replay) {
+        svg.dataset.played = "";
+        runs.set(svg, (runs.get(svg) || 0) + 1);
+        if (!reduced) setTime(svg, 0);
+      }
+      maybePlay(svg);
+    }
+  }
+
+  function follow(svg, no) {
+    const current = svg.dataset.follow || "";
+    const next = current === no || no === "213" ? "" : no;
+    svg.dataset.follow = next;
+    svg.querySelectorAll(".car").forEach((car) => {
+      car.classList.toggle("is-follow", car.dataset.no === next);
+    });
+    const ours = svg.querySelector(".is-ours");
+    const followed = svg.querySelector(".is-follow");
+    svg.querySelectorAll(".car").forEach((car) => {
+      if (!car.classList.contains("is-ours") && !car.classList.contains("is-follow")) svg.appendChild(car);
+    });
+    if (followed) svg.appendChild(followed);
+    if (ours) svg.appendChild(ours);
+    const note = svg.querySelector(".back-note");
+    if (note) svg.appendChild(note);
+    setTime(svg, Number(svg.dataset.t || 2));
+  }
+
+  root.addEventListener("click", (event) => {
+    const car = event.target.closest(".bump .car, .bump .tag");
+    if (car) {
+      const svg = car.closest(".bump");
+      follow(svg, car.dataset.no);
+      return;
+    }
+    const spoke = event.target.closest(".spoke");
+    if (spoke) {
+      const detail = spoke.closest(".dash-panel").querySelector(".star-detail");
+      if (detail) detail.textContent = spoke.dataset.detail || "";
+      return;
+    }
+    const lap = event.target.closest(".lap-row");
+    if (lap) {
+      const detail = lap.nextElementSibling;
+      const open = detail.hidden;
+      lap.closest(".lap-list").querySelectorAll(".lap-detail").forEach((item) => { item.hidden = true; });
+      lap.closest(".lap-list").querySelectorAll(".lap-row").forEach((item) => item.setAttribute("aria-expanded", "false"));
+      detail.hidden = !open;
+      lap.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  });
+
+  root.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const spoke = event.target.closest(".spoke");
+    if (!spoke) return;
+    event.preventDefault();
+    spoke.click();
+  });
+
+  controls.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-value]");
+    if (!button || !controls.contains(button)) return;
+    const kind = button.closest("[data-dash]").dataset.dash;
+    if (kind === "group") show(button.dataset.value, controls.dataset.chart || "a", true);
+    if (kind === "chart") show(controls.dataset.group || "ama", button.dataset.value, true);
+  });
+
+  const select = controls.querySelector("[data-dash-select]");
+  if (select) {
+    select.addEventListener("change", () => {
+      show(controls.dataset.group || "ama", select.value, true);
+    });
+  }
+
+  root.addEventListener("click", (event) => {
+    const button = event.target.closest('.dash-panel [data-dash="stage"] button');
+    if (!button) return;
+    const panel = button.closest(".dash-panel");
+    const key = button.dataset.value;
+    press(button.parentElement, key);
+    const tower = panel.querySelector(".tower");
+    if (tower) reorder(tower, key);
+    const star = panel.querySelector(".star");
+    if (star) setStar(star, key);
+  });
+
+  function reorder(list, key) {
+    const rows = [...list.children];
+    const first = new Map(rows.map((row) => [row, row.getBoundingClientRect()]));
+    rows.sort((a, b) => Number(a.dataset[key]) - Number(b.dataset[key]));
+    rows.forEach((row) => list.appendChild(row));
+    list.dataset.stage = key === "q" ? "quali" : key === "g" ? "grid" : "finish";
+    rows.forEach((row) => {
+      const nc = row.dataset.nc === "1" && key === "f";
+      row.querySelector(".pos").textContent = nc ? "NC" : row.dataset[key];
+      if (reduced) return;
+      const dy = first.get(row).top - row.getBoundingClientRect().top;
+      if (!dy) return;
+      row.style.transition = "none";
+      row.style.transform = `translateY(${dy}px)`;
+      requestAnimationFrame(() => {
+        row.style.transition = "transform 1s linear";
+        row.style.transform = "";
+      });
+    });
+  }
+
+  function setStar(svg, key) {
+    const attr = { q: ["qx", "qy"], g: ["gx", "gy"], f: ["fx", "fy"] }[key];
+    svg.querySelectorAll(".solid").forEach((dot) => {
+      dot.setAttribute("cx", dot.dataset[attr[0]]);
+      dot.setAttribute("cy", dot.dataset[attr[1]]);
+    });
+  }
+
+  const replay = controls.querySelector(".dash-replay");
+  if (replay) {
+    replay.addEventListener("click", () => {
+      const group = controls.dataset.group || "ama";
+      if ((controls.dataset.chart || "a") !== "a") show(group, "a", true);
+      const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump`);
+      if (!svg) return;
+      svg.dataset.played = "";
+      runs.set(svg, (runs.get(svg) || 0) + 1);
+      if (reduced) {
+        setTime(svg, 2);
+        svg.dataset.played = "1";
+        return;
+      }
+      setTime(svg, 0);
+      svg.dataset.played = "1";
+      play(svg);
+    });
+  }
+
+  if (!reduced) root.querySelectorAll(".bump").forEach((svg) => setTime(svg, 0));
+  const initialGroup = controls.dataset.group || "ama";
+  const initialChart = controls.dataset.chart || "a";
+  show(initialGroup, initialChart, false);
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) maybePlay(entry.target);
+    });
+  }, { threshold: 0.3 });
+  root.querySelectorAll(".bump").forEach((svg) => seen.observe(svg));
+  maybePlay(root.querySelector(`[data-panel][data-group="${initialGroup}"][data-chart="a"] .bump`));
+})();

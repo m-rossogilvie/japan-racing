@@ -8,6 +8,7 @@ import { loadSeason } from "../lib/prepare.js";
 import { renderHome } from "../lib/render.js";
 import { activeSession, confirmedRaceStarts, extractInstants, hero, phase } from "../lib/time.js";
 import { createServer } from "../server.js";
+import { dashboardModel } from "../lib/dashboard.js";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const season = JSON.parse(fs.readFileSync(path.join(root, "data", "season.json"), "utf8"));
@@ -61,8 +62,14 @@ const liveHtml = renderHome(prepared, duringGreen, "en");
 assert.match(liveHtml, /Live now/);
 const tbcHtml = renderHome(prepared, Date.parse("2026-10-06T09:00:00+09:00"), "en");
 assert.match(tbcHtml, /Time TBC/);
+assert.match(tbcHtml, /class="kicker">Next/);
+assert.match(tbcHtml, /class="next-bar"/);
+assert.match(tbcHtml, /10:10–11:10 JST/);
 assert.doesNotMatch(tbcHtml, /Live now/);
 assert.doesNotMatch(tbcHtml, /Next: Race/);
+const jaTbc = renderHome(prepared, Date.parse("2026-10-06T09:00:00+09:00"), "ja");
+assert.match(jaTbc, /時刻未定/);
+assert.match(jaTbc, /class="kicker">次/);
 const jaNext = renderHome(prepared, beforeGreen, "ja");
 assert.match(jaNext, /次: 決勝/);
 const jaLiveHtml = renderHome(prepared, duringGreen, "ja");
@@ -116,19 +123,13 @@ assert.match(home.text, /id="race-list"/);
 assert.match(home.text, /id="site-menu"/);
 assert.match(home.text, /新興/);
 assert.match(home.text, /P18 of 23 starters/);
-assert.match(home.text, /class="kicker">Next/);
+assert.match(home.text, /class="kicker">Season/);
+assert.match(home.text, /<h1>Fuji/);
+assert.match(home.text, /published weekends are complete/);
 assert.match(home.text, /Okayama/);
-assert.match(home.text, /Time TBC/);
-assert.match(home.text, /10:10–11:10 JST/);
-assert.match(home.text, /class="who">Ross/);
-assert.match(home.text, /1790602013\.pdf/);
-assert.match(home.text, /1790602277\.pdf/);
-assert.match(home.text, /1790602193\.pdf/);
-assert.match(home.text, /data-sydney/);
 assert.doesNotMatch(home.text, /Timetable not found/);
 assert.doesNotMatch(home.text, /AEST \(UTC\+10\)/);
-assert.match(home.text, /class="menu-race is-spot" href="\/races\/2026-mec120-rd3-okayama"/);
-assert.match(home.text, /class="flag">Next/);
+assert.doesNotMatch(home.text, /class="flag">Next/);
 assert.doesNotMatch(home.text, /Session clock has passed\./);
 assert.doesNotMatch(home.text, /class="kicker">Now/);
 const suzukaRow = (home.text.match(/<a class="race-row"[\s\S]*?<\/a>/g) || []).find((row) => row.includes("2026-scr4-suzuka-vgranz"));
@@ -167,6 +168,7 @@ const pages = [
   "/races/2026-sugo-ccr7-vgranz",
   "/races/2026-scr-final-suzuka",
   "/races/2026-mec120-rd4-fuji",
+  "/races/2026-mec120-rd4-fuji/dashboard",
   "/circuits",
   "/circuits/motegi",
   "/circuits/suzuka",
@@ -301,9 +303,13 @@ const okayama = await get("/races/2026-mec120-rd3-okayama");
 assert.match(okayama.text, /class="flag">Unconfirmed/);
 assert.match(okayama.text, /co-driver unconfirmed/i);
 assert.match(okayama.text, /Not published/);
-assert.match(okayama.text, /Time TBC/);
+assert.match(okayama.text, /10:10–11:10 JST/);
+assert.match(okayama.text, /class="who">Ross/);
+assert.match(okayama.text, /1790602013\.pdf/);
+assert.match(okayama.text, /1790602277\.pdf/);
+assert.match(okayama.text, /1790602193\.pdf/);
+assert.match(okayama.text, /data-sydney/);
 assert.match(okayama.text, /class="cal-link"/);
-assert.match(okayama.text, /class="next-bar"/);
 const ics = await get("/races/2026-mec120-rd3-okayama.ics");
 assert.equal(ics.status, 200);
 assert.match(ics.type, /text\/calendar/);
@@ -372,13 +378,15 @@ assert.match(jaHome.text, /hreflang="en"/);
 assert.match(jaHome.text, /シーズン/);
 assert.match(jaHome.text, /鈴鹿/);
 assert.match(jaHome.text, /岡山/);
-assert.match(jaHome.text, /class="kicker">次/);
-assert.match(jaHome.text, /class="flag">次/);
-assert.match(jaHome.text, /時刻未定/);
-assert.match(jaHome.text, /パドックゲート/);
-assert.match(jaHome.text, /MEC特別スポーツ走行 ②/);
-assert.match(jaHome.text, /フォーメーションラップ/);
+assert.match(jaHome.text, /class="kicker">シーズン/);
+assert.match(jaHome.text, /公表済みの週末はすべて終わっている/);
+assert.doesNotMatch(jaHome.text, /class="kicker">次/);
+assert.doesNotMatch(jaHome.text, /class="flag">次/);
 assert.doesNotMatch(jaHome.text, /進行中/);
+const jaOka = await get("/ja/races/2026-mec120-rd3-okayama");
+assert.match(jaOka.text, /パドックゲート/);
+assert.match(jaOka.text, /MEC特別スポーツ走行 ②/);
+assert.match(jaOka.text, /フォーメーションラップ/);
 
 const jaLive = await get("/ja/races/2026-scr4-suzuka-vgranz");
 assert.equal(jaLive.status, 200);
@@ -463,7 +471,45 @@ const enPaths = [
   ...season.races.map((race) => `/races/${race.id}`),
   ...season.circuits.map((circuit) => `/circuits/${circuit.id}`),
 ];
+const car213 = dashboardModel().groups.ama.cars.find((car) => car.no === 213);
+assert.equal(car213.q, 4);
+assert.equal(car213.g, 20);
+assert.equal(car213.f, 12);
+assert.equal(car213.gain, 8);
+assert.equal(car213.laps, 59);
+assert.equal(car213.best, "1'51.898");
+const all213 = dashboardModel().groups.all.cars.find((car) => car.no === 213);
+assert.equal(all213.q, 11);
+assert.equal(all213.g, 34);
+assert.equal(all213.f, 20);
+assert.equal(all213.gain, 14);
+const dash = await get("/races/2026-mec120-rd4-fuji/dashboard");
+assert.equal(dash.status, 200);
+assert.match(dash.text, /shinko1 with COR/);
+assert.match(dash.text, /Haruto Miyake/);
+assert.match(dash.text, /1'51\.898/);
+assert.match(dash.text, /0\.086 s ahead of #18 \(derived\)/);
+assert.match(dash.text, /no lap-by-lap data/i);
+assert.match(dash.text, /data-q="4"/);
+assert.match(dash.text, /data-g="20"/);
+assert.match(dash.text, /Race replay/);
+assert.equal(leaks.test(dash.text), false, "dashboard");
+const jaDash = await get("/ja/races/2026-mec120-rd4-fuji/dashboard?group=pro&chart=b");
+assert.equal(jaDash.status, 200);
+assert.match(jaDash.text, /三宅 陽大/);
+assert.match(jaDash.text, /算出値/);
+assert.match(jaDash.text, /リプレイ/);
+assert.match(jaDash.text, /最後尾へ/);
+assert.match(jaDash.text, /規定周回未達/);
+assert.match(jaDash.text, /data-chart="b"/);
+assert.match(jaDash.text, /data-group="pro"/);
+assert.doesNotMatch(jaDash.text, /Haruto Miyake/);
+assert.equal(leaks.test(jaDash.text), false, "ja dashboard");
+const fujiPage = await get("/races/2026-mec120-rd4-fuji");
+assert.match(fujiPage.text, /href="\/races\/2026-mec120-rd4-fuji\/dashboard"/);
+
 const urls = enPaths.flatMap((pathname) => (pathname === "/" ? [pathname, "/ja"] : [pathname, `/ja${pathname}`]));
+urls.push("/races/2026-mec120-rd4-fuji/dashboard", "/ja/races/2026-mec120-rd4-fuji/dashboard");
 const browser = await webkit.launch();
 const page = await (await browser.newContext({ ...phone })).newPage();
 const overflows = [];
@@ -493,10 +539,12 @@ for (const url of urls) {
       shots.push([mode, await page.evaluate(measureFit)]);
     }
   }
-  if (url === "/" || url === "/ja") {
+  if (url === "/races/2026-mec120-rd3-okayama" || url === "/ja/races/2026-mec120-rd3-okayama") {
     const sydney = await page.locator(".timetable [data-sydney]").first().innerText();
     assert.match(sydney, /AEDT/, `${url} Sydney clock`);
     assert.doesNotMatch(sydney, /AEST/, `${url} should be on daylight time`);
+  }
+  if (url === "/" || url === "/ja") {
     for (const name of url === "/" ? ["OKAYAMA", "SUZUKA"] : ["岡山", "鈴鹿", "OKAYAMA", "SUZUKA"]) {
       const line = await page.evaluate((name) => {
         const h1 = document.querySelector(".lead h1");
@@ -520,6 +568,18 @@ for (const url of urls) {
   if (url === "/races/2026-scr4-suzuka-vgranz") {
     const formation = await page.locator('[data-iso="2026-10-04T13:25:00+09:00"]').innerText();
     assert.match(formation, /15:25 AEDT/);
+  }
+  if (url.endsWith("/dashboard")) {
+    for (const group of ["ama", "pro", "all"]) {
+      for (const chart of ["a", "b", "c", "d", "e", "f", "g"]) {
+        await page.evaluate(({ group, chart }) => {
+          document.querySelectorAll("[data-panel]").forEach((el) => {
+            el.hidden = !(el.dataset.group === group && el.dataset.chart === chart);
+          });
+        }, { group, chart });
+        shots.push([`${group}-${chart}`, await page.evaluate(measureFit)]);
+      }
+    }
   }
   if (url === "/races/kyle-2026-scr2-suzuka-vita") {
     const formation = await page.locator('[data-iso="2026-06-14T10:45:00+09:00"]').innerText();

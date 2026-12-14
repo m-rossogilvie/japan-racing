@@ -14,6 +14,7 @@ import {
   renderKyle,
   renderNotFound,
   renderRace,
+  renderRaceDashboard,
 } from "./lib/render.js";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -90,6 +91,12 @@ function handle(req, res) {
       "referrer-policy": "strict-origin-when-cross-origin",
       "content-language": lang,
     }, body);
+  }
+
+  const dashboard = bare.match(/^\/races\/([^/]+)\/dashboard$/);
+  if (dashboard) {
+    if (dashboard[1] !== "2026-mec120-rd4-fuji") return page(renderNotFound(lang, origin, bare), 404);
+    return page(renderRaceDashboard(seasonData(), lang, origin, bare, url.searchParams));
   }
 
   const race = bare.match(/^\/races\/([^/]+)$/);
