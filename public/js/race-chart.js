@@ -221,6 +221,14 @@
         const y = Number(node.getAttribute("y") || 0);
         node.setAttribute("transform", `translate(${x} ${y}) scale(${counter}) translate(${-x} ${-y})`);
       });
+      if (svg.classList.contains("scatter")) {
+        const unit = box.width / width;
+        svg.querySelectorAll(".sdot circle").forEach((circle) => {
+          const ring = circle.dataset.ring === "1";
+          circle.setAttribute("r", (4.5 * unit).toFixed(2));
+          circle.setAttribute("stroke-width", ((ring ? 2 : 1) * unit).toFixed(2));
+        });
+      }
     });
   }
 
@@ -277,13 +285,12 @@
       return;
     }
     const dot = event.target.closest(".sdot");
-    if (dot) {
-      markScatter(dot.dataset.id, true);
-      return;
-    }
     const chip = event.target.closest(".legend-chip");
-    if (chip) {
-      markScatter(chip.dataset.id, true);
+    if (dot || chip) {
+      const block = (dot || chip).closest(".chart-block");
+      const id = (dot || chip).dataset.id;
+      block.dataset.stick = block.dataset.stick === id ? "" : id;
+      markScatter(block.dataset.stick);
       return;
     }
     const lap = event.target.closest(".lap-row, .tower-row");
@@ -299,21 +306,35 @@
     }
   });
 
-  function markScatter(id, stick) {
+  function markScatter(id) {
+    const on = Boolean(id);
+    root.querySelectorAll(".scatter").forEach((svg) => svg.classList.toggle("is-filtering", on));
+    root.querySelectorAll(".scatter-legend").forEach((list) => list.classList.toggle("is-filtering", on));
     root.querySelectorAll(".sdot, .legend-chip").forEach((el) => {
-      el.classList.toggle("is-hot", el.dataset.id === id);
+      el.classList.toggle("is-hot", on && el.dataset.id === id);
     });
-    const dot = root.querySelector(`.sdot[data-id="${id}"]`);
-    const tip = dot?.closest(".chart-block")?.querySelector(".scatter-tip");
-    if (!tip || !dot) return;
+    const dot = id ? root.querySelector(`.sdot[data-id="${id}"]`) : null;
+    const tip = (dot || root).closest(".chart-block")?.querySelector(".scatter-tip") || root.querySelector(".scatter-tip");
+    if (!tip) return;
+    if (!dot) {
+      tip.textContent = "";
+      return;
+    }
     const laps = ja ? `${dot.dataset.laps}周` : `${dot.dataset.laps} laps`;
     tip.textContent = `#${dot.dataset.no} ${dot.dataset.driver} · ${dot.dataset.best} · ${laps}`;
-    if (stick) tip.dataset.stick = id;
+    const own = dot.closest(".chart-block")?.querySelector(".scatter-tip");
+    if (own) own.textContent = tip.textContent;
   }
 
   root.addEventListener("pointerover", (event) => {
-    const dot = event.target.closest(".sdot");
-    if (dot) markScatter(dot.dataset.id, false);
+    const hit = event.target.closest(".sdot, .legend-chip");
+    if (hit) markScatter(hit.dataset.id);
+  });
+  root.addEventListener("pointerout", (event) => {
+    const block = event.target.closest(".chart-block");
+    if (!block || (event.relatedTarget && block.contains(event.relatedTarget))) return;
+    if (block.dataset.stick) return;
+    markScatter("");
   });
 
   root.addEventListener("click", (event) => {
