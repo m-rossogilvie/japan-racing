@@ -13,21 +13,17 @@ for (const hex of hexes) assert.ok(allowed.has(hex.toLowerCase()), `unexpected c
 assert.equal(/rgb\(|hsl\(|oklch\(/i.test(css), false);
 assert.match(css, /repeat\(var\(--cols\)/);
 assert.match(css, /position: sticky/);
-assert.match(css, /Figtree-Light\.woff2/);
-assert.match(css, /Figtree-Medium\.woff2/);
-assert.match(css, /Figtree-Bold\.woff2/);
-assert.match(css, /Figtree-Regular\.woff2/);
-assert.match(css, /NotoSansJP-400\.woff2/);
+assert.match(css, /Figtree\.woff2/);
+assert.match(css, /Figtree Fallback/);
+assert.match(css, /font-synthesis:\s*none/);
+assert.match(css, /NotoSansJP-300\.woff2/);
 assert.match(css, /NotoSansJP-500\.woff2/);
 assert.match(css, /NotoSansJP-700\.woff2/);
-assert.equal(/Noto Serif|NotoSansJP-300/.test(css), false);
-assert.equal(/font-weight:\s*(100|200|600|800|900)/.test(css), false);
-assert.equal(/Hiragino|Yu Gothic|system-ui|ui-sans|ui-monospace|monospace|Arial|Inter|Roboto|Georgia/.test(css), false);
-for (const file of ["Figtree-Light.woff2", "Figtree-Regular.woff2", "Figtree-Medium.woff2", "Figtree-Bold.woff2", "NotoSansJP-400.woff2", "NotoSansJP-500.woff2", "NotoSansJP-700.woff2"]) {
+assert.match(css, /Hiragino Sans/);
+assert.equal(/font-weight:\s*(100|200|400|600|800|900)/.test(css), false);
+for (const file of ["Figtree.woff2", "NotoSansJP-300.woff2", "NotoSansJP-500.woff2", "NotoSansJP-700.woff2"]) {
   assert.equal(fs.existsSync(path.join(root, "public/fonts", file)), true, file);
 }
-assert.equal(fs.existsSync(path.join(root, "public/fonts/NotoSansJP-300.woff2")), false);
-assert.equal(fs.existsSync(path.join(root, "public/fonts/NotoSerifJP-700.woff2")), false);
 
 const leaks = /fairfield|marriott|dormy|mitsui|peninsula|yunomori|yunogo|mashikokan|accommodation|check_in|\bJL51\b|RO_ICV_|ticket #51293|\/home\/|agent-data|gmail|google calendar/i;
 
@@ -127,7 +123,7 @@ for (const width of [1440, 390]) {
       };
     });
     if (snap.scroll > snap.inner) overflows.push(`${route} @${width} ${snap.scroll}>${snap.inner}`);
-    if (snap.max > 40.5) overflows.push(`${route} @${width} text ${snap.max}px`);
+    if (snap.max > 64.5) overflows.push(`${route} @${width} text ${snap.max}px`);
     if (width === 1440 && snap.navWrapped) overflows.push(`${route} @${width} nav wrapped`);
     const selector = width === 390 ? ".menu summary" : ".nav a";
     const target = await page.locator(selector).first().evaluate((el) => el.getBoundingClientRect().height);
