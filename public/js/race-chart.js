@@ -276,10 +276,14 @@
       follow(svg, car.dataset.no);
       return;
     }
-    const spoke = event.target.closest(".spoke");
-    if (spoke) {
-      const detail = spoke.closest(".dash-panel").querySelector(".star-detail");
-      if (detail) detail.textContent = spoke.dataset.detail || "";
+    const dot = event.target.closest(".sdot");
+    if (dot) {
+      markScatter(dot.dataset.id, true);
+      return;
+    }
+    const chip = event.target.closest(".legend-chip");
+    if (chip) {
+      markScatter(chip.dataset.id, true);
       return;
     }
     const lap = event.target.closest(".lap-row, .tower-row");
@@ -295,28 +299,22 @@
     }
   });
 
-  root.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    const spoke = event.target.closest(".spoke");
-    if (!spoke) return;
-    event.preventDefault();
-    spoke.click();
-  });
-
-  controls.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-value]");
-    if (!button || !controls.contains(button)) return;
-    const kind = button.closest("[data-dash]").dataset.dash;
-    if (kind === "group") show(button.dataset.value, controls.dataset.chart || "a", true);
-    if (kind === "chart") show(controls.dataset.group || "ama", button.dataset.value, true);
-  });
-
-  const select = controls.querySelector("[data-dash-select]");
-  if (select) {
-    select.addEventListener("change", () => {
-      show(controls.dataset.group || "ama", select.value, true);
+  function markScatter(id, stick) {
+    root.querySelectorAll(".sdot, .legend-chip").forEach((el) => {
+      el.classList.toggle("is-hot", el.dataset.id === id);
     });
+    const dot = root.querySelector(`.sdot[data-id="${id}"]`);
+    const tip = dot?.closest(".chart-block")?.querySelector(".scatter-tip");
+    if (!tip || !dot) return;
+    const laps = ja ? `${dot.dataset.laps}周` : `${dot.dataset.laps} laps`;
+    tip.textContent = `#${dot.dataset.no} ${dot.dataset.driver} · ${dot.dataset.best} · ${laps}`;
+    if (stick) tip.dataset.stick = id;
   }
+
+  root.addEventListener("pointerover", (event) => {
+    const dot = event.target.closest(".sdot");
+    if (dot) markScatter(dot.dataset.id, false);
+  });
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest('.dash-panel [data-dash="stage"] button');
@@ -326,8 +324,6 @@
     press(button.parentElement, key);
     const tower = panel.querySelector(".tower");
     if (tower) reorder(tower, key);
-    const star = panel.querySelector(".star");
-    if (star) setStar(star, key);
   });
 
   function reorder(list, key) {
@@ -351,19 +347,10 @@
     });
   }
 
-  function setStar(svg, key) {
-    const attr = { q: ["qx", "qy"], g: ["gx", "gy"], f: ["fx", "fy"] }[key];
-    svg.querySelectorAll(".solid").forEach((dot) => {
-      dot.setAttribute("cx", dot.dataset[attr[0]]);
-      dot.setAttribute("cy", dot.dataset[attr[1]]);
-    });
-  }
-
-  const replay = controls.querySelector(".dash-replay");
+  const replay = root.querySelector(".dash-replay");
   if (replay) {
     replay.addEventListener("click", () => {
       const group = controls.dataset.group || "ama";
-      if ((controls.dataset.chart || "a") !== "a") show(group, "a", true);
       const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump, [data-panel][data-group="${group}"][data-chart="a"] .lap-replay`);
       if (!svg) return;
       svg.dataset.played = "";
@@ -386,15 +373,20 @@
     root.querySelectorAll(".lap-replay").forEach((svg) => setLaps(svg, 1 / Number(svg.dataset.laps || 1)));
   }
   const initialGroup = controls.dataset.group || "ama";
-  const initialChart = controls.dataset.chart || "a";
-  show(initialGroup, initialChart, false);
+  document.querySelectorAll(".lang-switch a").forEach((link) => {
+    const target = new URL(link.getAttribute("href"), location.origin);
+    if (initialGroup === "ama") target.searchParams.delete("group");
+    else target.searchParams.set("group", initialGroup);
+    link.setAttribute("href", `${target.pathname}${target.search}${target.hash}`);
+  });
   const seen = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) maybePlay(entry.target);
+      if (!entry.isIntersecting) return;
+      fitType();
+      if (entry.target.matches(".bump, .lap-replay")) maybePlay(entry.target);
     });
-  }, { threshold: 0.3 });
-  root.querySelectorAll(".bump, .lap-replay").forEach((svg) => seen.observe(svg));
-  maybePlay(root.querySelector(`[data-panel][data-group="${initialGroup}"][data-chart="a"] .bump, [data-panel][data-group="${initialGroup}"][data-chart="a"] .lap-replay`));
+  }, { rootMargin: "240px", threshold: 0.15 });
+  root.querySelectorAll("svg").forEach((svg) => seen.observe(svg));
   fitType();
   window.addEventListener("resize", fitType);
 })();

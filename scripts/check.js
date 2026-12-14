@@ -71,7 +71,7 @@ for (const id of ["2026-mec120-rd1-suzuka", "2026-mec120-rd2-motegi", "2026-mec1
 const suz = await get("/races/2026-mec120-rd1-suzuka/dashboard");
 assert.match(suz.text, /KATANA1 with COR/);
 assert.match(suz.text, /class="lap-replay"/);
-assert.match(suz.text, /Pit durations are not published/);
+assert.match(suz.text, /Pit-stop durations/);
 const mot = await get("/races/2026-mec120-rd2-motegi/dashboard");
 assert.match(mot.text, /not classified/i);
 assert.match(mot.text, /class="lap-replay"/);
