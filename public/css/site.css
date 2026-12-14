@@ -509,7 +509,8 @@ h3 { font-size: var(--h3); font-weight: 500; letter-spacing: 0; }
 
 .foot a { color: var(--paper); }
 
-html[lang="ja"] body { font-weight: 400; word-break: keep-all; line-break: strict; }
+html[lang="ja"] body,
+html[lang="ja"] .lede { font-weight: 400; word-break: keep-all; line-break: strict; }
 
 .mast, .foot, .menu-panel { font-weight: 400; }
 
