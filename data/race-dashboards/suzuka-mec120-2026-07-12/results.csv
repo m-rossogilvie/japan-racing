@@ -1,0 +1,59 @@
+class,pos,no,team,laps,total_time,total_sec,gap,avg_kmh,avg_lap_sec_derived,classified,note
+v.Granz Pro-Ama,1,31,G-TECH,42,2:00'27.300,7227.3,,,172.079,true,
+v.Granz Pro-Ama,2,51,ﾙ･ﾍﾟｰﾙﾚｰｼﾝｸﾞv.Granz,42,2:00'33.000,7233,5.700,,172.214,true,
+v.Granz Pro-Ama,3,2,TMR v.Granz,42,2:00'34.646,7234.646,7.346,,172.253,true,
+v.Granz Pro-Ama,4,888,Gallery Crane,42,2:00'42.534,7242.534,15.234,,172.441,true,
+v.Granz Pro-Ama,5,66,KF MOTORSPORT v.Granz,42,2:00'46.439,7246.439,19.139,,172.534,true,
+v.Granz Pro-Ama,6,22,ﾓﾉｺﾚ,42,2:00'48.901,7248.901,21.601,,172.593,true,"+5 s time penalty (MEC App.1-6, dangerous act under SC) [*2]"
+v.Granz Pro-Ama,7,111,NILZZ,42,2:02'04.683,7324.683,1'37.383,,174.397,true,+30 s x2 added to result (MEC120 App.1-5 overtaking under SC; App.1-13 overtaking at SC restart) [*3]
+v.Granz Pro-Ama,8,26,TOUR TEE RACING V.Granz,42,2:02'46.258,7366.258,2'18.958,,175.387,true,
+v.Granz Pro-Ama,9,17,Hash9motoroilｱｷﾗﾝﾄﾞVG,41,2:00'35.151,7235.151,1Lap,,176.467,true,
+v.Granz Pro-Ama,10,19,SHINSEI with Kﾃｯｸ,41,2:00'41.328,7241.328,1Lap,,176.618,true,
+v.Granz Pro-Ama,11,23,JAYLOCK M&M v.G,41,2:00'46.598,7246.598,1Lap,,176.746,true,
+v.Granz Pro-Ama,12,38,AC MINDS v.Granz,41,2:00'52.892,7252.892,1Lap,,176.9,true,"Drive-through penalty (SCR series reg 55-15, jump start) [*4]"
+v.Granz Pro-Ama,13,13,OBK motorsports,40,2:00'52.822,7252.822,2Laps,,181.321,true,
+v.Granz Pro-Ama,14,88,金星工業楽しんじゃうv.Granz,40,2:01'16.228,7276.228,2Laps,,181.906,true,
+v.Granz Pro-Ama,15,57,FCJ 57 Granz,38,2:01'27.966,7287.966,4Laps,,191.789,true,"Drive-through penalty (MEC App.1-13, overtaking at SC restart) [*10]"
+v.Granz Pro-Ama,,102,ｱｲﾌｫｱ神戸v Granz,21,1:08'29.941,4109.941,21Laps,,195.711,false,
+v.Granz Ama-Ama,1,72,ﾀﾞｲﾜN通商ｱｷﾗﾝﾄﾞV.Granz,42,2:00'21.863,7221.863,,,171.949,true,"Drive-through penalty (MEC reg 19-1, pit-lane speed) [*1]"
+v.Granz Ama-Ama,2,779,SAKAE MOTORSPORTS,42,2:01'17.213,7277.213,55.350,,173.267,true,
+v.Granz Ama-Ama,3,170,BRP★NUTEC 制動屋v.Granz,41,2:00'44.920,7244.92,1Lap,,176.705,true,
+v.Granz Ama-Ama,4,181,RZERO RACING v.Granz,41,2:00'48.017,7248.017,1Lap,,176.781,true,
+v.Granz Ama-Ama,5,15,ｱｲﾌｫｱ神戸,41,2:00'48.324,7248.324,1Lap,,176.788,true,
+v.Granz Ama-Ama,6,77,ﾜｯﾊﾟｸﾗﾌﾞ v.Granz,41,2:00'53.713,7253.713,1Lap,,176.92,true,
+v.Granz Ama-Ama,7,118,ｽｶﾞﾜﾗくんﾚｰｼﾝｸﾞ☆Granz,41,2:00'56.183,7256.183,1Lap,,176.98,true,
+v.Granz Ama-Ama,8,90,AIZOME with K2garage,41,2:01'06.350,7266.35,1Lap,,177.228,true,
+v.Granz Ama-Ama,9,75,ﾌｧｲﾌﾞｺｱｼﾞｬﾊﾟﾝv.granz,41,2:01'13.899,7273.899,1Lap,,177.412,true,
+v.Granz Ama-Ama,10,99,NILZZ,41,2:01'23.000,7283,1Lap,,177.634,true,
+v.Granz Ama-Ama,11,12,KF MOTORSPORT v.Granz,41,2:01'30.475,7290.475,1Lap,,177.816,true,
+v.Granz Ama-Ama,12,82,群馬ﾄﾖﾍﾟｯﾄTeamRiNoAｱｲｻﾞﾜ,40,2:00'30.580,7230.58,2Laps,,180.764,true,
+v.Granz Ama-Ama,13,27,Zaki Racing v.Granz,40,2:00'53.832,7253.832,2Laps,,181.346,true,
+v.Granz Ama-Ama,14,213,KATANA1 with COR,40,2:01'10.179,7270.179,2Laps,,181.754,true,
+v.Granz Ama-Ama,15,11,ｶﾞﾚｰｼﾞﾌﾟﾗﾁﾅv.Granz,40,2:01'19.429,7279.429,2Laps,,181.986,true,
+v.Granz Ama-Ama,16,58,KAPUKA☆55MOTO☆vG,40,2:02'01.897,7321.897,2Laps,,183.047,true,
+v.Granz Ama-Ama,17,901,:::DESIGN GROW:::,39,2:01'07.424,7267.424,3Laps,,186.344,true,
+v.Granz Ama-Ama,,18,ｵｵﾊｼ@ASLAN V.Granz,39,1:54'16.603,6856.603,3Laps,,175.81,false,"30 s penalty stop (MEC reg 29-13, pit work) [*11]; listed below the finish line with no position"
+v.Granz Ama-Ama,,61,KKﾖﾈﾀﾆ ｱｷﾗﾝﾄﾞv.Granz,31,1:41'01.940,6061.94,11Laps,,195.546,false,
+VITA Pro-Ama,1,105,ﾖｼﾑﾗｵｰﾄvita,41,2:02'28.226,7348.226,,,179.225,true,"+30 s added to result (MEC reg 29-16, pit work) [*5]"
+VITA Pro-Ama,2,714,FinalLapRacing,40,2:01'25.763,7285.763,1Lap,,182.144,true,
+VITA Pro-Ama,3,55,RaiseUP TONE VITA,40,2:02'14.684,7334.684,1Lap,,183.367,true,"+30 s added to result (MEC App.1-6, dangerous act under SC) [*9]"
+VITA Pro-Ama,4,610,恒志堂ﾚｰｼﾝｸﾞVITA ﾛﾄ号,40,2:03'00.457,7380.457,1Lap,,184.511,true,"+30 s added to result (MEC reg 28-4, mandatory driver-change pit stop) [*6]"
+VITA Pro-Ama,5,910,恒志堂ﾚｰｼﾝｸﾞVITA910号機,39,2:01'09.658,7269.658,2Laps,,186.401,true,
+VITA Pro-Ama,6,64,SATORI COIN,39,2:01'20.562,7280.562,2Laps,,186.681,true,
+VITA Pro-Ama,7,83,ﾌﾟﾗﾁﾅ 恵比寿 制動屋 NUTEC,39,2:01'29.401,7289.401,2Laps,,186.908,true,"+30 s added to result (MEC reg 29-16, pit work) [*5]"
+VITA Pro-Ama,,120,BIOAGEN･Shell･MARS01,34,1:42'51.624,6171.624,7Laps,,181.518,false,"+30 s added to result (MEC App.1-6, dangerous act under SC) [*9]"
+VITA Ama-Ama,1,8,東京IRC社員募集中vivoVITA,41,2:01'35.969,7295.969,,,177.95,true,
+VITA Ama-Ama,2,158,Luft with ABBEY VITA,41,2:01'45.475,7305.475,9.506,,178.182,true,
+VITA Ama-Ama,3,25,なかてつ×金星工業 VITA,41,2:02'04.778,7324.778,28.809,,178.653,true,
+VITA Ama-Ama,4,568,RACO,41,2:02'16.790,7336.79,40.821,,178.946,true,
+VITA Ama-Ama,5,106,恵比寿ﾄｺﾄｺVITA,41,2:02'33.677,7353.677,57.708,,179.358,true,"+30 s added to result (MEC reg 28-4, mandatory driver-change pit stop) [*6]"
+VITA Ama-Ama,6,9,ｸﾞﾗｯｸ&KTS Vita,40,2:01'21.427,7281.427,1Lap,,182.036,true,
+VITA Ama-Ama,7,47,大阪ｻﾔﾏ&髙橋ﾓｰﾀｰｽVITA☆F,40,2:01'30.718,7290.718,1Lap,,182.268,true,
+VITA Ama-Ama,8,7,ﾌﾞﾘｯﾄﾞ VITA-01,40,2:01'31.034,7291.034,1Lap,,182.276,true,
+VITA Ama-Ama,9,475,AMORE Racing with F,40,2:01'42.162,7302.162,1Lap,,182.554,true,"Drive-through penalty (SCR series reg 55-15, jump start) [*4]"
+VITA Ama-Ama,10,94,RSかなやｴﾝﾄﾞﾚｽVITA,40,2:01'54.166,7314.166,1Lap,,182.854,true,"+30 s added to result (MEC reg 29-19, pit work) [*7]"
+VITA Ama-Ama,11,3,GETWILD緑のたぬきASLAN,40,2:01'55.369,7315.369,1Lap,,182.884,true,
+VITA Ama-Ama,12,525,ｸﾞﾗｯｸ&CHAY,40,2:01'57.495,7317.495,1Lap,,182.937,true,
+VITA Ama-Ama,13,125,Chelsea RS VITA,40,2:02'00.817,7320.817,1Lap,,183.02,true,"+30 s added to result (MEC reg 29-4, pit work) [*8]"
+VITA Ama-Ama,14,183,ｽﾘｰﾜｲﾄﾞﾚｰｼﾝｸﾞ･ﾚﾌﾟﾘｽﾎﾟｰﾂ,36,2:02'17.847,7337.847,5Laps,,203.829,true,"+30 s added to result (MEC reg 29-16, pit work) [*5]"
+VITA Ama-Ama,,33,GO&FUN前嶋工業MSE試作屋VITA,,,,,,,false,D.N.S. (did not start)

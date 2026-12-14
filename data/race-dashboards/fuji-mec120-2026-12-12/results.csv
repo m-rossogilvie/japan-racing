@@ -1,0 +1,58 @@
+class,pos,no,team,laps,total_time,total_sec,gap,avg_kmh,avg_lap_sec_derived,classified,note
+v.Granz Pro-Ama,1,31,G-TECH,61,2:01'20.312,7280.312,,137.486,119.349,true,
+v.Granz Pro-Ama,2,38,AC MINDS v.Granz,61,2:01'35.490,7295.49,15.178,137.2,119.598,true,
+v.Granz Pro-Ama,3,2,TMR v.Granz,61,2:01'50.932,7310.932,30.620,136.91,119.851,true,
+v.Granz Pro-Ama,4,111,NILZZ,61,2:02'30.872,7350.872,1'10.560,136.166,120.506,true,
+v.Granz Pro-Ama,5,51,ル・ペールレーシングv.Granz,61,2:02'31.223,7351.223,1'10.911,136.16,120.512,true,
+v.Granz Pro-Ama,6,22,モノコレ,61,2:02'34.308,7354.308,1'13.996,136.103,120.562,true,
+v.Granz Pro-Ama,7,57,FCJ 57 Granz,61,2:02'49.319,7369.319,1'29.007,135.825,120.809,true,
+v.Granz Pro-Ama,8,26,TOUR TEE RACING v.G,59,2:01'45.349,7305.349,2 laps,132.518,123.819,true,
+v.Granz Pro-Ama,9,23,JAYLOCK M&M v.G,57,2:01'53.401,7313.401,4 laps,127.879,128.305,true,
+v.Granz Pro-Ama,10,13,OBK motorsports,56,2:02'15.142,7335.142,5 laps,125.261,130.985,true,
+v.Granz Pro-Ama,,19,SHINSEI with Kテック,37,1:17'51.863,4671.863,24 laps,129.862,126.267,false,
+v.Granz Pro-Ama,,102,アイフォア神戸v.Granz,31,1:08'35.845,4115.845,30 laps,123.459,132.769,false,
+v.Granz Pro-Ama,,66,KF MOTORSPORT vGranz,21,44'34.482,2674.482,40 laps,128.574,127.356,false,
+v.Granz Pro-Ama,,17,アキランドv.Granz,17,40'23.325,2423.325,44 laps,114.785,142.549,false,
+v.Granz Ama-Ama,1,75,ファイブコアジャパンv.Granz,61,2:01'06.856,7266.856,,137.741,119.129,true,
+v.Granz Ama-Ama,2,72,ダイワN通商アキランドV.Granz,61,2:02'17.479,7337.479,1'10.623,136.415,120.287,true,*1 drive-through (driver in car while refuelling) + 1 s penalty stop (pit stop 1 s short of 200 s)
+v.Granz Ama-Ama,3,82,群馬トヨペットTeamRiNoAアイザワ,61,2:02'26.427,7346.427,1'19.571,136.249,120.433,true,
+v.Granz Ama-Ama,4,779,SAKAE MOTORSPORTS,60,2:01'21.301,7281.301,1 lap,135.211,121.355,true,
+v.Granz Ama-Ama,5,61,KKヨネタニ アキランドv.Granz,60,2:01'45.349,7305.349,1 lap,134.766,121.756,true,*2 2 s penalty stop (pit stop 2 s short of 200 s)
+v.Granz Ama-Ama,6,15,岡部自動車アイフォア神戸v.Granz,60,2:02'33.842,7353.842,1 lap,133.877,122.564,true,
+v.Granz Ama-Ama,7,11,RUF GIGS Ride Racing,60,2:02'43.863,7363.863,1 lap,133.695,122.731,true,
+v.Granz Ama-Ama,8,88,金星工業たのしんじゃうv.Granz,60,2:03'04.399,7384.399,1 lap,133.323,123.073,true,
+v.Granz Ama-Ama,9,118,スガワラくんレーシング☆Granz,59,2:01'07.531,7267.531,2 laps,133.207,123.178,true,*3 reprimand (off track after black/white flag)
+v.Granz Ama-Ama,10,181,RZERO RACING v.Granz,59,2:01'18.296,7278.296,2 laps,133.01,123.361,true,*4 1 s penalty stop (pit stop 1 s short)
+v.Granz Ama-Ama,11,58,KAPUKA☆55MOTO☆vG,59,2:01'29.067,7289.067,2 laps,132.814,123.544,true,
+v.Granz Ama-Ama,12,213,shinko1 with COR,59,2:01'47.106,7307.106,2 laps,132.486,123.849,true,
+v.Granz Ama-Ama,13,18,オオハシ@ASLAN V.Granz,59,2:01'47.192,7307.192,2 laps,132.484,123.851,true,
+v.Granz Ama-Ama,14,901,:::DESIGN GROW:::,59,2:01'54.357,7314.357,2 laps,132.354,123.972,true,*5 drive-through (overtaking under yellow)
+v.Granz Ama-Ama,15,170,BRP★NUTEC 制動屋v.Granz,59,2:02'42.463,7362.463,2 laps,131.489,124.788,true,"*6 ¥20,000 fine (pit-lane speeding 70.0 km/h, pre-race)"
+v.Granz Ama-Ama,16,12,KF MOTORSPORT vGranz,58,2:01'20.345,7280.345,3 laps,130.716,125.523,true,
+v.Granz Ama-Ama,17,77,ワッパクラブ v.Granz,57,2:01'50.196,7310.196,4 laps,127.935,128.249,true,
+v.Granz Ama-Ama,18,99,NILZZ,57,2:02'02.514,7322.514,4 laps,127.72,128.465,true,
+v.Granz Ama-Ama,,90,AIZOME with K2garage,41,1:25'29.100,5129.1,20 laps,131.096,125.1,false,
+v.Granz Ama-Ama,,27,Zaki Racing v.Granz,10,19'54.609,1194.609,51 laps,136.592,119.461,false,
+VITA Ama-Ama,1,214,CircuitOrange Racing,57,2:01'50.577,7310.577,,127.929,128.256,true,
+VITA Ama-Ama,2,94,RSかなやエンドレスVITA,57,2:02'54.353,7374.353,1'03.776,126.822,129.375,true,
+VITA Ama-Ama,3,334,334Project VITA,56,2:01'33.655,7293.655,1 lap,125.973,130.244,true,
+VITA Ama-Ama,4,525,CircuitOrange Racing,56,2:02'05.555,7325.555,1 lap,125.425,130.813,true,
+VITA Ama-Ama,5,3,GETWILD緑のたぬきASLAN,55,2:01'36.293,7296.293,2 laps,123.676,132.66,true,
+VITA Ama-Ama,6,240,OPTIMUS☆BBS☆VITA-01,54,2:01'14.174,7274.174,3 laps,121.794,134.707,true,*9 13 s penalty stop (pit stop 13 s short)
+VITA Ama-Ama,7,10,専門学校 東京工科自動車大学校,54,2:01'18.372,7278.372,3 laps,121.724,134.785,true,
+VITA Ama-Ama,8,529,スティルウェイwithフェイトVITA,53,2:02'29.890,7349.89,4 laps,118.305,138.677,true,
+VITA Ama-Ama,9,555,RaiseUP Vita01,52,2:02'44.178,7364.178,5 laps,115.844,141.619,true,
+VITA Ama-Ama,10,25,なかてつ×金星工業 VITA,51,2:03'04.717,7384.717,6 laps,113.298,144.798,true,
+VITA Ama-Ama,11,14,RDS Vita,49,2:01'10.254,7270.254,8 laps,110.563,148.373,true,*10 drive-through (left garage with engine running)
+VITA Ama-Ama,,8,東京IRC社員募集中vivoVITA,42,1:32'06.910,5526.91,15 laps,124.632,131.593,false,
+VITA Pro-Ama,1,83,プラチナ恵比寿制動屋NUTEC,57,2:01'45.600,7305.6,,128.016,128.168,true,
+VITA Pro-Ama,2,714,FinalLapRacing,57,2:01'46.690,7306.69,1.090,127.997,128.188,true,
+VITA Pro-Ama,3,610,恒志堂レーシングVITA ロト号,57,2:02'06.102,7326.102,,127.658,128.528,true,*7 31 s added to race time (pit stop 1 s short); printed gap not legible on scan
+VITA Pro-Ama,4,120,BIOAGEN-Shell-MARS01,57,2:02'32.925,7352.925,47.325,127.192,128.999,true,
+VITA Pro-Ama,5,37,Linxas VITA,57,2:02'53.218,7373.218,1'07.618,126.842,129.355,true,
+VITA Pro-Ama,6,4,グッドスマイル初音ミクVITA,57,2:02'53.296,7373.296,1'07.696,126.841,129.356,true,
+VITA Pro-Ama,7,210,JOBU VITA-01,57,2:03'02.655,7382.655,1'17.055,126.68,129.52,true,
+VITA Pro-Ama,8,24,Kids.com HELM VITA,56,2:01'50.157,7310.157,1 lap,125.689,130.539,true,"*8 ¥20,000 fine (pit-lane speeding 76.3 km/h)"
+VITA Pro-Ama,9,105,ヨシムラオートvita,56,2:02'32.207,7352.207,1 lap,124.97,131.289,true,
+VITA Pro-Ama,10,55,RaiseUP GO&FUN VITA,55,2:01'44.897,7304.897,2 laps,123.531,132.816,true,
+VITA Pro-Ama,11,21,BRP★VITA-01,50,2:01'35.674,7295.674,7 laps,112.429,145.913,true,

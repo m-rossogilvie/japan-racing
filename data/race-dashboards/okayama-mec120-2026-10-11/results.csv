@@ -1,0 +1,51 @@
+class,pos,no,team,laps,total_time,total_sec,gap,gap_to_car_ahead,avg_kmh_derived,avg_lap_sec_derived,classified,note
+v.Granz Pro-Ama,1,2,TMR v.Granz,64,2h00'25.368,7225.368,,,118.08,112.896,true,
+v.Granz Pro-Ama,2,38,AC MINDS v.Granz,64,2h00'46.036,7246.036,20.668,20.668,117.743,113.219,true,
+v.Granz Ama-Ama,3,75,ファイブコアジャパン v.Granz,64,2h01'00.833,7260.833,35.465,14.797,117.503,113.451,true,
+v.Granz Pro-Ama,4,66,KF MOTORSPORT vGranz,64,2h01'02.121,7262.121,36.753,1.288,117.482,113.471,true,
+v.Granz Ama-Ama,5,72,ダイワN通商アキランド v.Granz,64,2h01'07.507,7267.507,42.139,5.386,117.395,113.555,true,
+v.Granz Pro-Ama,6,19,SHINSEI with Kテック,64,2h01'17.788,7277.788,52.420,10.281,117.229,113.715,true,
+v.Granz Pro-Ama,7,31,G-TECH,64,2h01'30.196,7290.196,1'04.828,12.408,117.03,113.909,true,
+v.Granz Ama-Ama,8,61,KKヨネタニ アキランド v.Granz,64,2h01'45.511,7305.511,1'20.143,15.315,116.785,114.149,true,
+v.Granz Pro-Ama,9,57,FCJ 57 Granz,64,2h01'48.251,7308.251,1'22.883,2.740,116.741,114.191,true,
+v.Granz Ama-Ama,10,51,ル・ペールレーシング v.Granz,64,2h02'02.879,7322.879,1'37.511,14.628,116.508,114.42,true,
+v.Granz Ama-Ama,11,18,オオハシ@ASLAN V.Granz,64,2h02'19.949,7339.949,1'54.581,17.070,116.237,114.687,true,"*6 +35 s added to result (16:37): pit stay time violation, MEC Reg. Art 28-2"
+v.Granz Ama-Ama,12,58,KAPUKA☆55MOTO☆VG,63,2h00'47.714,7247.714,1 Lap,1 Lap,115.877,115.043,true,
+v.Granz Ama-Ama,13,15,岡部自動車アイフォア神戸 v.Granz,63,2h01'05.451,7265.451,1 Lap,17.737,115.594,115.325,true,
+v.Granz Ama-Ama,14,90,AIZOME with K2garage,63,2h01'08.531,7268.531,1 Lap,3.080,115.545,115.374,true,
+v.Granz Pro-Ama,15,102,アイフォア神戸 v.Granz,63,2h01'22.778,7282.778,1 Lap,14.247,115.319,115.6,true,"*1 +30 s added to result (9:13): tyre-use rule, MEC Reg. Art 15-2 ①"
+v.Granz Ama-Ama,16,12,KF MOTORSPORT vGranz,63,2h01'40.271,7300.271,1 Lap,17.493,115.042,115.877,true,
+v.Granz Ama-Ama,17,181,RZERO RACING v.Granz,63,2h01'42.291,7302.291,1 Lap,2.020,115.011,115.909,true,Black-and-white flag 16:10 (driving manners vs #77)
+v.Granz Ama-Ama,18,170,BRP★NUTEC 制動屋 v.Granz,63,2h01'55.336,7315.336,1 Lap,13.045,114.805,116.116,true,
+v.Granz Ama-Ama,19,118,スガワラくんレーシング☆Granz,62,2h00'27.332,7227.332,2 Laps,1 Lap,114.359,116.57,true,
+v.Granz Pro-Ama,20,88,金星工業たのしんじゃうv.Granz,62,2h00'53.806,7253.806,2 Laps,26.474,113.942,116.997,true,
+v.Granz Ama-Ama,21,213,shinko1 with COR,62,2h00'58.476,7258.476,2 Laps,4.670,113.868,117.072,true,
+v.Granz Ama-Ama,22,82,群馬トヨペット TeamRiNoAアイザワ,62,2h01'21.655,7281.655,2 Laps,23.179,113.506,117.446,true,"*2 drive-through (14:56): breach of Official Notice No.7 (start procedure), driver A 竹本 優月輝"
+v.Granz Ama-Ama,23,901,:::DESIGN GROW:::,62,2h02'09.524,7329.524,2 Laps,47.869,112.764,118.218,true,
+v.Granz Ama-Ama,24,11,GENGENちゃんねるグランツ,61,2h01'08.209,7268.209,3 Laps,1 Lap,111.882,119.151,true,
+v.Granz Ama-Ama,25,27,Zaki Racing v.Granz,61,2h01'20.971,7280.971,3 Laps,12.762,111.685,119.36,true,
+v.Granz Ama-Ama,26,779,SAKAE MOTORSPORTS,60,2h00'43.906,7243.906,4 Laps,1 Lap,110.417,120.732,true,
+VITA Pro-Ama,27,610,恒志堂レーシングVITA ロト号,60,2h00'56.707,7256.707,4 Laps,12.801,110.222,120.945,true,
+VITA Ama-Ama,28,35,まこと君グラホ号 テックワールド,60,2h01'28.256,7288.256,4 Laps,31.549,109.745,121.471,true,
+VITA Pro-Ama,29,120,BIOAGEN･Shell･MARS01,60,2h01'29.494,7289.494,4 Laps,1.238,109.726,121.492,true,
+VITA Pro-Ama,30,83,プラチナ 恵比寿 制動屋 NUTEC,60,2h01'32.241,7292.241,4 Laps,2.747,109.685,121.537,true,
+VITA Pro-Ama,31,714,FinalLapRacing,60,2h01'32.948,7292.948,4 Laps,0.707,109.674,121.549,true,"*3 drive-through (14:57): breach of Official Notice No.7 (start procedure), driver A 井出 七星翔"
+VITA Ama-Ama,32,8,東京IRC社員募集中vivoVITA,60,2h01'36.208,7296.208,4 Laps,3.260,109.625,121.603,true,
+VITA Ama-Ama,33,4,恵比寿JOKER制動屋モティーズ,60,2h01'36.494,7296.494,4 Laps,0.286,109.621,121.608,true,
+v.Granz Ama-Ama,34,77,ワッパクラブ v.Granz,60,2h01'56.958,7316.958,4 Laps,20.464,109.314,121.949,true,
+VITA Ama-Ama,35,70,CF亜衣□□NJK保険会社サービス,60,2h02'08.389,7328.389,4 Laps,11.431,109.144,122.14,true,
+VITA Pro-Ama,36,105,ヨシムラオートvita,59,2h00'30.284,7230.284,5 Laps,1 Lap,108.781,122.547,true,
+VITA Ama-Ama,37,33,GO&FUN前崎工業MSE試作屋VITA,59,2h01'11.809,7271.809,5 Laps,41.525,108.16,123.251,true,
+VITA Ama-Ama,38,570,RAYBROS EXCEED VITA,59,2h01'31.973,7291.973,5 Laps,20.164,107.861,123.593,true,
+VITA Ama-Ama,39,3,GETWILD緑のたぬきASLAN,59,2h02'00.324,7320.324,5 Laps,28.351,107.443,124.073,true,
+VITA Ama-Ama,40,25,なかてつ×金星工業 VITA,59,2h02'06.243,7326.243,5 Laps,5.919,107.356,124.174,true,
+VITA Ama-Ama,41,80,恵比寿B*RIGHT-VITA,58,2h00'45.694,7245.694,6 Laps,1 Lap,106.71,124.926,true,
+VITA Ama-Ama,42,818,THR岡崎農園KRS新川薬品VITA,58,2h01'00.339,7260.339,6 Laps,14.645,106.495,125.178,true,
+VITA Ama-Ama,43,529,スティルウェイwithフェイトVITA,58,2h02'49.787,7369.787,6 Laps,1'49.448,104.913,127.065,true,"*4 drive-through (16:00): work during refuelling, MEC Reg. Art 29-23 ⑩; *5 +32 s added to result (16:23): pit stay time violation, Art 28-2"
+VITA Pro-Ama,44,926,KPR車工房赤磐 OS VITA,57,2h00'56.563,7256.563,7 Laps,1 Lap,104.713,127.308,true,
+VITA Pro-Ama,45,78,Moty's恵比寿VITA,56,2h00'27.137,7227.137,8 Laps,1 Lap,103.295,129.056,true,
+VITA Ama-Ama,46,115,メメ いちご屋ROSSO テックワールド,55,2h01'50.359,7310.359,9 Laps,1 Lap,100.295,132.916,true,
+VITA Pro-Ama,47,55,RaiseUP GO&FUN VITA,55,2h02'07.104,7327.104,9 Laps,16.745,100.066,133.22,true,
+v.Granz Pro-Ama,,888,Gallery Crane,0,,,,,,,false,0 laps: listed after the finish line ('以上完走') with no time
+VITA Ama-Ama,,183,スリーワイドレーシング,0,,,,,,,false,0 laps: listed after the finish line ('以上完走') with no time
+VITA Ama-Ama,,46,ENDLESSな愉快な仲間たちtrace,0,,,,,,,false,0 laps: listed after the finish line ('以上完走') with no time
