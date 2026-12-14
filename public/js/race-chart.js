@@ -214,7 +214,7 @@
         const small = node.classList.contains("axis-label") || node.classList.contains("col") || node.classList.contains("stage-name") || node.closest(".flag");
         const size = small ? 11 : 12;
         const room = 16 * svgScale;
-        const target = Math.min(size, Math.max(8, room * 0.72));
+        const target = svg.classList.contains("scatter") ? size : Math.min(size, Math.max(8, room * 0.72));
         const counter = target / (size * svgScale);
         node.setAttribute("font-size", String(size));
         const x = Number(node.getAttribute("x") || 0);

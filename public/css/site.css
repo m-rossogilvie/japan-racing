@@ -629,7 +629,13 @@ a.card:hover h3 { color: var(--ink); }
 }
 .chart .axis-label,
 .chart .col,
-.chart .stage-name { font-weight: 500; fill: var(--charcoal); }
+.chart .stage-name,
+.chart .ref-label { font-weight: 500; fill: var(--charcoal); }
+.chart-key { margin: 0 0 12px; max-width: 46rem; font-size: 12px; font-weight: 500; line-height: 1.45; color: var(--charcoal); }
+.scatter .ref { fill: none; stroke: var(--charcoal); stroke-width: 1; stroke-dasharray: 4 3; }
+.scatter .ref.ours { stroke: var(--red); }
+.scatter .tick, .scatter .axis-line { stroke: var(--charcoal); stroke-width: 1; }
+.scatter .ref-label.ours, .scatter .dot-label.ours { fill: var(--red); font-weight: 700; }
 .chart .is-ours .tag,
 .chart .place-read { font-weight: 700; fill: var(--red); }
 .bump .trail, .star .ray, .lap-replay .lap-line, .gap-chart .gap-line, .trace-chart .trace {
@@ -864,6 +870,7 @@ footer p { margin: 0; max-width: 40rem; }
 .paper-mast .rule { width: 36px; max-width: 36px; }
 .stat b { letter-spacing: -0.02em; line-height: 1.08; }
 .tower-row, .mover, .best-row, .lap-row, .pit-row, .notes, .dash-seg button, .dash-chart-select select { font-size: 15px; }
+.show-sm { display: none; }
 @media (max-width: 1024px) {
   .mast-side { display: none; }
   .mast-grid { grid-template-columns: 1fr; justify-items: center; padding-top: 16px; padding-bottom: 16px; }
@@ -875,4 +882,5 @@ footer p { margin: 0; max-width: 40rem; }
   :root { --gutter: 16px; }
   .btn, .btn-primary { width: 100%; }
   .hide-sm { display: none; }
+  .show-sm { display: inline; }
 }
