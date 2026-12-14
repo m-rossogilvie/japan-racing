@@ -282,12 +282,14 @@
       if (detail) detail.textContent = spoke.dataset.detail || "";
       return;
     }
-    const lap = event.target.closest(".lap-row");
+    const lap = event.target.closest(".lap-row, .tower-row");
     if (lap) {
       const detail = lap.nextElementSibling;
+      if (!detail) return;
       const open = detail.hidden;
-      lap.closest(".lap-list").querySelectorAll(".lap-detail").forEach((item) => { item.hidden = true; });
-      lap.closest(".lap-list").querySelectorAll(".lap-row").forEach((item) => item.setAttribute("aria-expanded", "false"));
+      const list = lap.closest(".lap-list, .tower");
+      list.querySelectorAll(".lap-detail").forEach((item) => { item.hidden = true; });
+      list.querySelectorAll(".lap-row, .tower-row").forEach((item) => item.setAttribute("aria-expanded", "false"));
       detail.hidden = !open;
       lap.setAttribute("aria-expanded", open ? "true" : "false");
     }
