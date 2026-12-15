@@ -1,0 +1,140 @@
+/* =====================================================================
+   Shinkō1 Racing — design tokens  (v1.0, 15 Dec 2026)
+   Drop-in file. Every value in components must come from here.
+   Fluid values interpolate linearly between a 360px and a 1920px
+   viewport (Utopia method) and stop growing above 1920px.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+/* Metric-matched fallback so the swap doesn't shift layout (CLS) */
+@font-face {
+  font-family: "Figtree Fallback";
+  src: local("Arial");
+  size-adjust: 105%;
+  ascent-override: 93%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+:root {
+  /* ---------- Brand colour (2026 toolkit: these four only) ---------- */
+  --s1-black: #030000;
+  --s1-grey:  #3d3c3c;
+  --s1-paper: #f9f7f7;
+  --s1-red:   #fe0043;
+
+  /* ---------- Semantic colour ---------- */
+  --c-bg:            var(--s1-paper);   /* page */
+  --c-surface:       #ffffff;           /* raised cards on paper (optional, use sparingly) */
+  --c-ink:           var(--s1-black);   /* body text 19.6:1 on paper */
+  --c-ink-2:         var(--s1-grey);    /* secondary text 10.3:1 on paper */
+  --c-inverse-bg:    var(--s1-black);
+  --c-inverse-ink:   var(--s1-paper);   /* 19.6:1 on black */
+  --c-inverse-ink-2: rgb(249 247 247 / 0.72); /* ≈ 11:1 on black */
+  --c-accent:        var(--s1-red);     /* #213 ONLY. Text: ≥24px or ≥19px bold on paper (3.72:1); any size on black (5.27:1) */
+  --c-on-accent:     var(--s1-black);   /* text on red = black (5.27:1). Never paper on red at body size (3.72:1) */
+  --c-accent-tint:   rgb(254 0 67 / 0.10); /* #213 row highlight on paper */
+
+  --c-rule-strong: var(--s1-black);             /* section top rules, table header rule */
+  --c-rule:        rgb(61 60 60 / 0.28);        /* dividers, row lines */
+  --c-rule-soft:   rgb(61 60 60 / 0.14);        /* chart gridlines */
+  --c-rule-inverse: rgb(249 247 247 / 0.22);    /* dividers on black */
+
+  /* Data colours — the "field" (non-#213 cars). Context greys, then a
+     10-hue categorical set for per-car colour in the scatter. Every hue
+     ≥3:1 against paper (WCAG 1.4.11). Red is excluded on purpose. */
+  --c-data-field:     rgb(61 60 60 / 0.55);
+  --c-data-field-2:   rgb(61 60 60 / 0.30);
+  --c-data-gain:      var(--s1-grey);
+  --c-data-loss:      rgb(61 60 60 / 0.40);
+  --c-cat-1:  #1f5f99; /* blue    6.2:1 */
+  --c-cat-2:  #c4620a; /* orange  3.9:1 */
+  --c-cat-3:  #2e7d32; /* green   4.8:1 */
+  --c-cat-4:  #7b4fa0; /* purple  5.7:1 */
+  --c-cat-5:  #00838f; /* teal    4.2:1 */
+  --c-cat-6:  #8d6e00; /* ochre   4.5:1 */
+  --c-cat-7:  #6d4c41; /* brown   7.1:1 */
+  --c-cat-8:  #455a64; /* slate   6.8:1 */
+  --c-cat-9:  #3949ab; /* indigo  7.3:1 */
+  --c-cat-10: #827717; /* olive   4.3:1 */
+
+  /* ---------- Type ---------- */
+  --font-sans: "Figtree", "Figtree Fallback", "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-ja:   "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --w-light: 300;   /* body copy ≥16px only. Never for Japanese, never below 16px */
+  --w-medium: 500;  /* UI text, table cells, small text, all Japanese body */
+  --w-bold: 700;    /* headings, numbers, kickers, labels */
+
+  /* Fluid modular scale: 15px @360 (ratio 1.2) → 18px @1920 (ratio 1.25) */
+  --step--1: clamp(0.7812rem, 0.7538rem + 0.1218vw, 0.9000rem); /* 12.5 → 14.4  labels, kickers, captions */
+  --step-0:  clamp(0.9375rem, 0.8942rem + 0.1923vw, 1.1250rem); /* 15 → 18      body, table */
+  --step-1:  clamp(1.1250rem, 1.0601rem + 0.2885vw, 1.4062rem); /* 18 → 22.5    lead, card titles */
+  --step-2:  clamp(1.3500rem, 1.2560rem + 0.4179vw, 1.7575rem); /* 21.6 → 28.1  section titles (h2) */
+  --step-3:  clamp(1.6200rem, 1.4867rem + 0.5923vw, 2.1975rem); /* 25.9 → 35.2  stat numbers (secondary) */
+  --step-4:  clamp(1.9438rem, 1.7584rem + 0.8237vw, 2.7469rem); /* 31.1 → 43.9  stat numbers (primary), page h1 on inner pages */
+  --step-5:  clamp(2.3325rem, 2.0785rem + 1.1288vw, 3.4331rem); /* 37.3 → 54.9  dashboard h1 */
+  --step-6:  clamp(2.7994rem, 2.4551rem + 1.5301vw, 4.2912rem); /* 44.8 → 68.7  home hero */
+  --text-chart: 12px;      /* SVG chart labels: fixed px; charts redraw, never scale text via viewBox */
+  --text-chart-lg: 13px;   /* direct labels for #213 */
+
+  --lh-tight: 1.05;  /* display numbers */
+  --lh-heading: 1.12;
+  --lh-ui: 1.35;
+  --lh-body: 1.55;
+  --tracking-heading: -0.02em;
+  --tracking-kicker: 0.12em;
+  --measure: 66ch;         /* max line length for prose */
+
+  /* ---------- Space (4px base, 8px rhythm) ---------- */
+  --space-1: 0.25rem;  /*   4 */
+  --space-2: 0.5rem;   /*   8 */
+  --space-3: 0.75rem;  /*  12 */
+  --space-4: 1rem;     /*  16 */
+  --space-5: 1.5rem;   /*  24 */
+  --space-6: 2rem;     /*  32 */
+  --space-7: 3rem;     /*  48 */
+  --space-8: 4rem;     /*  64 */
+  --space-9: 6rem;     /*  96 */
+  --space-10: 8rem;    /* 128 */
+  /* Fluid pairs */
+  --space-fluid-s: clamp(1rem, 0.7692rem + 1.0256vw, 2rem);      /* 16 → 32 */
+  --space-fluid-m: clamp(1.5rem, 1.2115rem + 1.2821vw, 2.75rem); /* 24 → 44 */
+  --space-fluid-l: clamp(2rem, 1.5385rem + 2.0513vw, 4rem);      /* 32 → 64 */
+  --space-section: clamp(3rem, 2.0769rem + 4.1026vw, 7rem);      /* 48 → 112 between page sections */
+
+  /* ---------- Layout ---------- */
+  --container-max: 120rem;   /* 1920px content width. Bands stay full-bleed */
+  --container-prose: 46rem;  /* 736px for long-form pages (About) */
+  --margin: clamp(1rem, 0.3077rem + 3.0769vw, 4rem);  /* 16 → 64 page side margin */
+  --gutter: clamp(1rem, 0.7692rem + 1.0256vw, 2rem);  /* 16 → 32 column gap */
+  --cols: 4;                /* 4 → 8 (≥600) → 12 (≥1024) */
+  --header-h: 3.5rem;       /* 56 mobile, 72 ≥1024 */
+  --tap: 2.75rem;           /* 44px min touch target */
+
+  /* ---------- Shape & motion ---------- */
+  --radius-0: 0;            /* brand is square: cards, buttons, inputs */
+  --radius-pill: 999px;     /* only car-number chips */
+  --border: 1px;
+  --border-strong: 2px;
+  --rule-accent-w: 2.25rem; /* 36 × 4 red rule above kickers */
+  --rule-accent-h: 0.25rem;
+  --shadow-menu: 0 12px 32px rgb(3 0 0 / 0.24);
+  --ease: cubic-bezier(.2,.7,.2,1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --z-header: 50;
+  --z-menu: 60;
+}
+
+@media (min-width: 37.5em)  { :root { --cols: 8; } }                      /* 600 */
+@media (min-width: 64em)    { :root { --cols: 12; --header-h: 4.5rem; } } /* 1024 */
+/* Large displays (≥2240px): scale the whole rem system by 6.25% so a 2560 monitor
+   gets proportionally larger type and a 2040px container instead of empty margins. */
+@media (min-width: 140em) { html { font-size: 106.25%; } }
+@media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur: 0ms; } }

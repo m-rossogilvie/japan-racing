@@ -3,9 +3,7 @@ import http from "node:http";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import { dashboardFor, renderDashboard } from "./lib/dashboard.js";
-import { makeLocale } from "./lib/i18n.js";
-import { frame, renderShell } from "./lib/shell.js";
+import { spawnSync } from "node:child_process";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(root, "public");
@@ -24,11 +22,19 @@ const TYPES = {
 const PAGES = {
   "/": "home",
   "/races": "races",
-  "/races/weekend": "weekend",
-  "/races/weekend/dashboard": "dashboard",
-  "/drivers/profile": "driver",
+  "/season": "season",
+  "/drivers": "drivers",
+  "/drivers/profile": "drivers",
   "/about": "about",
+  "/races/weekend": "races",
 };
+
+const RACES = new Set([
+  "2026-mec120-rd1-suzuka",
+  "2026-mec120-rd2-motegi",
+  "2026-mec120-rd3-okayama",
+  "2026-mec120-rd4-fuji",
+]);
 
 export function createServer() {
   return http.createServer((req, res) => {
@@ -51,23 +57,37 @@ function handle(req, res) {
   if (serveStatic(bare, req, res) || serveStatic(pathname, req, res)) return;
 
   const dashboard = bare.match(/^\/races\/([^/]+)\/dashboard$/);
-  if (dashboard && dashboardFor(dashboard[1])) {
-    const built = renderDashboard(makeLocale(lang), url.searchParams, dashboard[1]);
-    const html = frame({
+  if (dashboard && RACES.has(dashboard[1])) {
+    const html = renderPage({
+      page: "dash",
       lang,
-      path: bare,
-      title: built.title,
-      current: "dashboard",
-      main: built.body,
-      scripts: ["/js/race-chart.js?v=r13"],
+      race: dashboard[1],
+      class: url.searchParams.get("class") || "vgranz",
+      group: url.searchParams.get("group") || "ama",
     });
     return sendHtml(req, res, html, 200, lang);
+  }
+  if (bare === "/races/weekend/dashboard") {
+    res.writeHead(302, { location: "/races/2026-mec120-rd4-fuji/dashboard" });
+    return res.end();
   }
 
   const name = PAGES[bare];
   const status = name ? 200 : 404;
-  const html = renderShell(name || "notFound", lang, bare);
+  const html = renderPage({ page: name || "missing", lang, path: bare });
   return sendHtml(req, res, html, status, lang);
+}
+
+function renderPage(payload) {
+  const result = spawnSync("python3", [path.join(root, "lib/design/render.py"), JSON.stringify(payload)], {
+    encoding: "utf8",
+    maxBuffer: 8 * 1024 * 1024,
+  });
+  if (result.status !== 0) {
+    console.error(result.stderr);
+    throw new Error(result.stderr || "render failed");
+  }
+  return result.stdout;
 }
 
 function stripLang(pathname) {
@@ -90,7 +110,7 @@ function sendHtml(req, res, html, status, lang) {
     "x-content-type-options": "nosniff",
     "referrer-policy": "strict-origin-when-cross-origin",
     "content-language": lang,
-    "content-security-policy": "default-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'",
+    "content-security-policy": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; script-src 'self'; base-uri 'none'; form-action 'none'",
   }, html);
 }
 
