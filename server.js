@@ -62,8 +62,9 @@ function handle(req, res) {
       page: "dash",
       lang,
       race: dashboard[1],
-      class: url.searchParams.get("class") || "vgranz",
+      class: url.searchParams.get("class") || "",
       group: url.searchParams.get("group") || "ama",
+      car: url.searchParams.get("car") || "",
     });
     return sendHtml(req, res, html, 200, lang);
   }

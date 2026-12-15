@@ -65,6 +65,20 @@ for (const [en, ja] of Object.entries(jaDict)) {
   if (new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`).test(shown)) untranslated.push(en);
 }
 assert.deepEqual(untranslated, [], `English still on /ja/:\n${untranslated.slice(0, 12).join("\n")}`);
+const car214 = await get("/races/2026-mec120-rd4-fuji/dashboard?car=214");
+assert.equal(car214.status, 200);
+assert.match(car214.text, /class="chip-focus">#214/);
+assert.match(car214.text, /mode-ink/);
+assert.equal((car214.text.split('class="dash mode-ink')[1] || "").includes("#fe0043"), false);
+const reset = await get("/races/2026-mec120-rd4-fuji/dashboard?class=vgranz&car=214");
+assert.match(reset.text, /car=213" selected/);
+assert.match(reset.text, /finished P12/);
+const otherGroup = await get("/races/2026-mec120-rd4-fuji/dashboard?class=vgranz&group=ama&car=31");
+assert.match(otherGroup.text, /This car ran in v\.Granz Pro-Ama/);
+assert.match(otherGroup.text, /finished P12/);
+const jaCar = await get("/ja/races/2026-mec120-rd2-motegi/dashboard?car=213");
+assert.match(jaCar.text, /注目車両/);
+assert.match(jaCar.text, /NC（非完走）/);
 const missing = await get("/races/no-such");
 assert.equal(missing.status, 404);
 

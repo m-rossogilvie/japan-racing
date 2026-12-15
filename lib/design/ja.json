@@ -230,7 +230,7 @@
   "Places gained or lost, grid to finish": "グリッドから決勝までの順位変動",
   "of {n} · {laps} laps": "{n}台中 · {laps}周",
   "Not classified · {laps} laps": "NC（非完走） · {laps}周",
-  "P{n} in class": "クラスP{n}",
+  "P{n} in class": "クラス P{n}",
   "Circuit": "サーキット",
   "Class result": "クラス順位",
   "Drivers · entry": "ドライバー · エントリー",
@@ -305,5 +305,17 @@
   "Sun 11 Oct 2026": "2026年10月11日",
   "Sat 12 Dec 2026": "2026年12月12日",
   "Not classified: printed below the finishers' line with no gap, no penalty footnote and no reason on the official sheet.": "完走車の下に記載され、差もペナルティ注記も理由も公式リザルトにはありません。NC（非完走）。",
-  "Class finishing position by round": "ラウンドごとのクラス決勝順位"
+  "Class finishing position by round": "ラウンドごとのクラス決勝順位",
+  "Focus car": "注目車両",
+  "Average lap": "平均ラップ",
+  "Stints": "スティント",
+  "Pit stops": "ピットストップ",
+  "Not on the sheet": "リザルトに記載なし",
+  "None on the sheet": "リザルトに記載なし",
+  "P{n} in group": "グループ P{n}",
+  "Each line is one car. The bold line is #{no}.": "1本の線が1台を表します。太い線は#{no}です。",
+  "Charts are showing {view}. This car ran in {cls}.": "グラフは{view}を表示しています。この車は{cls}で走りました。",
+  "Average lap is the total time divided by the laps (derived). Pit stops are not on the sheet. Stint order is not on the sheet.": "平均ラップは総合タイムを周回数で割った算出値です。ピットストップとスティント順はリザルトに記載がありません。",
+  "Status": "状態",
+  "Finish": "フィニッシュ"
 }

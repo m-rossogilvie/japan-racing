@@ -27,6 +27,15 @@
     });
   }
 
+  document.addEventListener("change", (event) => {
+    const sel = event.target.closest("select.focus-car");
+    const href = sel?.selectedOptions?.[0]?.dataset.href;
+    if (href) window.location.assign(href);
+  });
+
+  const focusRow = document.querySelector(".tower tr.focus");
+  if (focusRow) focusRow.scrollIntoView({ block: "nearest", inline: "nearest" });
+
   const compact = document.querySelector(".sel-compact");
   if (compact) {
     compact.addEventListener("click", () => {

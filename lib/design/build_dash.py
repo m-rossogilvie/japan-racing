@@ -10,16 +10,37 @@ def csv_notes(R):
         if n: out[int(row["no"])]=re.sub(r"^\*\d+\s*","",n).split("; printed")[0]
     return out
 
-def state_href(R, f, g):
+def state_href(R, f, g, car_no=None):
     base=f"/races/{RACE_ID[R['key']]}/dashboard"
-    q=[]
-    if f!="vgranz": q.append("class=vita")
     slug={"Ama-Ama":"ama","Pro-Ama":"pro","All":"all"}[g]
-    if slug!="ama": q.append("group="+slug)
-    return href(base+("?"+"&".join(q) if q else ""))
+    q=["class="+("vita" if f=="vita" else "vgranz"), "group="+slug]
+    if car_no: q.append("car="+str(car_no))
+    return href(base+"?"+"&".join(q))
 
-def dash(R, fam, group, fname=None):
-    d=R["d"]; famname,fcls=FAM[fam]
+def dash(R, fam, group, car=None):
+    d=R["d"]
+    def is_cor(r):
+        return re.sub(r"\s","",(r.get("team") or "")).lower().startswith("circuitorange")
+    def class_rows(f):
+        return [r for r in d["results"] if r.get("cls") in FAM[f][1]]
+    asked=None
+    if car not in (None,""):
+        try: asked=int(str(car).lstrip("#"))
+        except ValueError: asked=None
+    if fam not in FAM:
+        in_vita=asked and any(r["no"]==asked for r in class_rows("vita"))
+        in_vg=asked and any(r["no"]==asked for r in class_rows("vgranz"))
+        fam="vita" if in_vita and not in_vg else "vgranz"
+    roster=sorted(class_rows(fam), key=lambda r: r["no"])
+    if asked not in {r["no"] for r in roster}: asked=None
+    def default_no(rows):
+        nums=[r["no"] for r in rows]
+        if fam=="vgranz" and 213 in nums: return 213
+        cor=sorted(r["no"] for r in rows if is_cor(r))
+        return cor[0] if cor else sorted(nums)[0]
+    focus=asked if asked is not None else default_no(roster)
+    focus_row=next(r for r in roster if r["no"]==focus)
+    famname,fcls=FAM[fam]
     classes=fcls if group=="All" else [f"{famname} {group}"]
     res=[r for r in d["results"] if r["cls"] in classes]
     fin=[r for r in res if r["classified"]]; nc=[r for r in res if not r["classified"]]
@@ -36,16 +57,25 @@ def dash(R, fam, group, fname=None):
     for r in res:
         if r["no"] not in order: order.append(r["no"])
     grid={n:i+1 for i,n in enumerate(order)}
-    me={213} if fam=="vgranz" and any(r["no"]==213 for r in res) else set()
-    em=set() if fam=="vgranz" else {r["no"] for r in res if re.sub(r"\s","",r["team"]).lower().startswith("circuitorange")}
-    hl=me|em; ink=bool(em)
+    in_view=any(r["no"]==focus for r in res)
+    chart_focus=focus if in_view else None
+    if chart_focus is not None:
+        me={chart_focus} if chart_focus==213 else set()
+        em=set() if chart_focus==213 else {chart_focus}
+    else:
+        me={213} if fam=="vgranz" and any(r["no"]==213 for r in res) else set()
+        em=set() if fam=="vgranz" else {r["no"] for r in res if is_cor(r)}
+    hl=me|em; ink=fam=="vita"
     colour={}; shape={}; k=0
     for r in res:
         n=r["no"]
-        if n in me: colour[n]=RED; shape[n]="c"
+        if n==213: colour[n]=RED; shape[n]="c"
         elif n in em: colour[n]=INK; shape[n]="c"
         else: colour[n]=HEX[k%10]; shape[n]="c" if k<10 else "s"; k+=1
-    mk=lambda n: "me" if n in me else ("em" if n in em else "")
+    def mk(n):
+        base="me" if n in me else ("em" if n in em else "")
+        if chart_focus is not None and n==chart_focus: base=(base+" focus").strip()
+        return base
     def best(r): return min([sec(x[2]) for x in r["drivers"] if x[2]], default=None)
     lead=fin[0]
     hl_sorted=sorted(hl,key=lambda n:pos[n])
@@ -64,15 +94,17 @@ def dash(R, fam, group, fname=None):
         ncs={r["no"] for r in nc}
         def car(no):
             m=mk(no); a=y(qpos.get(no,len(q)+1)); b=y(grid[no]); c=y(pos[no])
-            col=colour[no] if m else "rgb(61 60 60 / .38)"
-            w=3.5 if m=="me" else (3 if m=="em" else 1.5)
-            st=f'stroke="{col}" stroke-width="{w}"'
+            on="focus" in m
+            if on: col,w,op=colour[no], (3.5 if no==213 else 3), 1
+            elif no==213: col,w,op=RED, 1.75, .45
+            else: col,w,op="rgb(61 60 60 / .38)", 1.5, 1
+            st=f'stroke="{col}" stroke-width="{w}" stroke-opacity="{op}"'
             o=f'<line x1="{X[0]}%" y1="{a}" x2="{X[1]}%" y2="{b}" {st}/><line x1="{X[1]}%" y1="{b}" x2="{X[2]}%" y2="{c}" {st}{" stroke-dasharray=\"3 4\"" if no in ncs else ""}/>'
-            r_=6 if m else 3.5; fill=colour[no] if m else "#3d3c3c"
-            for x,yy in zip(X,[a,b,c]): o+=f'<circle cx="{x}%" cy="{yy}" r="{r_}" fill="{fill}" stroke="#f9f7f7" stroke-width="{2 if m else 1}"/>'
-            cl="lbl213 halo" if m else "halo"
+            r_=6.5 if on else 3.5; fill=colour[no] if (on or no==213) else "#3d3c3c"; fo="1" if on else (".4" if no==213 else ".55")
+            for x,yy in zip(X,[a,b,c]): o+=f'<circle cx="{x}%" cy="{yy}" r="{r_}" fill="{fill}" fill-opacity="{fo}" stroke="#f9f7f7" stroke-width="{2 if on else 1}"/>'
+            cl="lbl213 halo" if on else "halo"
             fl="NC" if no in ncs else f"P{pos[no]}"
-            o+=f'<text class="{cl}" x="{X[0]}%" dx="-12" y="{a+4}" text-anchor="end">#{no}</text><text class="{cl}" x="{X[2]}%" dx="12" y="{c+4}">{fl} #{no}</text>'
+            o+=f'<text class="{cl}" fill-opacity="{fo}" x="{X[0]}%" dx="-12" y="{a+4}" text-anchor="end">#{no}</text><text class="{cl}" fill-opacity="{fo}" x="{X[2]}%" dx="12" y="{c+4}">{fl} #{no}</text>'
             return o
         for r in res:
             if r["no"] not in hl: s.append(car(r["no"]))
@@ -221,17 +253,22 @@ def dash(R, fam, group, fname=None):
 <div><dt>{T("Starters")}</dt><dd>{T("{n} cars · {c} classified").format(n=len(res), c=len(fin))}</dd></div>
 <div><dt>{T("Winner")}</dt><dd>#{lead["no"]} <span lang="ja">{E(lead["team"])}</span> · {T("{n} laps").format(n=lead["laps"])}</dd></div>
 <div><dt>{T("Fastest lap")}</dt><dd>{(fbest["time"]+" · #"+str(fbest["no"])) if fbest else "—"}</dd></div>
-<div><dt>{T("Car #213") if me else T("Circuit Orange Racing")}</dt><dd>{hlv or T("Not entered")}</dd></div>
+<div><dt>{T("Car #213") if fam=="vgranz" and any(r["no"]==213 for r in res) else T("Circuit Orange Racing")}</dt><dd>{hlv or T("Not entered")}</dd></div>
 </dl>{'<p class="ctx-note"><span class="chip-cor">COR</span> '+T("Car #213 races in v.Granz, so nothing in this view is red. Circuit Orange Racing’s VITA entries are marked in black.")+' <a href="'+state_href(R,"vgranz", group)+'">'+T("Back to v.Granz →")+'</a></p>' if fam=="vita" else ''}</div>'''
     # ---------- selector bar
+    def car_for(f):
+        return focus if any(r["no"]==focus for r in class_rows(f)) else None
     cnt=lambda cl: len([r for r in d["results"] if r["cls"] in cl])
-    fam_btn="".join(f'<a href="{state_href(R,f,group)}" aria-pressed="{"true" if f==fam else "false"}">{T(FAM[f][0])}<span class="n">{cnt(FAM[f][1])}</span></a>' for f in ["vgranz","vita"])
-    grp_btn="".join(f'<a href="{state_href(R,fam,g)}" aria-pressed="{"true" if g==group else "false"}">{T(g if g!="All" else "All")}<span class="n">{cnt(fcls if g=="All" else [famname+" "+g])}</span></a>' for g in ["Ama-Ama","Pro-Ama","All"])
+    fam_btn="".join(f'<a href="{state_href(R,f,group,car_for(f))}" aria-pressed="{"true" if f==fam else "false"}">{T(FAM[f][0])}<span class="n">{cnt(FAM[f][1])}</span></a>' for f in ["vgranz","vita"])
+    grp_btn="".join(f'<a href="{state_href(R,fam,g,focus)}" aria-pressed="{"true" if g==group else "false"}">{T(g if g!="All" else "All")}<span class="n">{cnt(fcls if g=="All" else [famname+" "+g])}</span></a>' for g in ["Ama-Ama","Pro-Ama","All"])
+    opts="".join(f'<option value="{r["no"]}" data-href="{state_href(R,fam,group,r["no"])}"{" selected" if r["no"]==focus else ""}>#{r["no"]} {E(r["team"])}</option>' for r in roster)
+    car_select=f'<div class="seg-wrap focus-car-wrap"><span class="label" id="car-l">{T("Focus car")}</span><select class="focus-car" aria-labelledby="car-l">{opts}</select></div>'
     bar=f'''<div class="section-bar"><div class="container">
  <nav class="jump" aria-label="{T("On this page")}"><ul><li><a href="#replay">{T("Replay")}</a></li><li><a href="#tower">{T("Timing tower")}</a></li><li><a href="#movers">{T("Movers")}</a></li><li><a href="#laps">{T("Laps")}</a></li><li><a href="#best">{T("Best lap")}</a></li><li><a href="#scatter">{T("Lap-time scatter")}</a></li><li><a href="#notes">{T("Race notes")}</a></li></ul></nav>
  <div class="sel"><div class="seg-wrap"><span class="label" id="cls-l">{T("Class")}</span><div class="seg seg-cls" role="group" aria-labelledby="cls-l">{fam_btn}</div></div>
- <div class="seg-wrap"><span class="label" id="grp-l">{T("Group")}</span><div class="seg" role="group" aria-labelledby="grp-l">{grp_btn}</div></div></div>
- <button class="sel-compact" type="button" aria-haspopup="dialog"><span class="sc-k">{T("Showing")}</span><span class="sc-v">{famname} · {T(group)}<span class="vh"> ({T("change class or group")})</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <div class="seg-wrap"><span class="label" id="grp-l">{T("Group")}</span><div class="seg" role="group" aria-labelledby="grp-l">{grp_btn}</div></div>
+ {car_select}</div>
+ <button class="sel-compact" type="button" aria-haspopup="dialog"><span class="sc-k">{T("Showing")}</span><span class="sc-v">{famname} · {T(group)} · #{focus}<span class="vh"> ({T("change class or group")})</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></div>'''
     # ---------- descriptions
     if me and 213 in pos:
@@ -242,6 +279,10 @@ def dash(R, fam, group, fname=None):
             dA=T("Each line is one car. #213 qualified P{q}, started P{g}{back} and finished {fin}.").format(q=qpos.get(213,"–"), g=grid[213], back=back, fin=f"P{pos[213]}")
         dD=T("Grid to finish, classified cars, biggest gain first.")
         dG=T("scatter.head.dots")
+    elif chart_focus and chart_focus!=213:
+        dA=T("Each line is one car. The bold line is #{no}.").format(no=chart_focus)
+        dD=T("Grid to finish, classified cars, biggest gain first.")
+        dG=T("scatter.head.dots-cor")
     elif em:
         dA=T("Each line is one car. Circuit Orange Racing's VITA cars are in black: {paths}.").format(paths="; ".join(path(n) for n in hl_sorted))
         dD=T("movers.head.cor")
@@ -264,9 +305,64 @@ def dash(R, fam, group, fname=None):
     else:
         afoot=T("replay.foot.grid-derived")
     tfoot=T("tower.foot.places-dagger") if gapderived else T("tower.foot.places")
-    legend_me='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#fe0043"/></svg>'+T("Car #213")+'</span>' if me else '<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#030000"/></svg>'+T("Circuit Orange Racing")+'</span>'
+    if chart_focus==213 or (chart_focus is None and me):
+        legend_me='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#fe0043"/></svg>'+T("Car #213")+'</span>'
+    elif chart_focus:
+        legend_me='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#030000"/></svg>#'+str(chart_focus)+' '+E(focus_row["team"])+'</span>'
+        if any(r["no"]==213 for r in res):
+            legend_me+='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#fe0043"/></svg>'+T("Car #213")+'</span>'
+    else:
+        legend_me='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#030000"/></svg>'+T("Circuit Orange Racing")+'</span>'
     legend=f'<div class="legend-inline">{legend_me}<span><svg aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#1f5f99"/><rect x="14" y="2" width="8" height="8" fill="#c4620a"/></svg>{T("scatter.legend.other")}</span><span><svg aria-hidden="true"><line x1="0" x2="24" y1="6" y2="6" stroke="#3d3c3c" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.5"/></svg>{T("scatter.legend.median").format(t=fmt(med))}</span></div>'
-    body=hero(R)+bar+f'''<div class="dash{' mode-ink' if ink else ''}"><div class="container grid">
+    def placement(class_list):
+        subset=[r for r in d["results"] if r.get("cls") in class_list]
+        here="vgranz" if any(str(c).startswith("v.Granz") for c in class_list) else "vita"
+        qsrc=d.get("qualifyingVGranz" if here=="vgranz" else "qualifyingVITA",[])
+        q=sorted([x for x in qsrc if x.get("cls") in class_list], key=lambda x:x["pos"])
+        have={r["no"] for r in subset}
+        order=[x["no"] for x in q if x["no"] in have]
+        if here=="vgranz" and R["rd"]==4 and 213 in order:
+            order.remove(213); order.append(213)
+        for r in subset:
+            if r["no"] not in order: order.append(r["no"])
+        gridm={n:i+1 for i,n in enumerate(order)}
+        finr=[r for r in subset if r.get("classified")]
+        if len(class_list)>1: finr.sort(key=lambda r:(-r["laps"], r.get("totalSec") or 1e9))
+        else: finr.sort(key=cpos)
+        fpos={r["no"]:i+1 for i,r in enumerate(finr)}
+        return gridm.get(focus), fpos.get(focus)
+    g_start,g_fin=placement([focus_row["cls"]])
+    c_start,c_fin=placement(fcls)
+    def slot(n, kind):
+        return T("P{n} in "+kind).format(n=n) if n else "—"
+    start_txt=f'{slot(g_start,"group")} · {slot(c_start,"class")}'
+    finish_txt=f'{slot(g_fin,"group")} · {slot(c_fin,"class")}' if focus_row.get("classified") and g_fin else T("Not classified")
+    stints=" · ".join(f'{E(drv_name(a))} {T("{n} laps").format(n=b)}' for a,b,c in (focus_row.get("drivers") or []) if b) or T("Not on the sheet")
+    avg=focus_row.get("avgLapSec_derived")
+    avg_txt=(fmt(avg)+" †") if avg else T("Not on the sheet")
+    best_txt=fmt(best(focus_row)) if best(focus_row) else "—"
+    pnote=clean_note(cn.get(focus))
+    if pnote and pnote.startswith("Not classified:"):
+        pnote=T("Not classified: printed below the finishers' line with no gap, no penalty footnote and no reason on the official sheet.")
+    pen_txt=E(pnote) if pnote else T("None on the sheet")
+    off_note=""
+    if focus_row["cls"] not in classes:
+        view=famname+" · "+(T("all classes") if group=="All" else T(group))
+        off_note=f'<p class="focus-off">{T("Charts are showing {view}. This car ran in {cls}.").format(view=view, cls=E(focus_row["cls"]))}</p>'
+    chip="chip213" if focus==213 else "chip-focus"
+    card=f'''<section class="focus-card" aria-live="polite" aria-labelledby="focus-h"><h2 id="focus-h"><span class="{chip}">#{focus}</span> <span lang="ja">{E(focus_row["team"])}</span></h2><dl>
+<div><dt>{T("Status")}</dt><dd>{T("Classified") if focus_row.get("classified") else T("Not classified")}</dd></div>
+<div><dt>{T("Start")}</dt><dd>{start_txt}</dd></div>
+<div><dt>{T("Finish")}</dt><dd>{finish_txt}</dd></div>
+<div><dt>{T("Laps")}</dt><dd>{focus_row.get("laps","—")}</dd></div>
+<div><dt>{T("Best lap")}</dt><dd>{best_txt}</dd></div>
+<div><dt>{T("Average lap")}</dt><dd>{avg_txt}</dd></div>
+<div><dt>{T("Stints")}</dt><dd>{stints}</dd></div>
+<div><dt>{T("Pit stops")}</dt><dd>{T("Not on the sheet")}</dd></div>
+<div><dt>{T("Penalties")}</dt><dd>{pen_txt}</dd></div>
+</dl>{off_note}<p class="focus-foot">{T("Average lap is the total time divided by the laps (derived). Pit stops are not on the sheet. Stint order is not on the sheet.")}</p></section>'''
+    body=hero(R)+bar+f'''<div class="dash{' mode-ink' if ink else ''}{' focus-on' if chart_focus else ''}"><div class="container grid">
+{card}
 {ctx}
 {panel("p-a","replay","A · Race replay","Qualifying, grid and finish",dA,replay(),afoot)}
 {panel("p-b","tower","B · Timing tower","Finishing order","Classified cars, then non-classified. Colour dots match the lap-time scatter.",T_html,tfoot)}
