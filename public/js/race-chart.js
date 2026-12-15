@@ -213,6 +213,24 @@
     });
   }
 
+  let layingOut = false;
+  function layoutCharts() {
+    if (layingOut) return;
+    layingOut = true;
+    root.querySelectorAll("svg.bump, svg.scatter, svg.lap-replay, svg.gap-chart, svg.trace-chart").forEach((svg) => {
+      const box = svg.viewBox && svg.viewBox.baseVal;
+      const width = svg.getBoundingClientRect().width;
+      if (!box || !box.width || width < 8) return;
+      const raw = width * (box.height / box.width);
+      const height = Math.max(160, Math.min(1400, raw));
+      const next = `${Math.round(height)}px`;
+      if (svg.style.height !== next) svg.style.height = next;
+      svg.style.width = "100%";
+    });
+    fitType();
+    layingOut = false;
+  }
+
   function fitType() {
     root.querySelectorAll("svg").forEach((svg) => {
       const box = svg.viewBox && svg.viewBox.baseVal;
@@ -416,6 +434,8 @@
     });
   }, { rootMargin: "240px", threshold: 0.15 });
   root.querySelectorAll("svg").forEach((svg) => seen.observe(svg));
-  fitType();
-  window.addEventListener("resize", fitType);
+  const chartSizes = new ResizeObserver(() => layoutCharts());
+  root.querySelectorAll(".chart-block").forEach((block) => chartSizes.observe(block));
+  layoutCharts();
+  window.addEventListener("resize", layoutCharts);
 })();

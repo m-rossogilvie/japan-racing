@@ -59,7 +59,7 @@ function handle(req, res) {
       title: built.title,
       current: "dashboard",
       main: built.body,
-      scripts: ["/js/race-chart.js?v=r12"],
+      scripts: ["/js/race-chart.js?v=r13"],
     });
     return sendHtml(req, res, html, 200, lang);
   }
