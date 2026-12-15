@@ -10,8 +10,16 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const runs = new WeakMap();
 
-  function yOf(place) {
-    return Y0 + (place - 1) * ROW;
+  function metrics(svg) {
+    return {
+      y0: Number(svg.dataset.y0) || Y0,
+      row: Number(svg.dataset.row) || ROW,
+    };
+  }
+
+  function yOf(svg, place) {
+    const m = metrics(svg);
+    return m.y0 + (place - 1) * m.row;
   }
 
   function bumpPoint(p0, p1, u) {
@@ -43,16 +51,16 @@
     return pts;
   }
 
-  function coords(car) {
+  function coords(svg, car) {
     return {
-      q: [XS[0], yOf(Number(car.dataset.q))],
-      g: [XS[1], yOf(Number(car.dataset.g))],
-      f: [XS[2], yOf(Number(car.dataset.f))],
+      q: [XS[0], yOf(svg, Number(car.dataset.q))],
+      g: [XS[1], yOf(svg, Number(car.dataset.g))],
+      f: [XS[2], yOf(svg, Number(car.dataset.f))],
     };
   }
 
-  function pathFor(car, t) {
-    const c = coords(car);
+  function pathFor(svg, car, t) {
+    const c = coords(svg, car);
     const { stage, u } = stageAndU(t);
     if (stage === 0) return samples(c.q, c.g, u);
     return samples(c.q, c.g, 1).concat(samples(c.g, c.f, u).slice(1));
@@ -65,7 +73,7 @@
   function setTime(svg, t) {
     const { stage } = stageAndU(t);
     svg.querySelectorAll(".car").forEach((car) => {
-      const pts = pathFor(car, t);
+      const pts = pathFor(svg, car, t);
       const end = pts[pts.length - 1];
       car.querySelector(".trail").setAttribute("points", pts.map((p) => `${Math.round(p[0] * 10) / 10},${Math.round(p[1] * 10) / 10}`).join(" "));
       const dot = car.querySelector(".dot");
@@ -95,7 +103,8 @@
       if (!subject) read.textContent = "";
       else {
         const y = Number(subject.querySelector(".dot").getAttribute("cy"));
-        const place = Math.round(1 + (y - Y0) / ROW);
+        const m = metrics(svg);
+        const place = Math.round(1 + (y - m.y0) / m.row);
         const prefix = svg.dataset.placeLabel || "";
         read.textContent = `#${subjectNo} ${prefix} ${placeCode(place)}`;
       }
@@ -389,9 +398,8 @@
     });
   }
 
-  if (!reduced) {
-    root.querySelectorAll(".bump").forEach((svg) => setTime(svg, 0));
-    root.querySelectorAll(".lap-replay").forEach((svg) => setLaps(svg, 1 / Number(svg.dataset.laps || 1)));
+  if (window.matchMedia("(min-width: 720px)").matches) {
+    document.querySelectorAll(".race-notes details").forEach((node) => { node.open = true; });
   }
   const initialGroup = controls.dataset.group || "ama";
   document.querySelectorAll(".lang-switch a").forEach((link) => {
@@ -404,7 +412,7 @@
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       fitType();
-      if (entry.target.matches(".bump, .lap-replay")) maybePlay(entry.target);
+      if (entry.target.matches(".bump, .lap-replay")) fitType();
     });
   }, { rootMargin: "240px", threshold: 0.15 });
   root.querySelectorAll("svg").forEach((svg) => seen.observe(svg));
