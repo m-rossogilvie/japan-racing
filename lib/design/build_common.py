@@ -1,5 +1,6 @@
 import json, html, statistics, math, re, os
-RD=os.environ.get("RACE_DATA","/workspace/data/race-dashboards")
+ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),"..",".."))
+RD=os.environ.get("RACE_DATA", os.path.join(ROOT,"data","race-dashboards"))
 VITA_QUALI=os.path.join(RD,"fuji-mec120-2026-12-12/qualifying-vita.json")
 LANG="en"
 JA={}
