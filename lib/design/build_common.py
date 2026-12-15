@@ -4,15 +4,29 @@ RD=os.environ.get("RACE_DATA", os.path.join(ROOT,"data","race-dashboards"))
 VITA_QUALI=os.path.join(RD,"fuji-mec120-2026-12-12/qualifying-vita.json")
 LANG="en"
 JA={}
+EN_IDS={}
 def set_lang(lang):
-    global LANG, JA
+    global LANG, JA, EN_IDS
     LANG=lang or "en"
-    if LANG=="ja" and not JA:
-        p=os.path.join(os.path.dirname(__file__),"ja.json")
+    base=os.path.dirname(__file__)
+    if not JA:
+        p=os.path.join(base,"ja.json")
         if os.path.exists(p): JA=json.load(open(p,encoding="utf-8"))
+        q=os.path.join(base,"en-ids.json")
+        if os.path.exists(q): EN_IDS=json.load(open(q,encoding="utf-8"))
 def T(s):
-    if LANG!="ja" or not s: return s
-    return JA.get(s, s)
+    if not s: return s
+    if LANG=="ja": return JA.get(s, EN_IDS.get(s, s))
+    return EN_IDS.get(s, s)
+def clean_note(text):
+    if text is None: return None
+    text=str(text)
+    drop=("bestLap'","'bestLap'","B/L column","VITA CLUB","pre-event post","left null","not in data.json")
+    if any(k in text for k in drop): return None
+    text=re.sub(r"\s*\(see [^)]+\)","",text)
+    text=re.sub(r"\s*\[[Rr]uling[^\]]*\]","",text)
+    text=text.strip(" ;")
+    return text or None
 E=lambda s: html.escape(str(s))
 def sec(t):
     if not t: return None

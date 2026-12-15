@@ -49,14 +49,17 @@ def dash(R, fam, group, fname=None):
     def best(r): return min([sec(x[2]) for x in r["drivers"] if x[2]], default=None)
     lead=fin[0]
     hl_sorted=sorted(hl,key=lambda n:pos[n])
-    def path(n): return f"#{n} P{qpos.get(n,'–')} → P{grid[n]} → {'P'+str(pos[n]) if pos[n]<=len(fin) else 'NC'}"
+    ncs={r["no"] for r in nc}
+    def fin_code(n):
+        return "NC" if n in ncs else f"P{pos[n]}"
+    def path(n): return f"#{n} P{qpos.get(n,'–')} → P{grid[n]} → {fin_code(n)}"
     who = "Circuit Orange Racing's VITA "+("cars are" if len(em)>1 else "car is")+" in black" if ink else ""
     # ---------- A replay
     def replay():
         rowH=32; top=44; n=len(res); H=top+n*rowH+8; X=[18,50,82]
         y=lambda p: top+(p-0.5)*rowH
-        s=[f'<svg class="chart replay" width="100%" height="{H}" role="img" aria-labelledby="a-t"><title id="a-t">Race replay, {famname} {group}: '+"; ".join(path(n) for n in hl_sorted)+'</title>']
-        for x,lab in zip(X,["Qualifying","Grid","Finish"]):
+        s=[f'<svg class="chart replay" width="100%" height="{H}" role="img" aria-labelledby="a-t"><title id="a-t">{T("Race replay")}, {famname} {group}: '+"; ".join(path(n) for n in hl_sorted)+'</title>']
+        for x,lab in zip(X,[T("replay.col.qualifying"),T("replay.col.grid"),T("replay.col.finish")]):
             s.append(f'<text class="colhead" x="{x}%" y="18" text-anchor="middle">{lab}</text><line x1="{x}%" x2="{x}%" y1="30" y2="{H-4}" stroke="rgb(61 60 60 / .18)"/>')
         ncs={r["no"] for r in nc}
         def car(no):
@@ -74,7 +77,7 @@ def dash(R, fam, group, fname=None):
         for r in res:
             if r["no"] not in hl: s.append(car(r["no"]))
         for n in hl_sorted: s.append(car(n))
-        if moved: s.append(f'<text class="lbl213 halo" x="{X[1]}%" dx="-10" y="{y(grid[moved])+4}" text-anchor="end">Back of grid</text>')
+        if moved: s.append(f'<text class="lbl213 halo" x="{X[1]}%" dx="-10" y="{y(grid[moved])+4}" text-anchor="end">{T("replay.label.back-of-grid")}</text>')
         s.append('</svg>'); return "".join(s)
     # ---------- B tower
     gapderived=[]
@@ -82,20 +85,22 @@ def dash(R, fam, group, fname=None):
         rows=[]
         for r in fin+nc:
             no=r["no"]; m=mk(no)
-            p=pos[no] if r["classified"] else "NC"
+            p=T("NC") if not r["classified"] else pos[no]
             if r is lead: gap="—"
             else:
                 gap=r.get("gap") or ""
                 if not gap and r["classified"] and r["laps"]==lead["laps"] and r.get("totalSec") and lead.get("totalSec"):
                     gap=f'{r["totalSec"]-lead["totalSec"]:.3f}†'; gapderived.append(no)
+                laps_m=re.match(r"(\d+)\s*laps", str(gap), re.I)
+                if laps_m: gap=T("{n} laps").format(n=laps_m.group(1))
             b=best(r)
             chg=(grid[no]-pos[no]) if r["classified"] else None
             ch="" if chg is None else (f'<span class="up">▲{chg}</span>' if chg>0 else (f'<span class="down">▼{-chg}</span>' if chg<0 else "–"))
             sq=' class="sq"' if shape[no]=="s" else ""
             cor=' <span class="chip-cor">COR</span>' if no in em else ""
             rows.append(f'<tr class="{m}{" nc" if not r["classified"] else ""}"><td class="pos">{p}</td><td class="car"><i{sq} style="background:{colour[no]}"></i>#{no}<span class="team-sub" lang="ja">{E(r["team"])}</span></td><td class="team c-team" lang="ja" title="{E(r["team"])}">{E(r["team"])}{cor}</td><td class="r">{r["laps"]}</td><td class="r">{E(gap)}</td><td class="r c-best">{fmt(b) if b else "—"}</td><td class="r">{ch}</td></tr>')
-        return f'''<div class="table-wrap" tabindex="0" role="region" aria-label="Timing tower"><table class="tower"><caption class="vh">Finishing order, {famname} {group}</caption>
-<thead><tr><th scope="col">Pos</th><th scope="col">Car</th><th scope="col" class="c-team">Team</th><th scope="col" class="r">Laps</th><th scope="col" class="r">Gap</th><th scope="col" class="r c-best">Best</th><th scope="col" class="r"><abbr title="Places gained from grid">+/−</abbr></th></tr></thead>
+        return f'''<div class="table-wrap" tabindex="0" role="region" aria-label="{T("Timing tower")}"><table class="tower"><caption class="vh">{T("Finishing order")}, {famname} {group}</caption>
+<thead><tr><th scope="col">{T("Pos")}</th><th scope="col">{T("Car")}</th><th scope="col" class="c-team">{T("Team")}</th><th scope="col" class="r">{T("Laps")}</th><th scope="col" class="r">{T("Gap")}</th><th scope="col" class="r c-best">{T("Best")}</th><th scope="col" class="r"><abbr title="{T("Places gained from grid")}">+/−</abbr></th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>'''
     # ---------- D mover
     def mover():
@@ -106,7 +111,7 @@ def dash(R, fam, group, fname=None):
             if c>=0: bar=f'<span class="bar" style="left:50%;width:{w:.2f}%"></span><span class="val" style="left:{50+w:.2f}%">{"+" if c>0 else ""}{c}</span>'
             else: bar=f'<span class="bar loss" style="right:50%;width:{w:.2f}%"></span><span class="val" style="right:{50+w:.2f}%">−{-c}</span>'
             li.append(f'<li class="{mk(no)}"><span class="k">#{no}</span><span class="track">{bar}</span></li>')
-        return f'<div class="bars-axis" aria-hidden="true"><span>◀ Lost</span><span>Gained ▶</span></div><ol class="bars mover" aria-label="Places gained or lost, grid to finish">{"".join(li)}</ol>'
+        return f'<div class="bars-axis" aria-hidden="true"><span>{T("movers.axis.lost")}</span><span>{T("movers.axis.gained")}</span></div><ol class="bars mover" aria-label="{T("Places gained or lost, grid to finish")}">{"".join(li)}</ol>'
     # ---------- E stacked
     def stack():
         mx=max(r["laps"] for r in fin); li=[]
@@ -124,9 +129,10 @@ def dash(R, fam, group, fname=None):
             for i,x in enumerate([x for x in r["drivers"] if x[1]]):
                 sw="var(--c-accent)" if n in me else INK
                 op=["1",".28" if n in me else ".3",".15"][min(i,2)]
-                parts.append(f'<span><i style="background:{sw};opacity:{op}"></i>{"" if n in me else "#"+str(n)+" "}<b>{E(drv_name(x[0]))}</b> {x[1]} laps</span>')
+                who=T("laps.legend.driver").format(driver=E(drv_name(x[0])), n=x[1])
+                parts.append(f'<span><i style="background:{sw};opacity:{op}"></i>{"" if n in me else "#"+str(n)+" "}<b>{who}</b></span>')
             whos.append("".join(parts))
-        return f'<div class="bars-axis" aria-hidden="true"><span>Laps by driver (stint order not on sheet)</span><span>Total</span></div><ol class="bars stack">{"".join(li)}</ol><p class="who213">{"".join(whos)}</p>'
+        return f'<div class="bars-axis" aria-hidden="true"><span>{T("laps.head.stint-order")}</span><span>{T("laps.col.total")}</span></div><ol class="bars stack">{"".join(li)}</ol><p class="who213">{"".join(whos)}</p>'
     # ---------- F lollipop
     def lolli():
         rows=sorted([(best(r),r["no"]) for r in fin+nc if best(r)])
@@ -146,15 +152,16 @@ def dash(R, fam, group, fname=None):
         x0=5; x1=math.ceil((max(p[2] for p in pts)+3)/10)*10
         X=lambda l: 3+(l-x0)/(x1-x0)*93; Y=lambda t: 6+(t-y0)/(y1-y0)*82
         off=[p for p in pts if p[3]>y1]; pts=[p for p in pts if p[3]<=y1]
-        s=[f'<svg class="chart scatter" width="100%" role="img" aria-labelledby="g-t"><title id="g-t">Lap-time scatter, {famname} {group}: laps driven against best lap, one dot per driver</title>']
+        s=[f'<svg class="chart scatter" width="100%" role="img" aria-labelledby="g-t"><title id="g-t">{T("Lap-time scatter, {cls}: laps driven against best lap, one dot per driver").format(cls=famname+" "+group)}</title>']
         stp=2 if (y1-y0)>6 else 1
         t=math.ceil(y0)
         while t<=y1:
             s.append(f'<line x1="0" x2="100%" y1="{Y(t):.2f}%" y2="{Y(t):.2f}%" stroke="rgb(61 60 60 / .14)"/><text x="0" y="{Y(t):.2f}%" dy="-6">{fmt(t)[:-4]}</text>'); t+=stp
         for l in range(10,x1+1,10):
-            s.append(f'<line x1="{X(l):.2f}%" x2="{X(l):.2f}%" y1="4%" y2="88%" stroke="rgb(61 60 60 / .08)"/><text x="{X(l):.2f}%" y="95%" text-anchor="middle">{l}{" laps" if l==x1 else ""}</text>')
+            lab=T("scatter.axis.laps").format(n=l) if l==x1 else str(l)
+            s.append(f'<line x1="{X(l):.2f}%" x2="{X(l):.2f}%" y1="4%" y2="88%" stroke="rgb(61 60 60 / .08)"/><text x="{X(l):.2f}%" y="95%" text-anchor="middle">{lab}</text>')
         fastest=min(p[3] for p in pts); med=statistics.median(p[3] for p in pts)
-        s.append(f'<line x1="0" x2="100%" y1="{Y(fastest):.2f}%" y2="{Y(fastest):.2f}%" stroke="#3d3c3c" stroke-dasharray="4 4"/><text class="halo" x="100%" y="{Y(fastest):.2f}%" dy="-6" text-anchor="end">Class fastest {fmt(fastest)}</text>')
+        s.append(f'<line x1="0" x2="100%" y1="{Y(fastest):.2f}%" y2="{Y(fastest):.2f}%" stroke="#3d3c3c" stroke-dasharray="4 4"/><text class="halo" x="100%" y="{Y(fastest):.2f}%" dy="-6" text-anchor="end">{T("scatter.axis.class-fastest").format(t=fmt(fastest))}</text>')
         s.append(f'<line x1="0" x2="100%" y1="{Y(med):.2f}%" y2="{Y(med):.2f}%" stroke="#3d3c3c" stroke-dasharray="1 4" stroke-linecap="round"/>')
         by={}
         for p in pts: by.setdefault(p[0],[]).append(p)
@@ -163,35 +170,45 @@ def dash(R, fam, group, fname=None):
             c=colour[no]
             for a,b in zip(ps,ps[1:]): s.append(f'<line x1="{X(a[2]):.2f}%" y1="{Y(a[3]):.2f}%" x2="{X(b[2]):.2f}%" y2="{Y(b[3]):.2f}%" stroke="{c}" stroke-opacity=".35" stroke-width="1.5"/>')
             for p in ps:
-                tt=f'<title>#{no} {E(p[1])}: {p[2]} laps, {fmt(p[3])}</title>'
+                tt=f'<title>{T("scatter.tooltip.driver").format(no=no, driver=E(p[1]), n=p[2], t=fmt(p[3]))}</title>'
                 if shape[no]=="s": s.append(f'<svg x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" overflow="visible"><rect x="-4.5" y="-4.5" width="9" height="9" fill="{c}" stroke="#f9f7f7">{tt}</rect></svg>')
                 else: s.append(f'<circle cx="{X(p[2]):.2f}%" cy="{Y(p[3]):.2f}%" r="5" fill="{c}" stroke="#f9f7f7">{tt}</circle>')
         for no in hl_sorted:
             ps=by.get(no,[]); c=colour[no]
             for a,b in zip(ps,ps[1:]): s.append(f'<line x1="{X(a[2]):.2f}%" y1="{Y(a[3]):.2f}%" x2="{X(b[2]):.2f}%" y2="{Y(b[3]):.2f}%" stroke="{c}" stroke-width="2"/>')
             lab_pts = ps if no in me else [min(ps,key=lambda p:p[3])] if ps else []
-            for p in ps: s.append(f'<circle cx="{X(p[2]):.2f}%" cy="{Y(p[3]):.2f}%" r="{7.5 if no in me else 6.5}" fill="{c}" stroke="#f9f7f7" stroke-width="2.5"><title>#{no} {E(p[1])}: {p[2]} laps, {fmt(p[3])}</title></circle>')
+            for p in ps: s.append(f'<circle cx="{X(p[2]):.2f}%" cy="{Y(p[3]):.2f}%" r="{7.5 if no in me else 6.5}" fill="{c}" stroke="#f9f7f7" stroke-width="2.5"><title>{T("scatter.tooltip.driver").format(no=no, driver=E(p[1]), n=p[2], t=fmt(p[3]))}</title></circle>')
             for p in lab_pts:
                 right=X(p[2])>60; anc='end' if right else 'start'; dx=-14 if right else 14
                 name=E(p[1]) if no in me else f"#{no} {E(p[1])}"
                 short=E(p[1].split()[0]) if no in me else f"#{no}"
-                s.append(f'<g class="lab-w"><text class="lbl213 halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dx="{dx}" dy="22" text-anchor="{anc}">{name}</text><text class="halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dx="{dx}" dy="38" text-anchor="{anc}">{p[2]} laps · {fmt(p[3])}</text></g><g class="lab-n"><text class="lbl213 halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dy="24" text-anchor="middle">{short}</text><text class="halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dy="39" text-anchor="middle">{p[2]} · {fmt(p[3])}</text></g>')
+                laps=T("{n} laps").format(n=p[2])
+                s.append(f'<g class="lab-w"><text class="lbl213 halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dx="{dx}" dy="22" text-anchor="{anc}">{name}</text><text class="halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dx="{dx}" dy="38" text-anchor="{anc}">{laps} · {fmt(p[3])}</text></g><g class="lab-n"><text class="lbl213 halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dy="24" text-anchor="middle">{short}</text><text class="halo" x="{X(p[2]):.2f}%" y="{Y(p[3]):.2f}%" dy="39" text-anchor="middle">{p[2]} · {fmt(p[3])}</text></g>')
         s.append('</svg>')
         return "".join(s), off, fastest, med, y1
     # ---------- notes
     cn=csv_notes(R); nos={r["no"] for r in res}
-    pen=[(f"#{n}",E(t)) for n,t in cn.items() if n in nos]
+    pen=[]
+    for n,t in cn.items():
+        if n not in nos: continue
+        cleaned=clean_note(t)
+        if not cleaned: continue
+        if cleaned.startswith("Not classified:"):
+            cleaned=T("Not classified: printed below the finishers' line with no gap, no penalty footnote and no reason on the official sheet.")
+        if cleaned: pen.append((f"#{n}",E(cleaned)))
     bw=[(f"#{a}",f'<span class="t">{b} JST</span> · {c}') for a,b,c in d.get("blackWhiteFlags",[]) if a in nos]
     if fam=="vgranz":
         qn=[]
         for t in d.get("qualiNotes",[]):
-            cars=re.findall(r"#(\d+)",t); t2=re.sub(r"^\*\d+\s*","",t)
-            qn.append((" ".join("#"+c for c in cars) if cars else "Session", E(t2)))
+            cleaned=clean_note(t)
+            if not cleaned: continue
+            cars=re.findall(r"#(\d+)",cleaned); t2=re.sub(r"^\*\d+\s*","",cleaned)
+            qn.append((" ".join("#"+c for c in cars) if cars else T("Session"), E(t2)))
     else:
         qn=[(f"#{n}",f"Lap {l.replace('lap ','')} deleted for track limits ({t})") for n,t,l in d.get("_vitaQualiDeleted",[]) if int(n) in nos]
     fl=[(f'#{x["no"]}', f'<b>{x["time"]}</b> · {x["cls"]} · lap {x.get("lap","")}'+(f' · {x["kmh"]} km/h' if x.get("kmh") else "")) for x in d.get("fastestLaps",[]) if x["cls"] in fcls]
     def note(title, items, empty):
-        lis="".join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in items) or f'<li class="none"><span>{empty}</span></li>'
+        lis="".join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in items) or f'<li class="none"><span>{T(empty)}</span></li>'
         return f'<details class="note" open><summary>{T(title)}<span class="n">{len(items)}</span></summary><ul>{lis}</ul></details>'
     F_html,b0,bno,mxg=lolli(); G_svg,off,fastest,med,y1=scatter()
     T_html=tower()
@@ -200,49 +217,67 @@ def dash(R, fam, group, fname=None):
     fbest=min(fbest,key=lambda x:sec(x["time"])) if fbest else None
     hlv=" · ".join(f'#{n} {"P"+str(pos[n]) if pos[n]<=len(fin) else "NC"}' for n in hl_sorted)
     ctx=f'''<div class="ctx"><dl>
-<div><dt>Showing</dt><dd>{famname} · {"all classes" if group=="All" else group}</dd></div>
-<div><dt>Starters</dt><dd>{len(res)} cars · {len(fin)} classified</dd></div>
-<div><dt>Winner</dt><dd>#{lead["no"]} <span lang="ja">{E(lead["team"])}</span> · {lead["laps"]} laps</dd></div>
-<div><dt>Fastest lap</dt><dd>{(fbest["time"]+" · #"+str(fbest["no"])) if fbest else "—"}</dd></div>
-<div><dt>{"Car #213" if me else "Circuit Orange Racing"}</dt><dd>{hlv or "Not entered"}</dd></div>
-</dl>{'<p class="ctx-note"><span class="chip-cor">COR</span> Car #213 races in v.Granz, so nothing in this view is red. Circuit Orange Racing’s VITA entries are marked in black. <a href="'+state_href(R,"vgranz", group)+'">'+T("Back to v.Granz →")+'</a></p>' if fam=="vita" else ''}</div>'''
+<div><dt>{T("Showing")}</dt><dd>{famname} · {T("all classes") if group=="All" else T(group)}</dd></div>
+<div><dt>{T("Starters")}</dt><dd>{T("{n} cars · {c} classified").format(n=len(res), c=len(fin))}</dd></div>
+<div><dt>{T("Winner")}</dt><dd>#{lead["no"]} <span lang="ja">{E(lead["team"])}</span> · {T("{n} laps").format(n=lead["laps"])}</dd></div>
+<div><dt>{T("Fastest lap")}</dt><dd>{(fbest["time"]+" · #"+str(fbest["no"])) if fbest else "—"}</dd></div>
+<div><dt>{T("Car #213") if me else T("Circuit Orange Racing")}</dt><dd>{hlv or T("Not entered")}</dd></div>
+</dl>{'<p class="ctx-note"><span class="chip-cor">COR</span> '+T("Car #213 races in v.Granz, so nothing in this view is red. Circuit Orange Racing’s VITA entries are marked in black.")+' <a href="'+state_href(R,"vgranz", group)+'">'+T("Back to v.Granz →")+'</a></p>' if fam=="vita" else ''}</div>'''
     # ---------- selector bar
     cnt=lambda cl: len([r for r in d["results"] if r["cls"] in cl])
     fam_btn="".join(f'<a href="{state_href(R,f,group)}" aria-pressed="{"true" if f==fam else "false"}">{T(FAM[f][0])}<span class="n">{cnt(FAM[f][1])}</span></a>' for f in ["vgranz","vita"])
     grp_btn="".join(f'<a href="{state_href(R,fam,g)}" aria-pressed="{"true" if g==group else "false"}">{T(g if g!="All" else "All")}<span class="n">{cnt(fcls if g=="All" else [famname+" "+g])}</span></a>' for g in ["Ama-Ama","Pro-Ama","All"])
     bar=f'''<div class="section-bar"><div class="container">
- <nav class="jump" aria-label="On this page"><ul><li><a href="#replay">Replay</a></li><li><a href="#tower">Timing tower</a></li><li><a href="#movers">Movers</a></li><li><a href="#laps">Laps</a></li><li><a href="#best">Best lap</a></li><li><a href="#scatter">Lap-time scatter</a></li><li><a href="#notes">Race notes</a></li></ul></nav>
- <div class="sel"><div class="seg-wrap"><span class="label" id="cls-l">Class</span><div class="seg seg-cls" role="group" aria-labelledby="cls-l">{fam_btn}</div></div>
- <div class="seg-wrap"><span class="label" id="grp-l">Group</span><div class="seg" role="group" aria-labelledby="grp-l">{grp_btn}</div></div></div>
- <button class="sel-compact" type="button" aria-haspopup="dialog"><span class="sc-k">Showing</span><span class="sc-v">{famname} · {group}<span class="vh"> (change class or group)</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <nav class="jump" aria-label="{T("On this page")}"><ul><li><a href="#replay">{T("Replay")}</a></li><li><a href="#tower">{T("Timing tower")}</a></li><li><a href="#movers">{T("Movers")}</a></li><li><a href="#laps">{T("Laps")}</a></li><li><a href="#best">{T("Best lap")}</a></li><li><a href="#scatter">{T("Lap-time scatter")}</a></li><li><a href="#notes">{T("Race notes")}</a></li></ul></nav>
+ <div class="sel"><div class="seg-wrap"><span class="label" id="cls-l">{T("Class")}</span><div class="seg seg-cls" role="group" aria-labelledby="cls-l">{fam_btn}</div></div>
+ <div class="seg-wrap"><span class="label" id="grp-l">{T("Group")}</span><div class="seg" role="group" aria-labelledby="grp-l">{grp_btn}</div></div></div>
+ <button class="sel-compact" type="button" aria-haspopup="dialog"><span class="sc-k">{T("Showing")}</span><span class="sc-v">{famname} · {T(group)}<span class="vh"> ({T("change class or group")})</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></div>'''
     # ---------- descriptions
-    if me:
-        dA=f"Each line is one car. #213 qualified P{qpos[213]}, started P{grid[213]}"+(" (back of the class grid)" if moved else "")+f" and finished P{pos[213]}."
-        dD="Grid to finish, classified cars, biggest gain first."
-        dG="One dot per driver. Higher is faster; further right is more laps. Team-mates share a colour and are joined by a line."
+    if me and 213 in pos:
+        back=T(" (back of the grid)") if moved and group=="All" else (T(" (back of the class grid)") if moved else "")
+        if 213 in ncs:
+            dA=T("Each line is one car. #213 qualified P{q}, started P{g}{back} and was not classified.").format(q=qpos.get(213,"–"), g=grid[213], back=back)
+        else:
+            dA=T("Each line is one car. #213 qualified P{q}, started P{g}{back} and finished {fin}.").format(q=qpos.get(213,"–"), g=grid[213], back=back, fin=f"P{pos[213]}")
+        dD=T("Grid to finish, classified cars, biggest gain first.")
+        dG=T("scatter.head.dots")
+    elif em:
+        dA=T("Each line is one car. Circuit Orange Racing's VITA cars are in black: {paths}.").format(paths="; ".join(path(n) for n in hl_sorted))
+        dD=T("movers.head.cor")
+        dG=T("scatter.head.dots-cor")
     else:
-        dA=f"Each line is one car. {who}: "+"; ".join(path(n) for n in hl_sorted)+"." if em else "Each line is one car."
-        dD="Grid to finish, classified cars, biggest gain first."+(" Circuit Orange Racing in black." if em else "")
-        dG="One dot per driver. Higher is faster; further right is more laps. Circuit Orange Racing’s drivers are black; the quicker driver of each COR car is labelled."
-    gfoot=(f"{len(off)} driver{'s' if len(off)!=1 else ''} slower than {fmt(y1)} {'is' if len(off)==1 else 'are'} off the scale. " if off else "")+"Car colours repeat after ten with square markers."
-    afoot=("Grid positions are derived from qualifying order with #213 moved to the back. " if moved else "Class grid derived from the official VITA qualifying order (the grid sheet places VITA behind v.Granz in qualifying order). " if fam=="vita" else "Class grid derived from qualifying order. ")+"Dashed = not classified."
-    if fam=="vita" and R["rd"]==4: afoot+=" Fuji VITA qualifying transcribed from the official sheet No.11 (12 Dec 2026, 11:45)."
-    tfoot="+/− = places gained from the class grid (derived)."+(f" † Gap derived from total race time; the printed gap is not legible on the scan." if gapderived else "")
-    legend_me='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#fe0043"/></svg>Car #213</span>' if me else '<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#030000"/></svg>Circuit Orange Racing</span>'
-    legend=f'<div class="legend-inline">{legend_me}<span><svg aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#1f5f99"/><rect x="14" y="2" width="8" height="8" fill="#c4620a"/></svg>Other cars, one colour per car (tap a dot for the driver)</span><span><svg aria-hidden="true"><line x1="0" x2="24" y1="6" y2="6" stroke="#3d3c3c" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.5"/></svg>Class median best lap {fmt(med)}</span></div>'
+        dA=T("replay.takeaway.generic")
+        dD=T("Grid to finish, classified cars, biggest gain first.")
+        dG=T("scatter.head.dots-cor")
+    if off:
+        key="scatter.offscale.one" if len(off)==1 else "scatter.offscale.many"
+        gfoot=T(key).format(n=len(off), t=fmt(y1))
+    else:
+        gfoot=T("scatter.offscale.none")
+    if moved:
+        afoot=T("replay.foot.grid-derived-fuji")
+    elif fam=="vita" and R["rd"]==4:
+        afoot=T("replay.foot.grid-derived-vita-fuji")
+    elif fam=="vita":
+        afoot=T("replay.foot.grid-derived-vita")
+    else:
+        afoot=T("replay.foot.grid-derived")
+    tfoot=T("tower.foot.places-dagger") if gapderived else T("tower.foot.places")
+    legend_me='<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#fe0043"/></svg>'+T("Car #213")+'</span>' if me else '<span><svg aria-hidden="true"><circle cx="12" cy="6" r="5" fill="#030000"/></svg>'+T("Circuit Orange Racing")+'</span>'
+    legend=f'<div class="legend-inline">{legend_me}<span><svg aria-hidden="true"><circle cx="6" cy="6" r="4" fill="#1f5f99"/><rect x="14" y="2" width="8" height="8" fill="#c4620a"/></svg>{T("scatter.legend.other")}</span><span><svg aria-hidden="true"><line x1="0" x2="24" y1="6" y2="6" stroke="#3d3c3c" stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.5"/></svg>{T("scatter.legend.median").format(t=fmt(med))}</span></div>'
     body=hero(R)+bar+f'''<div class="dash{' mode-ink' if ink else ''}"><div class="container grid">
 {ctx}
 {panel("p-a","replay","A · Race replay","Qualifying, grid and finish",dA,replay(),afoot)}
 {panel("p-b","tower","B · Timing tower","Finishing order","Classified cars, then non-classified. Colour dots match the lap-time scatter.",T_html,tfoot)}
 {panel("p-d","movers","D · Mover board","Places gained and lost",dD,mover())}
 {panel("p-e","laps","E · Laps per driver","Who drove how much","Each segment is one driver's laps.",stack())}
-{panel("p-f","best","F · Best lap per car","Gap to the class fastest",f"Measured from the class fastest lap, {fmt(b0)} by #{bno}.",F_html,f"Starting at zero makes small gaps visible; the scale stops at +{mxg} s.")}
+{panel("p-f","best","F · Best lap per car","Gap to the class fastest",T("best.head.measured").format(t=fmt(b0), no=bno),F_html,T("best.foot.scale").format(n=mxg))}
 {panel("p-g","scatter","G · Lap-time scatter","Laps driven against best lap",dG,G_svg+legend,gfoot)}
-<section class="notes" id="notes" aria-labelledby="notes-h"><p class="id">Officials · {famname}{"" if group=="All" else " "+group}</p><h2 id="notes-h">Race notes</h2>
+<section class="notes" id="notes" aria-labelledby="notes-h"><p class="id">{T("Officials")} · {famname}{"" if group=="All" else " "+T(group)}</p><h2 id="notes-h">{T("Race notes")}</h2>
 <div class="notes-grid">{note("Penalties",pen,"No penalties for this class on the sheet.")}{note("Black-and-white flags",bw,"None shown for this class.")}{note("Qualifying",qn,"No qualifying notes for this class.")}{note("Fastest laps",fl,"—")}</div></section>
 </div></div>'''
-    title=f"{R['circuit']} · {famname} {group} · MEC120 Round {R['rd']} · Shinkō1 Racing"
+    title=f"{T(R['circuit'])} · {famname} {T(group)} · MEC120 {T('Round')} {R['rd']} · {T('Shinkō1 Racing')}"
     return page(title, body, "Races", path=f"/races/{RACE_ID[R['key']]}/dashboard")
 
 def hero(R):
@@ -269,15 +304,15 @@ def hero(R):
         margin=behind["totalSec"]-me["totalSec"]
     start=str(ev.get("start") or "").split("(")[0].strip()
     length=f'{(ev.get("lengthM") or 0)/1000:.3f}'.rstrip("0").rstrip(".")
-    weather=f'{ev.get("weather","")} · {ev.get("track","")}'.strip(" ·")
+    weather=" · ".join(T(part) for part in (ev.get("weather"), ev.get("track")) if part)
     if R["rd"]==4:
-        summary="Sent to the back of the class grid after a stewards-approved tyre change, Car #213 climbed eight places to finish P12 in Ama-Ama."
+        summary=T("Sent to the back of the class grid after a stewards-approved tyre change, Car #213 climbed eight places to finish P12 in Ama-Ama.")
         kicker="MEC120 · Round 4 of 4 · Season final"
     elif not place:
-        summary=f'Car #213 was not classified after {me["laps"]} laps. The official sheet does not give a reason.'
+        summary=T("Car #213 was not classified after {laps} laps. The official sheet does not give a reason.").format(laps=me["laps"])
         kicker=f'MEC120 · Round {R["rd"]} of 4'
     else:
-        summary=f'Car #213 finished P{place} in v.Granz Ama-Ama, {me["laps"]} laps.'
+        summary=T("Car #213 finished P{place} in v.Granz Ama-Ama, {laps} laps.").format(place=place, laps=me["laps"])
         kicker=f'MEC120 · Round {R["rd"]} of 4'
     crew="".join(f'<li>{E(drv_name(a))} <span>{b} {T("laps")}</span><b class="num">{c or "—"}</b></li>' for a,b,c in me["drivers"])
     place_v = f"P{place}" if place else "NC"
@@ -301,7 +336,7 @@ def hero(R):
    <div class="head">
     <p class="kicker">{T(kicker)}</p>
     <h1 id="race-h">{T(R["circuit"])}<span class="ja" lang="ja">{R["ja"]}</span></h1>
-    <ul class="meta"><li>{R["date"]}</li><li>{T("Start")} {E(start)}</li><li>{E(ev.get("raceDuration") or "120 min")}</li><li>{length} km</li><li>{E(weather)}</li></ul>
+    <ul class="meta"><li>{T(R["date"])}</li><li>{T("Start")} {E(start)}</li><li>{E(ev.get("raceDuration") or "120 min")}</li><li>{length} km</li><li>{E(weather)}</li></ul>
     <p class="summary">{T(summary)}</p>
    </div>
    <aside class="crew" aria-labelledby="crew-h">
