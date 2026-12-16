@@ -55,7 +55,7 @@ def load(r):
     return d
 for r in ROUNDS: r["d"]=load(r)
 
-NAV=[("Home","/"),("Races","/races"),("Season","/season"),("Drivers","/drivers"),("About","/about")]
+NAV=[("Home","/"),("Races","/races"),("Season","/season"),("Drivers","/drivers"),("Media","/media"),("About","/about")]
 def href(path):
     return ("/ja"+path) if LANG=="ja" and path!="/" else ("/ja" if LANG=="ja" and path=="/" else path)
 def other_lang(path):

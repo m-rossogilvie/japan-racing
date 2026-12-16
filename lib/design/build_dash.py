@@ -455,6 +455,7 @@ def hero(R):
     <h1 id="race-h">{T(R["circuit"])}<span class="ja" lang="ja">{R["ja"]}</span></h1>
     <ul class="meta"><li>{T(R["date"])}</li><li>{T("Start")} {E(start)}</li><li>{E(ev.get("raceDuration") or "120 min")}</li><li>{length} km</li><li>{E(weather)}</li></ul>
     <p class="summary">{T(summary)}</p>
+    <p class="photos-link"><a href="{href("/media")}#{ {1:"mec120-rd1",2:"mec120-rd2",3:"mec120-rd3",4:"fuji-mec120-rd4-2026-12"}[R["rd"]] }">{T("Photos")}</a></p>
    </div>
    <aside class="crew" aria-labelledby="crew-h">
     <h2 id="crew-h">{T("Car & crew")}</h2>

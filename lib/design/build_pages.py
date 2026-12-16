@@ -74,7 +74,7 @@ def races():
 <div class="mobile-facts"><p class="res"><b>{T(res_txt(s))}</b><span>{T("of {n} · {laps} laps").format(n=s["n"], laps=s["laps"]) if s["pos"] else T("Not classified · {laps} laps").format(laps=s["laps"])}</span></p>
 <p class="cell"><span class="lbl">{T("Qualified")}</span>{T("P{n} in class").format(n=s["q"])}<span>{s["qt"]}</span></p>
 <p class="cell"><span class="lbl">{T("Drivers")}</span>{R["co"]}, Ross Ogilvie<span>{E(s["entry"])}</span></p></div>
-<span class="go">{T("Dashboard →")}<span class="vh"> {T(R["circuit"])}</span></span></li>'''
+<span class="go">{T("Dashboard →")}<span class="vh"> {T(R["circuit"])}</span> <a class="photos-link" href="{href("/media")}#{ {1:"mec120-rd1",2:"mec120-rd2",3:"mec120-rd3",4:"fuji-mec120-rd4-2026-12"}[R["rd"]] }">{T("Photos")}</a></span></li>'''
     body=inner_hero("MEC120 Japan · 2026","The races",f"Four two-hour rounds, all in v.Granz Ama-Ama. Each dashboard covers both classes: v.Granz and VITA.")+f'''
 <div class="page-body"><div class="container grid">
 <div><div class="rlist-head" aria-hidden="true"><span>{T("Round")}</span><span>{T("Circuit")}</span><span>{T("Class result")}</span><span>{T("Qualified")}</span><span>{T("Drivers · entry")}</span><span></span></div>

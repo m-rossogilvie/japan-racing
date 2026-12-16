@@ -1,0 +1,221 @@
+{
+ "generated": "2026-12-16",
+ "source": "VITA CLUB (West Racing Cars)",
+ "usage_note": "Link only. The site footer says 当サイトの内容、テキスト、画像等の無断転載・無断使用を固く禁じます (no reproduction of text or images without permission). No photographer credit is shown on the pages.",
+ "rounds": [
+  {
+   "round": 1,
+   "event_en": "MEC120 Rd.1 Suzuka",
+   "event_ja": "MEC120 第1戦 鈴鹿",
+   "dates": "2026-07-11/12",
+   "links": [
+    {
+     "type": "gallery",
+     "title_en": "Rd.1 Suzuka v.Granz gallery",
+     "title_ja": "【MEC Rd.1鈴鹿】[v.Granz]",
+     "url": "https://vita-club.co.jp/archives/west-gallery/mec-鈴鹿【v-granz】/",
+     "image_count": 535,
+     "cars": {
+      "213": 13
+     }
+    },
+    {
+     "type": "gallery",
+     "title_en": "Rd.1 Suzuka VITA gallery",
+     "title_ja": "【MEC Rd.1鈴鹿】[VITA]",
+     "url": "https://vita-club.co.jp/archives/west-gallery/【mec-rd-1鈴鹿】vita/",
+     "image_count": 292,
+     "cars": {
+      "525": 16
+     }
+    },
+    {
+     "type": "report",
+     "title_en": "Suzuka qualifying report (v.Granz)",
+     "title_ja": "【MEC鈴鹿】予選 [v.Granz]",
+     "url": "https://vita-club.co.jp/archives/118038/",
+     "image_count": null
+    },
+    {
+     "type": "report",
+     "title_en": "Suzuka race report (v.Granz)",
+     "title_ja": "【MEC鈴鹿】決勝 [v.Granz]",
+     "url": "https://vita-club.co.jp/archives/118026/",
+     "image_count": 144
+    },
+    {
+     "type": "report",
+     "title_en": "Suzuka qualifying report (VITA)",
+     "title_ja": "【MEC鈴鹿 】予選 [VITA]",
+     "url": "https://vita-club.co.jp/archives/118393/",
+     "image_count": null
+    },
+    {
+     "type": "report",
+     "title_en": "Suzuka race report (VITA)",
+     "title_ja": "【MEC鈴鹿】決勝 [VITA]",
+     "url": "https://vita-club.co.jp/archives/119843/",
+     "image_count": 141
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "event_en": "MEC120 Rd.2 Motegi",
+   "event_ja": "MEC120 第2戦 もてぎ",
+   "dates": "2026-09-12/13",
+   "note": "No separate gallery; photos are inside the reports and car numbers are not tagged",
+   "links": [
+    {
+     "type": "report",
+     "title_en": "Motegi qualifying report (v.Granz)",
+     "title_ja": "【MECもてぎ】予選 [v.Granz]",
+     "url": "https://vita-club.co.jp/archives/122696/",
+     "image_count": 102
+    },
+    {
+     "type": "report",
+     "title_en": "Motegi race report (v.Granz)",
+     "title_ja": "【MECもてぎ】決勝 [v.Granz]",
+     "url": "https://vita-club.co.jp/archives/122697/",
+     "image_count": 98
+    },
+    {
+     "type": "report",
+     "title_en": "Motegi qualifying report (VITA)",
+     "title_ja": "【MECもてぎ】予選 [VITA]",
+     "url": "https://vita-club.co.jp/archives/122695/",
+     "image_count": 52
+    },
+    {
+     "type": "report",
+     "title_en": "Motegi race report (VITA)",
+     "title_ja": "【MECもてぎ】決勝 [VITA]",
+     "url": "https://vita-club.co.jp/archives/122698/",
+     "image_count": 80
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "event_en": "MEC120 Rd.3 Okayama",
+   "event_ja": "MEC120 第3戦 岡山",
+   "dates": "2026-10-10/11",
+   "links": [
+    {
+     "type": "gallery",
+     "title_en": "Rd.3 Okayama v.Granz gallery",
+     "title_ja": "【MEC Rd.3岡山】[v.Granz]",
+     "url": "https://vita-club.co.jp/archives/west-gallery/【mec-rd-3岡山】v-granz/",
+     "image_count": 215,
+     "cars": {
+      "213": 6
+     }
+    },
+    {
+     "type": "gallery",
+     "title_en": "Rd.3 Okayama VITA gallery",
+     "title_ja": "【MEC Rd.3岡山】[VITA]",
+     "url": "https://vita-club.co.jp/archives/west-gallery/【mec-rd-3岡山】vita/",
+     "image_count": 184
+    },
+    {
+     "type": "report",
+     "title_en": "Okayama race report (v.Granz)",
+     "title_ja": "【MEC岡山】決勝 [v.Granz]",
+     "url": "https://vita-club.co.jp/archives/129072/",
+     "image_count": 154
+    },
+    {
+     "type": "report",
+     "title_en": "Okayama race report (VITA)",
+     "title_ja": "【MEC岡山】決勝 [VITA]",
+     "url": "https://vita-club.co.jp/archives/130065/",
+     "image_count": null
+    },
+    {
+     "type": "report",
+     "title_en": "Okayama qualifying report",
+     "title_ja": "【MEC岡山】予選［v.Granz／VITA］",
+     "url": "https://vita-club.co.jp/archives/130179/",
+     "image_count": null
+    }
+   ]
+  },
+  {
+   "round": 4,
+   "event_en": "MEC120 Rd.4 Fuji",
+   "event_ja": "MEC120 第4戦 富士",
+   "dates": "2026-12-12",
+   "note": "Nothing posted on VITA CLUB as of 16 Dec 2026; check again",
+   "links": []
+  }
+ ],
+ "related_events": [
+  {
+   "event_en": "Suzuka Final",
+   "event_ja": "鈴鹿ファイナル",
+   "dates": "2026-12-05/06",
+   "links": [
+    {
+     "type": "gallery",
+     "title_en": "Suzuka Final v.Granz machine & race gallery",
+     "title_ja": "鈴鹿ファイナル[v.Granz]マシン＆レース ギャラリー",
+     "url": "https://vita-club.co.jp/archives/west-gallery/szf-vg-machine-race-gallery/",
+     "image_count": 129,
+     "cars": {
+      "213": 2
+     }
+    },
+    {
+     "type": "gallery",
+     "title_en": "Suzuka Final v.Granz paddock gallery",
+     "title_ja": "鈴鹿ファイナル[v.Granz]パドックギャラリー",
+     "url": "https://vita-club.co.jp/archives/west-gallery/szf-vg-qualify-race-gallery/",
+     "image_count": 186,
+     "cars": {
+      "213": 5
+     }
+    },
+    {
+     "type": "gallery",
+     "title_en": "Suzuka Final VITA machine & race gallery",
+     "title_ja": "鈴鹿ファイナル【VITA】マシン＆レース ギャラリー",
+     "url": "https://vita-club.co.jp/archives/west-gallery/szf-vita-machine-race-gallery/",
+     "image_count": 258,
+     "cars": {
+      "213": 2,
+      "214": 2,
+      "525": 2
+     }
+    },
+    {
+     "type": "gallery",
+     "title_en": "Suzuka Final VITA paddock gallery",
+     "title_ja": "鈴鹿ファイナル【VITA】パドック ギャラリー",
+     "url": "https://vita-club.co.jp/archives/west-gallery/szf-vita-qualify-race-gallery/",
+     "image_count": 268,
+     "cars": {
+      "213": 3,
+      "214": 11,
+      "525": 3
+     }
+    },
+    {
+     "type": "report",
+     "title_en": "Suzuka Final v.Granz race report",
+     "title_ja": "鈴鹿ファイナル[v.Granz]レースレポート",
+     "url": "https://vita-club.co.jp/archives/134783/",
+     "image_count": null
+    },
+    {
+     "type": "report",
+     "title_en": "Suzuka Final VITA race report",
+     "title_ja": "鈴鹿ファイナル【VITA】[レースレポート]",
+     "url": "https://vita-club.co.jp/archives/134782/",
+     "image_count": null
+    }
+   ]
+  }
+ ]
+}

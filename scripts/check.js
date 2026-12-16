@@ -13,7 +13,7 @@ async function get(pathname) {
 }
 
 const leaks = /fairfield|marriott|dormy|mitsui|peninsula|yunomori|yunogo|mashikokan|accommodation|check_in|\bJL51\b|RO_ICV_|ticket #51293|\/home\/|agent-data|gmail|google calendar/i;
-const routes = ["/", "/races", "/season", "/drivers", "/about", "/ja", "/ja/races", "/ja/season", "/ja/drivers", "/ja/about"];
+const routes = ["/", "/races", "/season", "/drivers", "/media", "/about", "/ja", "/ja/races", "/ja/season", "/ja/drivers", "/ja/media", "/ja/about"];
 for (const id of ["2026-mec120-rd1-suzuka", "2026-mec120-rd2-motegi", "2026-mec120-rd3-okayama", "2026-mec120-rd4-fuji"]) {
   routes.push(`/races/${id}/dashboard`, `/ja/races/${id}/dashboard`, `/races/${id}/dashboard?class=vita&group=ama`);
 }
@@ -36,13 +36,14 @@ assert.doesNotMatch(motegi.text, /finished P16/);
 const motegiAll = await get("/races/2026-mec120-rd2-motegi/dashboard?group=all");
 assert.match(motegiAll.text, /was not classified/);
 assert.doesNotMatch(motegiAll.text, /finished P28/);
-const leaksInternal = /notClassifiedObservation|bestLap'|\[ruling|VITA CLUB/;
+const leaksInternal = /notClassifiedObservation|bestLap'|\[ruling/;
 for (const route of routes) {
   const page = await get(route);
   assert.equal(leaksInternal.test(page.text), false, `internal note on ${route}`);
+  if (!route.includes("/media")) assert.equal(/VITA CLUB/.test(page.text), false, `internal note on ${route}`);
 }
 const jaDict = JSON.parse(fs.readFileSync(new URL("../lib/design/ja.json", import.meta.url), "utf8"));
-const jaPages = ["/", "/races", "/season", "/drivers", "/about"].flatMap((path) => {
+const jaPages = ["/", "/races", "/season", "/drivers", "/media", "/about"].flatMap((path) => {
   const pages = [path === "/" ? "/ja" : `/ja${path}`];
   return pages;
 });
@@ -57,7 +58,10 @@ for (const route of jaPages) {
   assert.equal(page.status, 200, route);
   jaHtml.push(page.text.replace(/alt="[^"]*"/g, ""));
 }
-const shown = jaHtml.join("\n");
+let shown = jaHtml.join("\n");
+for (const value of Object.values(jaDict).filter((value) => typeof value === "string" && value.length > 12).sort((a, b) => b.length - a.length)) {
+  shown = shown.split(value).join(" ");
+}
 const untranslated = [];
 for (const [en, ja] of Object.entries(jaDict)) {
   if (!en || en === ja || en.includes("{") || en.length < 12) continue;
