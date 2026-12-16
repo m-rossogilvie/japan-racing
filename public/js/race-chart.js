@@ -10,8 +10,16 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const runs = new WeakMap();
 
-  function yOf(place) {
-    return Y0 + (place - 1) * ROW;
+  function metrics(svg) {
+    return {
+      y0: Number(svg.dataset.y0) || Y0,
+      row: Number(svg.dataset.row) || ROW,
+    };
+  }
+
+  function yOf(svg, place) {
+    const m = metrics(svg);
+    return m.y0 + (place - 1) * m.row;
   }
 
   function bumpPoint(p0, p1, u) {
@@ -43,16 +51,16 @@
     return pts;
   }
 
-  function coords(car) {
+  function coords(svg, car) {
     return {
-      q: [XS[0], yOf(Number(car.dataset.q))],
-      g: [XS[1], yOf(Number(car.dataset.g))],
-      f: [XS[2], yOf(Number(car.dataset.f))],
+      q: [XS[0], yOf(svg, Number(car.dataset.q))],
+      g: [XS[1], yOf(svg, Number(car.dataset.g))],
+      f: [XS[2], yOf(svg, Number(car.dataset.f))],
     };
   }
 
-  function pathFor(car, t) {
-    const c = coords(car);
+  function pathFor(svg, car, t) {
+    const c = coords(svg, car);
     const { stage, u } = stageAndU(t);
     if (stage === 0) return samples(c.q, c.g, u);
     return samples(c.q, c.g, 1).concat(samples(c.g, c.f, u).slice(1));
@@ -65,7 +73,7 @@
   function setTime(svg, t) {
     const { stage } = stageAndU(t);
     svg.querySelectorAll(".car").forEach((car) => {
-      const pts = pathFor(car, t);
+      const pts = pathFor(svg, car, t);
       const end = pts[pts.length - 1];
       car.querySelector(".trail").setAttribute("points", pts.map((p) => `${Math.round(p[0] * 10) / 10},${Math.round(p[1] * 10) / 10}`).join(" "));
       const dot = car.querySelector(".dot");
@@ -95,7 +103,8 @@
       if (!subject) read.textContent = "";
       else {
         const y = Number(subject.querySelector(".dot").getAttribute("cy"));
-        const place = Math.round(1 + (y - Y0) / ROW);
+        const m = metrics(svg);
+        const place = Math.round(1 + (y - m.y0) / m.row);
         const prefix = svg.dataset.placeLabel || "";
         read.textContent = `#${subjectNo} ${prefix} ${placeCode(place)}`;
       }
@@ -204,6 +213,52 @@
     });
   }
 
+  let layingOut = false;
+  function layoutCharts() {
+    if (layingOut) return;
+    layingOut = true;
+    root.querySelectorAll("svg.bump, svg.scatter, svg.lap-replay, svg.gap-chart, svg.trace-chart").forEach((svg) => {
+      const box = svg.viewBox && svg.viewBox.baseVal;
+      const width = svg.getBoundingClientRect().width;
+      if (!box || !box.width || width < 8) return;
+      const raw = width * (box.height / box.width);
+      const height = Math.max(160, Math.min(1400, raw));
+      const next = `${Math.round(height)}px`;
+      if (svg.style.height !== next) svg.style.height = next;
+      svg.style.width = "100%";
+    });
+    fitType();
+    layingOut = false;
+  }
+
+  function fitType() {
+    root.querySelectorAll("svg").forEach((svg) => {
+      const box = svg.viewBox && svg.viewBox.baseVal;
+      const width = svg.getBoundingClientRect().width;
+      if (!box || !box.width || width < 8) return;
+      const svgScale = width / box.width;
+      svg.querySelectorAll("text").forEach((node) => {
+        const small = node.classList.contains("axis-label") || node.classList.contains("col") || node.classList.contains("stage-name") || node.closest(".flag");
+        const size = small ? 11 : 12;
+        const room = 16 * svgScale;
+        const target = svg.classList.contains("scatter") ? size : Math.min(size, Math.max(8, room * 0.72));
+        const counter = target / (size * svgScale);
+        node.setAttribute("font-size", String(size));
+        const x = Number(node.getAttribute("x") || 0);
+        const y = Number(node.getAttribute("y") || 0);
+        node.setAttribute("transform", `translate(${x} ${y}) scale(${counter}) translate(${-x} ${-y})`);
+      });
+      if (svg.classList.contains("scatter")) {
+        const unit = box.width / width;
+        svg.querySelectorAll(".sdot circle").forEach((circle) => {
+          const ring = circle.dataset.ring === "1";
+          circle.setAttribute("r", (4.5 * unit).toFixed(2));
+          circle.setAttribute("stroke-width", ((ring ? 2 : 1) * unit).toFixed(2));
+        });
+      }
+    });
+  }
+
   function show(group, chart, replay) {
     controls.dataset.group = group;
     controls.dataset.chart = chart;
@@ -227,6 +282,7 @@
       }
       maybePlay(svg);
     }
+    fitType();
   }
 
   function follow(svg, no) {
@@ -255,45 +311,58 @@
       follow(svg, car.dataset.no);
       return;
     }
-    const spoke = event.target.closest(".spoke");
-    if (spoke) {
-      const detail = spoke.closest(".dash-panel").querySelector(".star-detail");
-      if (detail) detail.textContent = spoke.dataset.detail || "";
+    const dot = event.target.closest(".sdot");
+    const chip = event.target.closest(".legend-chip");
+    if (dot || chip) {
+      const block = (dot || chip).closest(".chart-block");
+      const id = (dot || chip).dataset.id;
+      block.dataset.stick = block.dataset.stick === id ? "" : id;
+      markScatter(block.dataset.stick);
       return;
     }
-    const lap = event.target.closest(".lap-row");
+    const lap = event.target.closest(".lap-row, .tower-row");
     if (lap) {
       const detail = lap.nextElementSibling;
+      if (!detail) return;
       const open = detail.hidden;
-      lap.closest(".lap-list").querySelectorAll(".lap-detail").forEach((item) => { item.hidden = true; });
-      lap.closest(".lap-list").querySelectorAll(".lap-row").forEach((item) => item.setAttribute("aria-expanded", "false"));
+      const list = lap.closest(".lap-list, .tower");
+      list.querySelectorAll(".lap-detail").forEach((item) => { item.hidden = true; });
+      list.querySelectorAll(".lap-row, .tower-row").forEach((item) => item.setAttribute("aria-expanded", "false"));
       detail.hidden = !open;
       lap.setAttribute("aria-expanded", open ? "true" : "false");
     }
   });
 
-  root.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
-    const spoke = event.target.closest(".spoke");
-    if (!spoke) return;
-    event.preventDefault();
-    spoke.click();
-  });
-
-  controls.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-value]");
-    if (!button || !controls.contains(button)) return;
-    const kind = button.closest("[data-dash]").dataset.dash;
-    if (kind === "group") show(button.dataset.value, controls.dataset.chart || "a", true);
-    if (kind === "chart") show(controls.dataset.group || "ama", button.dataset.value, true);
-  });
-
-  const select = controls.querySelector("[data-dash-select]");
-  if (select) {
-    select.addEventListener("change", () => {
-      show(controls.dataset.group || "ama", select.value, true);
+  function markScatter(id) {
+    const on = Boolean(id);
+    root.querySelectorAll(".scatter").forEach((svg) => svg.classList.toggle("is-filtering", on));
+    root.querySelectorAll(".scatter-legend").forEach((list) => list.classList.toggle("is-filtering", on));
+    root.querySelectorAll(".sdot, .legend-chip").forEach((el) => {
+      el.classList.toggle("is-hot", on && el.dataset.id === id);
     });
+    const dot = id ? root.querySelector(`.sdot[data-id="${id}"]`) : null;
+    const tip = (dot || root).closest(".chart-block")?.querySelector(".scatter-tip") || root.querySelector(".scatter-tip");
+    if (!tip) return;
+    if (!dot) {
+      tip.textContent = "";
+      return;
+    }
+    const laps = ja ? `${dot.dataset.laps}周` : `${dot.dataset.laps} laps`;
+    tip.textContent = `#${dot.dataset.no} ${dot.dataset.driver} · ${dot.dataset.best} · ${laps}`;
+    const own = dot.closest(".chart-block")?.querySelector(".scatter-tip");
+    if (own) own.textContent = tip.textContent;
   }
+
+  root.addEventListener("pointerover", (event) => {
+    const hit = event.target.closest(".sdot, .legend-chip");
+    if (hit) markScatter(hit.dataset.id);
+  });
+  root.addEventListener("pointerout", (event) => {
+    const block = event.target.closest(".chart-block");
+    if (!block || (event.relatedTarget && block.contains(event.relatedTarget))) return;
+    if (block.dataset.stick) return;
+    markScatter("");
+  });
 
   root.addEventListener("click", (event) => {
     const button = event.target.closest('.dash-panel [data-dash="stage"] button');
@@ -303,8 +372,6 @@
     press(button.parentElement, key);
     const tower = panel.querySelector(".tower");
     if (tower) reorder(tower, key);
-    const star = panel.querySelector(".star");
-    if (star) setStar(star, key);
   });
 
   function reorder(list, key) {
@@ -328,19 +395,10 @@
     });
   }
 
-  function setStar(svg, key) {
-    const attr = { q: ["qx", "qy"], g: ["gx", "gy"], f: ["fx", "fy"] }[key];
-    svg.querySelectorAll(".solid").forEach((dot) => {
-      dot.setAttribute("cx", dot.dataset[attr[0]]);
-      dot.setAttribute("cy", dot.dataset[attr[1]]);
-    });
-  }
-
-  const replay = controls.querySelector(".dash-replay");
+  const replay = root.querySelector(".dash-replay");
   if (replay) {
     replay.addEventListener("click", () => {
       const group = controls.dataset.group || "ama";
-      if ((controls.dataset.chart || "a") !== "a") show(group, "a", true);
       const svg = root.querySelector(`[data-panel][data-group="${group}"][data-chart="a"] .bump, [data-panel][data-group="${group}"][data-chart="a"] .lap-replay`);
       if (!svg) return;
       svg.dataset.played = "";
@@ -358,18 +416,26 @@
     });
   }
 
-  if (!reduced) {
-    root.querySelectorAll(".bump").forEach((svg) => setTime(svg, 0));
-    root.querySelectorAll(".lap-replay").forEach((svg) => setLaps(svg, 1 / Number(svg.dataset.laps || 1)));
+  if (window.matchMedia("(min-width: 720px)").matches) {
+    document.querySelectorAll(".race-notes details").forEach((node) => { node.open = true; });
   }
   const initialGroup = controls.dataset.group || "ama";
-  const initialChart = controls.dataset.chart || "a";
-  show(initialGroup, initialChart, false);
+  document.querySelectorAll(".lang-switch a").forEach((link) => {
+    const target = new URL(link.getAttribute("href"), location.origin);
+    if (initialGroup === "ama") target.searchParams.delete("group");
+    else target.searchParams.set("group", initialGroup);
+    link.setAttribute("href", `${target.pathname}${target.search}${target.hash}`);
+  });
   const seen = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) maybePlay(entry.target);
+      if (!entry.isIntersecting) return;
+      fitType();
+      if (entry.target.matches(".bump, .lap-replay")) fitType();
     });
-  }, { threshold: 0.3 });
-  root.querySelectorAll(".bump, .lap-replay").forEach((svg) => seen.observe(svg));
-  maybePlay(root.querySelector(`[data-panel][data-group="${initialGroup}"][data-chart="a"] .bump, [data-panel][data-group="${initialGroup}"][data-chart="a"] .lap-replay`));
+  }, { rootMargin: "240px", threshold: 0.15 });
+  root.querySelectorAll("svg").forEach((svg) => seen.observe(svg));
+  const chartSizes = new ResizeObserver(() => layoutCharts());
+  root.querySelectorAll(".chart-block").forEach((block) => chartSizes.observe(block));
+  layoutCharts();
+  window.addEventListener("resize", layoutCharts);
 })();

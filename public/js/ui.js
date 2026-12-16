@@ -1,0 +1,202 @@
+(function () {
+  const menuBtn = document.querySelector(".site-header .menu-btn");
+  const sheet = document.querySelector(".menu-sheet");
+  let lastFocus = null;
+
+  function openMenu() {
+    if (!sheet || !menuBtn) return;
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    menuBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    const close = sheet.querySelector(".menu-close");
+    if (close) close.focus();
+  }
+  function closeMenu() {
+    if (!sheet || !menuBtn) return;
+    sheet.hidden = true;
+    menuBtn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  if (menuBtn && sheet) {
+    menuBtn.addEventListener("click", () => (sheet.hidden ? openMenu() : closeMenu()));
+    sheet.querySelector(".menu-close")?.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !sheet.hidden) closeMenu();
+    });
+  }
+
+  const combo = document.querySelector("[data-combo]");
+  if (combo) {
+    const btn = combo.querySelector(".combo-btn");
+    const pop = combo.querySelector(".combo-pop");
+    const input = combo.querySelector(".combo-q");
+    const list = combo.querySelector(".combo-list");
+    const opts = () => [...list.querySelectorAll('[role="option"]')];
+    const visible = () => opts().filter((opt) => !opt.hidden);
+    function setActive(opt) {
+      opts().forEach((item) => item.classList.toggle("is-active", item === opt));
+      if (opt) input.setAttribute("aria-activedescendant", opt.id);
+      else input.removeAttribute("aria-activedescendant");
+      if (opt && list.contains(opt)) {
+        const edge = () => list.getBoundingClientRect().top;
+        list.scrollTop += opt.getBoundingClientRect().top - edge();
+        const first = [...list.querySelectorAll("[role=option]")].find((item) => !item.hidden && item.getBoundingClientRect().bottom > edge() + 1);
+        if (first) {
+          const over = edge() - first.getBoundingClientRect().top;
+          if (over > 1) list.scrollTop -= over;
+        }
+      }
+    }
+    function open() {
+      pop.hidden = false;
+      combo.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      input.value = "";
+      opts().forEach((opt) => { opt.hidden = false; });
+      setActive(list.querySelector('[aria-selected="true"]'));
+      input.focus();
+    }
+    function close(returnFocus) {
+      pop.hidden = true;
+      combo.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (returnFocus) btn.focus();
+    }
+    function choose(opt) {
+      const href = opt?.dataset.href;
+      if (href) window.location.assign(href);
+    }
+    btn.addEventListener("click", () => (pop.hidden ? open() : close(false)));
+    btn.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      opts().forEach((opt) => { opt.hidden = q && !opt.dataset.q.toLowerCase().includes(q); });
+      setActive(visible()[0] || null);
+    });
+    input.addEventListener("keydown", (event) => {
+      const items = visible();
+      const index = items.findIndex((opt) => opt.classList.contains("is-active"));
+      if (event.key === "Escape") { event.preventDefault(); close(true); }
+      else if (event.key === "ArrowDown") { event.preventDefault(); setActive(items[Math.min(items.length - 1, index + 1)] || items[0]); }
+      else if (event.key === "ArrowUp") { event.preventDefault(); setActive(items[Math.max(0, index - 1)] || items[0]); }
+      else if (event.key === "Home") { event.preventDefault(); setActive(items[0]); }
+      else if (event.key === "End") { event.preventDefault(); setActive(items[items.length - 1]); }
+      else if (event.key === "Enter") {
+        event.preventDefault();
+        choose(items.find((opt) => opt.classList.contains("is-active")) || items.find((opt) => opt.getAttribute("aria-selected") === "true"));
+      }
+    });
+    list.addEventListener("mousemove", (event) => {
+      const opt = event.target.closest('[role="option"]');
+      if (opt && !opt.hidden) setActive(opt);
+    });
+    document.addEventListener("click", (event) => {
+      if (!pop.hidden && !combo.contains(event.target)) close(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !pop.hidden) close(true);
+    });
+  }
+
+  const bar = document.querySelector(".section-bar .container");
+  function fitBar() {
+    if (!bar) return;
+    bar.classList.remove("bar-row");
+    if (bar.getBoundingClientRect().width <= 1440) return;
+    bar.classList.add("bar-row");
+    const jump = bar.querySelector(".jump");
+    const val = bar.querySelector(".combo-val");
+    const sel = bar.querySelector(".sel");
+    const jumpBox = jump.getBoundingClientRect();
+    const linksFit = [...jump.querySelectorAll("a")].every((link) => {
+      const box = link.getBoundingClientRect();
+      return box.left >= jumpBox.left - 1 && box.right <= jumpBox.right + 1;
+    });
+    const nameFits = !val || val.scrollWidth <= val.clientWidth + 1;
+    const wrapped = sel.scrollHeight > sel.clientHeight + 8;
+    const overflow = bar.scrollWidth > bar.clientWidth + 1;
+    if (!linksFit || !nameFits || wrapped || overflow) bar.classList.remove("bar-row");
+  }
+  fitBar();
+  window.addEventListener("resize", fitBar);
+  document.fonts?.ready.then(fitBar);
+
+  const focusRow = document.querySelector(".tower tr.focus");
+  const towerWrap = focusRow?.closest(".table-wrap");
+  if (focusRow && towerWrap && towerWrap.scrollHeight > towerWrap.clientHeight + 8) {
+    towerWrap.scrollTop = focusRow.offsetTop - towerWrap.clientHeight / 2;
+  }
+
+  const compact = document.querySelector(".sel-compact");
+  if (compact) {
+    compact.addEventListener("click", () => {
+      let dialog = document.querySelector(".picker");
+      if (!dialog) {
+        dialog = document.createElement("div");
+        dialog.className = "picker";
+        dialog.innerHTML = `<form><p class="kicker">Showing</p>${document.querySelector(".sel")?.innerHTML || ""}<div class="cta"><button type="button" class="btn btn-primary picker-close">Close</button></div></form>`;
+        document.body.appendChild(dialog);
+        dialog.querySelector(".picker-close").addEventListener("click", () => { dialog.hidden = true; });
+      }
+      dialog.hidden = false;
+    });
+  }
+
+  const tip = document.createElement("p");
+  tip.className = "tip";
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  function showTip(text, x, y) {
+    if (!text) return;
+    tip.textContent = text;
+    tip.hidden = false;
+    tip.style.left = Math.min(x + 12, window.innerWidth - tip.offsetWidth - 8) + "px";
+    tip.style.top = Math.min(y + 16, window.innerHeight - 40) + "px";
+  }
+  document.addEventListener("pointerover", (event) => {
+    const node = event.target.closest("svg title");
+    const host = event.target.closest("circle, rect, .seg, .bar");
+    const title = host?.querySelector("title")?.textContent || host?.getAttribute("title");
+    if (title) showTip(title, event.clientX, event.clientY);
+  });
+  document.addEventListener("pointermove", (event) => {
+    if (!tip.hidden) showTip(tip.textContent, event.clientX, event.clientY);
+  });
+  document.addEventListener("pointerout", (event) => {
+    if (!event.relatedTarget || !event.relatedTarget.closest?.("circle, rect, .seg")) tip.hidden = true;
+  });
+  document.addEventListener("click", (event) => {
+    const host = event.target.closest("circle, rect");
+    const title = host?.querySelector("title")?.textContent;
+    if (title) showTip(title, event.clientX, event.clientY);
+  });
+
+  const notes = () => {
+    const wide = matchMedia("(min-width:64em)").matches;
+    document.querySelectorAll("details.note").forEach((node, index) => { node.open = wide || index === 0; });
+  };
+  notes();
+  matchMedia("(min-width:64em)").addEventListener("change", notes);
+
+  const root = document.querySelector(".dash");
+  if (root && "ResizeObserver" in window) {
+    let frame = 0;
+    const redraw = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        root.querySelectorAll("svg.chart").forEach((svg) => {
+          svg.style.width = "100%";
+        });
+      });
+    };
+    new ResizeObserver(redraw).observe(root);
+    window.addEventListener("resize", redraw);
+  }
+})();
