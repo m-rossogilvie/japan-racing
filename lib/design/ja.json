@@ -317,5 +317,7 @@
   "Charts are showing {view}. This car ran in {cls}.": "グラフは{view}を表示しています。この車は{cls}で走りました。",
   "Average lap is the total time divided by the laps (derived). Pit stops are not on the sheet. Stint order is not on the sheet.": "平均ラップは総合タイムを周回数で割った算出値です。ピットストップとスティント順はリザルトに記載がありません。",
   "Status": "状態",
-  "Finish": "フィニッシュ"
+  "Finish": "フィニッシュ",
+  "Filter cars": "車両を絞り込む",
+  "† derived from total time. Pit stops and stint order are not on the sheet.": "† 総合タイムからの算出値。ピットストップとスティント順はリザルトに記載がありません。"
 }

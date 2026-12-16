@@ -27,14 +27,86 @@
     });
   }
 
-  document.addEventListener("change", (event) => {
-    const sel = event.target.closest("select.focus-car");
-    const href = sel?.selectedOptions?.[0]?.dataset.href;
-    if (href) window.location.assign(href);
-  });
+  const combo = document.querySelector("[data-combo]");
+  if (combo) {
+    const btn = combo.querySelector(".combo-btn");
+    const pop = combo.querySelector(".combo-pop");
+    const input = combo.querySelector(".combo-q");
+    const list = combo.querySelector(".combo-list");
+    const opts = () => [...list.querySelectorAll('[role="option"]')];
+    const visible = () => opts().filter((opt) => !opt.hidden);
+    function setActive(opt) {
+      opts().forEach((item) => item.classList.toggle("is-active", item === opt));
+      if (opt) input.setAttribute("aria-activedescendant", opt.id);
+      else input.removeAttribute("aria-activedescendant");
+      if (opt) {
+        const top = opt.offsetTop;
+        const bottom = top + opt.offsetHeight;
+        if (top < list.scrollTop) list.scrollTop = top;
+        else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+      }
+    }
+    function open() {
+      pop.hidden = false;
+      combo.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      input.value = "";
+      opts().forEach((opt) => { opt.hidden = false; });
+      setActive(list.querySelector('[aria-selected="true"]'));
+      input.focus();
+    }
+    function close(returnFocus) {
+      pop.hidden = true;
+      combo.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (returnFocus) btn.focus();
+    }
+    function choose(opt) {
+      const href = opt?.dataset.href;
+      if (href) window.location.assign(href);
+    }
+    btn.addEventListener("click", () => (pop.hidden ? open() : close(false)));
+    btn.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        open();
+      }
+    });
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      opts().forEach((opt) => { opt.hidden = q && !opt.dataset.q.toLowerCase().includes(q); });
+      setActive(visible()[0] || null);
+    });
+    input.addEventListener("keydown", (event) => {
+      const items = visible();
+      const index = items.findIndex((opt) => opt.classList.contains("is-active"));
+      if (event.key === "Escape") { event.preventDefault(); close(true); }
+      else if (event.key === "ArrowDown") { event.preventDefault(); setActive(items[Math.min(items.length - 1, index + 1)] || items[0]); }
+      else if (event.key === "ArrowUp") { event.preventDefault(); setActive(items[Math.max(0, index - 1)] || items[0]); }
+      else if (event.key === "Home") { event.preventDefault(); setActive(items[0]); }
+      else if (event.key === "End") { event.preventDefault(); setActive(items[items.length - 1]); }
+      else if (event.key === "Enter") {
+        event.preventDefault();
+        choose(items.find((opt) => opt.classList.contains("is-active")) || items.find((opt) => opt.getAttribute("aria-selected") === "true"));
+      }
+    });
+    list.addEventListener("mousemove", (event) => {
+      const opt = event.target.closest('[role="option"]');
+      if (opt && !opt.hidden) setActive(opt);
+    });
+    document.addEventListener("click", (event) => {
+      if (!pop.hidden && !combo.contains(event.target)) close(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !pop.hidden) close(true);
+    });
+  }
 
   const focusRow = document.querySelector(".tower tr.focus");
-  if (focusRow) focusRow.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const towerWrap = focusRow?.closest(".table-wrap");
+  if (focusRow && towerWrap && towerWrap.scrollHeight > towerWrap.clientHeight + 8) {
+    towerWrap.scrollTop = focusRow.offsetTop - towerWrap.clientHeight / 2;
+  }
 
   const compact = document.querySelector(".sel-compact");
   if (compact) {

@@ -259,16 +259,26 @@ def dash(R, fam, group, car=None):
     def car_for(f):
         return focus if any(r["no"]==focus for r in class_rows(f)) else None
     cnt=lambda cl: len([r for r in d["results"] if r["cls"] in cl])
-    fam_btn="".join(f'<a href="{state_href(R,f,group,car_for(f))}" aria-pressed="{"true" if f==fam else "false"}">{T(FAM[f][0])}<span class="n">{cnt(FAM[f][1])}</span></a>' for f in ["vgranz","vita"])
-    grp_btn="".join(f'<a href="{state_href(R,fam,g,focus)}" aria-pressed="{"true" if g==group else "false"}">{T(g if g!="All" else "All")}<span class="n">{cnt(fcls if g=="All" else [famname+" "+g])}</span></a>' for g in ["Ama-Ama","Pro-Ama","All"])
-    opts="".join(f'<option value="{r["no"]}" data-href="{state_href(R,fam,group,r["no"])}"{" selected" if r["no"]==focus else ""}>#{r["no"]} {E(r["team"])}</option>' for r in roster)
-    car_select=f'<div class="seg-wrap focus-car-wrap"><span class="label" id="car-l">{T("Focus car")}</span><select class="focus-car" aria-labelledby="car-l">{opts}</select></div>'
+    fam_btn="".join(f'<a href="{state_href(R,f,group,car_for(f))}"{" aria-current=\"true\"" if f==fam else ""}>{T(FAM[f][0])}<span class="n">{cnt(FAM[f][1])}</span></a>' for f in ["vgranz","vita"])
+    grp_btn="".join(f'<a href="{state_href(R,fam,g,focus)}"{" aria-current=\"true\"" if g==group else ""}>{T(g if g!="All" else "All")}<span class="n">{cnt(fcls if g=="All" else [famname+" "+g])}</span></a>' for g in ["Ama-Ama","Pro-Ama","All"])
+    def opt(r):
+        href=state_href(R,fam,group,r["no"])
+        on=r["no"]==focus
+        cor='<span class="chip-cor">COR</span>' if is_cor(r) else ""
+        chip="chip213" if r["no"]==213 else "chip-num"
+        tick='<span class="tick" aria-hidden="true">✓</span>' if on else ""
+        return f'<li role="option" id="car-opt-{r["no"]}" aria-selected="{"true" if on else "false"}" data-href="{href}" data-q="{r["no"]} {E(r["team"])}"><a href="{href}"><span class="{chip}">#{r["no"]}</span><span class="nm">{E(r["team"])}</span>{cor}{tick}</a></li>'
+    car_select=f'''<div class="seg-wrap focus-car-wrap"><span class="label" id="car-l">{T("Focus car")}</span>
+<div class="combo" data-combo>
+<button type="button" class="combo-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="car-list" aria-labelledby="car-l"><span class="combo-val">#{focus} {E(focus_row["team"])}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<div class="combo-pop" hidden><input class="combo-q" type="text" aria-autocomplete="list" aria-expanded="true" aria-controls="car-list" aria-label="{T("Filter cars")}" placeholder="{T("Filter cars")}" autocomplete="off">
+<ul class="combo-list" id="car-list" role="listbox" aria-labelledby="car-l">{"".join(opt(r) for r in roster)}</ul></div>
+</div></div>'''
     bar=f'''<div class="section-bar"><div class="container">
  <nav class="jump" aria-label="{T("On this page")}"><ul><li><a href="#replay">{T("Replay")}</a></li><li><a href="#tower">{T("Timing tower")}</a></li><li><a href="#movers">{T("Movers")}</a></li><li><a href="#laps">{T("Laps")}</a></li><li><a href="#best">{T("Best lap")}</a></li><li><a href="#scatter">{T("Lap-time scatter")}</a></li><li><a href="#notes">{T("Race notes")}</a></li></ul></nav>
  <div class="sel"><div class="seg-wrap"><span class="label" id="cls-l">{T("Class")}</span><div class="seg seg-cls" role="group" aria-labelledby="cls-l">{fam_btn}</div></div>
  <div class="seg-wrap"><span class="label" id="grp-l">{T("Group")}</span><div class="seg" role="group" aria-labelledby="grp-l">{grp_btn}</div></div>
  {car_select}</div>
- <button class="sel-compact" type="button" aria-haspopup="dialog"><span class="sc-k">{T("Showing")}</span><span class="sc-v">{famname} · {T(group)} · #{focus}<span class="vh"> ({T("change class or group")})</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 </div></div>'''
     # ---------- descriptions
     if me and 213 in pos:
@@ -337,30 +347,32 @@ def dash(R, fam, group, car=None):
         return T("P{n} in "+kind).format(n=n) if n else "—"
     start_txt=f'{slot(g_start,"group")} · {slot(c_start,"class")}'
     finish_txt=f'{slot(g_fin,"group")} · {slot(c_fin,"class")}' if focus_row.get("classified") and g_fin else T("Not classified")
-    stints=" · ".join(f'{E(drv_name(a))} {T("{n} laps").format(n=b)}' for a,b,c in (focus_row.get("drivers") or []) if b) or T("Not on the sheet")
+    stints=" · ".join(f'{E(drv_name(a))} {T("{n} laps").format(n=b)}' for a,b,c in (focus_row.get("drivers") or []) if b) or "—"
     avg=focus_row.get("avgLapSec_derived")
-    avg_txt=(fmt(avg)+" †") if avg else T("Not on the sheet")
+    avg_txt=(fmt(avg)+" †") if avg else "—"
     best_txt=fmt(best(focus_row)) if best(focus_row) else "—"
     pnote=clean_note(cn.get(focus))
     if pnote and pnote.startswith("Not classified:"):
         pnote=T("Not classified: printed below the finishers' line with no gap, no penalty footnote and no reason on the official sheet.")
-    pen_txt=E(pnote) if pnote else T("None on the sheet")
-    off_note=""
+    pen_txt=E(pnote) if pnote else "—"
+    bits=[T("† derived from total time. Pit stops and stint order are not on the sheet.")]
     if focus_row["cls"] not in classes:
         view=famname+" · "+(T("all classes") if group=="All" else T(group))
-        off_note=f'<p class="focus-off">{T("Charts are showing {view}. This car ran in {cls}.").format(view=view, cls=E(focus_row["cls"]))}</p>'
+        bits.append(T("Charts are showing {view}. This car ran in {cls}.").format(view=view, cls=E(focus_row["cls"])))
     chip="chip213" if focus==213 else "chip-focus"
-    card=f'''<section class="focus-card" aria-live="polite" aria-labelledby="focus-h"><h2 id="focus-h"><span class="{chip}">#{focus}</span> <span lang="ja">{E(focus_row["team"])}</span></h2><dl>
-<div><dt>{T("Status")}</dt><dd>{T("Classified") if focus_row.get("classified") else T("Not classified")}</dd></div>
-<div><dt>{T("Start")}</dt><dd>{start_txt}</dd></div>
-<div><dt>{T("Finish")}</dt><dd>{finish_txt}</dd></div>
-<div><dt>{T("Laps")}</dt><dd>{focus_row.get("laps","—")}</dd></div>
-<div><dt>{T("Best lap")}</dt><dd>{best_txt}</dd></div>
-<div><dt>{T("Average lap")}</dt><dd>{avg_txt}</dd></div>
-<div><dt>{T("Stints")}</dt><dd>{stints}</dd></div>
-<div><dt>{T("Pit stops")}</dt><dd>{T("Not on the sheet")}</dd></div>
-<div><dt>{T("Penalties")}</dt><dd>{pen_txt}</dd></div>
-</dl>{off_note}<p class="focus-foot">{T("Average lap is the total time divided by the laps (derived). Pit stops are not on the sheet. Stint order is not on the sheet.")}</p></section>'''
+    def tile(label, value):
+        return f'<div class="tile"><dt>{T(label)}</dt><dd>{value}</dd></div>'
+    card=f'''<section class="focus-card" aria-live="polite" aria-labelledby="focus-h"><div class="focus-head"><h2 id="focus-h"><span class="{chip}">#{focus}</span> <span lang="ja">{E(focus_row["team"])}</span></h2></div><dl>
+{tile("Status", T("Classified") if focus_row.get("classified") else T("Not classified"))}
+{tile("Start", start_txt)}
+{tile("Finish", finish_txt)}
+{tile("Laps", focus_row.get("laps","—"))}
+{tile("Best lap", best_txt)}
+{tile("Average lap", avg_txt)}
+{tile("Stints", stints)}
+{tile("Pit stops", "—")}
+{tile("Penalties", pen_txt)}
+</dl><p class="focus-foot">{" ".join(bits)}</p></section>'''
     body=hero(R)+bar+f'''<div class="dash{' mode-ink' if ink else ''}{' focus-on' if chart_focus else ''}"><div class="container grid">
 {card}
 {ctx}
