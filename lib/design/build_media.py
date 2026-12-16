@@ -19,18 +19,32 @@ def photo_html(p, eager=False):
     cap=T(p["caption_en"])
     credit=T("Photo: {name}").format(name=credit_name(p["credit"]))
     cars=" ".join(p.get("cars") or [])
+    ar=f"{w / h:.4f}"
     feat=" featured" if p.get("featured") else ""
     badge=f'<span class="feat">{T("Featured")}</span>' if p.get("featured") else ""
     loading="eager" if eager else "lazy"
     priority=' fetchpriority="high"' if eager else ""
     decoding="auto" if eager else "async"
     sizes="(min-width: 80em) 46vw, 92vw" if p.get("featured") else "(min-width: 80em) 22vw, (min-width: 48em) 30vw, 46vw"
-    return f'''<figure class="shot{feat}" data-cars="{E(cars)}" data-full="/media/{f['2400']['file']}" data-w="{f['2400']['width']}" data-h="{f['2400']['height']}" data-cap="{E(cap)}" data-credit="{E(credit)}">
+    return f'''<figure class="shot{feat}" data-ar="{ar}" data-cars="{E(cars)}" data-full="/media/{f['2400']['file']}" data-w="{f['2400']['width']}" data-h="{f['2400']['height']}" data-cap="{E(cap)}" data-credit="{E(credit)}">
 <button type="button" class="shot-open">{badge}<img src="{src}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" alt="{E(cap)}" loading="{loading}" decoding="{decoding}"{priority}></button>
 </figure>'''
 
+LEAD={
+    "suzuka-final-2026-12": ["szf-31","szf-36","szf-37","szf-27","szf-23","szf-10"],
+    "fuji-mec120-rd4-2026-12": ["fuji4-01","fuji4-02"],
+}
+
+def ordered_photos(photos):
+    lead=LEAD.get(photos[0]["event"], []) if photos else []
+    rank={pid:i for i,pid in enumerate(lead)}
+    def key(p):
+        if p["id"] in rank: return (0, rank[p["id"]])
+        return (1, p["id"])
+    return sorted(photos, key=key)
+
 def gallery(photos, eager_first=False):
-    ordered=sorted(photos, key=lambda p: (not p.get("featured"), p["id"]))
+    ordered=ordered_photos(photos)
     bits=[]
     eager=eager_first
     for p in ordered:
@@ -40,12 +54,16 @@ def gallery(photos, eager_first=False):
 
 def link_card(link):
     n=link.get("image_count")
-    count=T("{n} photos").format(n=n) if n else "—"
-    return f'''<a class="vita-card" href="{E(link["url"])}" target="_blank" rel="noopener"><span class="k">{T(link["title_en"])}</span><span class="count">{count}</span><span class="ext">{T("Opens the West Racing site")}</span></a>'''
+    count=f'<span class="count">{T("{n} photos").format(n=n)}</span>' if n else ""
+    return f'''<a class="vita-card" href="{E(link["url"])}" target="_blank" rel="noopener"><span class="k">{T(link["title_en"])}</span>{count}<span class="ext">{T("Opens the West Racing site")}</span></a>'''
 
-def link_block(links):
-    if not links: return ""
+def soon_card():
+    return f'<div class="vita-card is-soon"><span class="k">{T("Official West Racing photos: coming soon")}</span></div>'
+
+def link_block(links, soon=False):
     cards="".join(link_card(l) for l in links)
+    if soon: cards+=soon_card()
+    if not cards: return ""
     return f'''<div class="vita"><p class="kicker">{T("Official galleries on VITA CLUB (West Racing)")}</p><div class="vita-grid">{cards}</div></div>'''
 
 def filters():
@@ -63,7 +81,7 @@ def media():
     sections.append(f'''<section class="media-event" id="fuji-mec120-rd4-2026-12">
 <div class="section-head"><div><p class="kicker">{T("12 Dec 2026")} · {T("Photo: {name}").format(name="Ross Ogilvie")}</p><h2>{T("MEC120 Rd.4 Fuji")}</h2></div><p>{T("{n} photos").format(n=len(fuji))}</p></div>
 {gallery(fuji, eager_first=True)}
-<p class="soon">{T("Official photos coming soon")}</p>
+{link_block([], soon=True)}
 </section>''')
     sections.append(f'''<section class="media-event" id="suzuka-final-2026-12">
 <div class="section-head"><div><p class="kicker">{T("6 Dec 2026")} · {T("Photo: {name}").format(name="Filip Zahradnik")}</p><h2>{T("Suzuka Final")}</h2></div></div>
@@ -74,13 +92,12 @@ def media():
         block=rounds[rd]
         sections.append(f'''<section class="media-event" id="{anchor}">
 <div class="section-head"><div><p class="kicker">{T(date)}</p><h2>{T(block["event_en"])}</h2></div></div>
-<p class="soon">{T("Photos coming soon")}</p>
 {link_block(block["links"])}
 </section>''')
     lightbox=f'''<dialog class="lightbox" aria-labelledby="lb-cap"><div class="lb-frame">
 <button type="button" class="lb-close">{T("Close photo")}</button>
 <button type="button" class="lb-prev" aria-label="{T("Previous photo")}">‹</button>
-<img id="lb-img" alt="" width="2400" height="1800">
+<img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="{T("Selected photo")}" width="2400" height="1800">
 <button type="button" class="lb-next" aria-label="{T("Next photo")}">›</button>
 <p id="lb-cap"></p><p id="lb-credit"></p>
 </div></dialog>'''

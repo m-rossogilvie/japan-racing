@@ -185,8 +185,96 @@
   notes();
   matchMedia("(min-width:64em)").addEventListener("change", notes);
 
+  const packedWidth = new WeakMap();
+  function layoutGalleries(force) {
+    document.querySelectorAll(".gallery").forEach((gallery) => {
+      const container = gallery.clientWidth;
+      if (!container) return;
+      if (!force && packedWidth.get(gallery) === container) return;
+      packedWidth.set(gallery, container);
+      const gap = parseFloat(getComputedStyle(gallery).rowGap) || 0;
+      const shots = [...gallery.querySelectorAll(".shot")];
+      shots.forEach((shot) => gallery.appendChild(shot));
+      gallery.querySelectorAll(".grow").forEach((row) => row.remove());
+      const visible = shots.filter((shot) => !shot.hidden);
+      const featured = visible.filter((shot) => shot.classList.contains("featured"));
+      const rest = visible.filter((shot) => !shot.classList.contains("featured"));
+      const lines = [];
+      const per = container < 560 ? 1 : 2;
+      for (let i = 0; i < featured.length; i += per) lines.push(featured.slice(i, i + per));
+      const target = container < 560 ? 220 : Math.min(300, Math.max(180, container / 4.6));
+      lines.push(...pack(rest, container, gap, target));
+      const full = lines.reduce((max, line) => Math.max(max, line.length), 0);
+      lines.forEach((line) => {
+        const row = document.createElement("div");
+        row.className = "grow";
+        line.forEach((shot) => row.appendChild(shot));
+        gallery.appendChild(row);
+        const fill = (container - gap * (line.length - 1)) / sumAr(line);
+        const featuredRow = line.some((shot) => shot.classList.contains("featured"));
+        const capSingle = featuredRow && line.length === 1 && container >= 560 && fill > 640;
+        const capTail = !featuredRow && line.length < full && lines.length > 1 && fill > target * 1.25;
+        placeRow(line, container, gap, capSingle ? 640 : capTail ? target : fill);
+      });
+    });
+  }
+  function sumAr(row) {
+    return row.reduce((sum, shot) => sum + Number(shot.dataset.ar), 0);
+  }
+  function placeRow(row, container, gap, height) {
+    if (!row.length) return;
+    const fill = (container - gap * (row.length - 1)) / sumAr(row);
+    const h = Math.min(fill, height);
+    const stretch = Math.abs(h - fill) < 0.5;
+    const px = Math.max(1, Math.round(h));
+    let used = 0;
+    row.forEach((shot, i) => {
+      const width = stretch && i === row.length - 1
+        ? Math.max(1, container - gap * (row.length - 1) - used)
+        : Math.max(1, Math.round(px * Number(shot.dataset.ar)));
+      used += width;
+      shot.style.flex = "0 0 auto";
+      shot.style.width = width + "px";
+      shot.style.height = px + "px";
+    });
+  }
+  function pack(items, container, gap, target) {
+    const rows = [];
+    let row = [];
+    let aspect = 0;
+    items.forEach((shot) => {
+      const ar = Number(shot.dataset.ar);
+      const width = (aspect + ar) * target + gap * row.length;
+      if (row.length && width > container + 1) {
+        rows.push(row);
+        row = [];
+        aspect = 0;
+      }
+      row.push(shot);
+      aspect += ar;
+    });
+    if (row.length) rows.push(row);
+    if (rows.length > 1 && rows.at(-1).length < rows.at(-2).length) {
+      const merged = rows.at(-2).concat(rows.at(-1));
+      const mergedH = (container - gap * (merged.length - 1)) / sumAr(merged);
+      if (mergedH >= 150) rows.splice(-2, 2, merged);
+    }
+    return rows;
+  }
+
   const filters = document.querySelector(".filters");
   const lightbox = document.querySelector(".lightbox");
+  if (document.querySelector(".gallery")) {
+    layoutGalleries(true);
+    if ("ResizeObserver" in window) {
+      let frame = 0;
+      const relayout = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => layoutGalleries(false));
+      };
+      document.querySelectorAll(".gallery").forEach((gallery) => new ResizeObserver(relayout).observe(gallery));
+    }
+  }
   if (filters && lightbox) {
     const shots = () => [...document.querySelectorAll(".shot")].filter((shot) => !shot.hidden);
     let index = 0;
@@ -251,6 +339,7 @@
         const note = gallery.nextElementSibling;
         if (note && note.classList.contains("none-photos")) note.hidden = shown !== 0;
       });
+      layoutGalleries(true);
     });
   }
 
