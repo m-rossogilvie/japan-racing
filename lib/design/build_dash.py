@@ -268,8 +268,10 @@ def dash(R, fam, group, car=None):
         chip="chip213" if r["no"]==213 else "chip-num"
         tick='<span class="tick" aria-hidden="true">✓</span>' if on else ""
         return f'<li role="option" id="car-opt-{r["no"]}" aria-selected="{"true" if on else "false"}" data-href="{href}" data-q="{r["no"]} {E(r["team"])}"><a href="{href}"><span class="{chip}">#{r["no"]}</span><span class="nm">{E(r["team"])}</span>{cor}{tick}</a></li>'
-    car_select=f'''<div class="seg-wrap focus-car-wrap"><span class="label" id="car-l">{T("Focus car")}</span>
-<div class="combo" data-combo>
+    longest=max((f"#{r['no']} {r['team']}" for r in roster), key=len)
+    combo_min=min(320, max(180, int(len(longest)*8.6)+56))
+    car_select=f'''<div class="seg-wrap focus-car-wrap" style="--combo-min:{combo_min}px"><span class="label" id="car-l">{T("Focus car")}</span>
+<div class="combo" data-combo style="--combo-min:{combo_min}px">
 <button type="button" class="combo-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="car-list" aria-labelledby="car-l"><span class="combo-val">#{focus} {E(focus_row["team"])}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
 <div class="combo-pop" hidden><input class="combo-q" type="text" aria-autocomplete="list" aria-expanded="true" aria-controls="car-list" aria-label="{T("Filter cars")}" placeholder="{T("Filter cars")}" autocomplete="off">
 <ul class="combo-list" id="car-list" role="listbox" aria-labelledby="car-l">{"".join(opt(r) for r in roster)}</ul></div>
@@ -343,36 +345,42 @@ def dash(R, fam, group, car=None):
         return gridm.get(focus), fpos.get(focus)
     g_start,g_fin=placement([focus_row["cls"]])
     c_start,c_fin=placement(fcls)
-    def slot(n, kind):
-        return T("P{n} in "+kind).format(n=n) if n else "—"
-    start_txt=f'{slot(g_start,"group")} · {slot(c_start,"class")}'
-    finish_txt=f'{slot(g_fin,"group")} · {slot(c_fin,"class")}' if focus_row.get("classified") and g_fin else T("Not classified")
+    def pos_sub(n):
+        return T("P{n} in class").format(n=n) if n else ""
     stints=" · ".join(f'{E(drv_name(a))} {T("{n} laps").format(n=b)}' for a,b,c in (focus_row.get("drivers") or []) if b) or "—"
     avg=focus_row.get("avgLapSec_derived")
-    avg_txt=(fmt(avg)+" †") if avg else "—"
-    best_txt=fmt(best(focus_row)) if best(focus_row) else "—"
+    avg_v=fmt(avg) if avg else "—"
+    best_v=fmt(best(focus_row)) if best(focus_row) else "—"
     pnote=clean_note(cn.get(focus))
     if pnote and pnote.startswith("Not classified:"):
         pnote=T("Not classified: printed below the finishers' line with no gap, no penalty footnote and no reason on the official sheet.")
-    pen_txt=E(pnote) if pnote else "—"
+    pen_v=E(pnote) if pnote else "—"
     bits=[T("† derived from total time. Pit stops and stint order are not on the sheet.")]
     if focus_row["cls"] not in classes:
         view=famname+" · "+(T("all classes") if group=="All" else T(group))
         bits.append(T("Charts are showing {view}. This car ran in {cls}.").format(view=view, cls=E(focus_row["cls"])))
     chip="chip213" if focus==213 else "chip-focus"
-    def tile(label, value):
-        return f'<div class="tile"><dt>{T(label)}</dt><dd>{value}</dd></div>'
-    card=f'''<section class="focus-card" aria-live="polite" aria-labelledby="focus-h"><div class="focus-head"><h2 id="focus-h"><span class="{chip}">#{focus}</span> <span lang="ja">{E(focus_row["team"])}</span></h2></div><dl>
-{tile("Status", T("Classified") if focus_row.get("classified") else T("Not classified"))}
-{tile("Start", start_txt)}
-{tile("Finish", finish_txt)}
+    finish_v=(f"P{g_fin}" if focus_row.get("classified") and g_fin else T("Not classified"))
+    def tile(label, value, sub=""):
+        sub_html=f'<span class="s">{sub}</span>' if sub else ""
+        return f'<div class="tile"><p class="k">{T(label)}</p><span class="v">{value}</span>{sub_html}</div>'
+    card=f'''<section class="focus-card" aria-live="polite" aria-labelledby="focus-h"><div class="focus-head"><h2 id="focus-h"><span class="{chip}">#{focus}</span> <span lang="ja">{E(focus_row["team"])}</span></h2></div>
+<div class="focus-stats">
+<div class="focus-row main">
+{tile("Finish", finish_v, pos_sub(c_fin))}
+{tile("Start", f"P{g_start}" if g_start else "—", pos_sub(c_start))}
 {tile("Laps", focus_row.get("laps","—"))}
-{tile("Best lap", best_txt)}
-{tile("Average lap", avg_txt)}
+{tile("Best lap", best_v)}
+{tile("Average lap", avg_v, "†")}
+</div>
+<div class="focus-row sub">
+{tile("Status", T("Classified") if focus_row.get("classified") else T("Not classified"))}
 {tile("Stints", stints)}
 {tile("Pit stops", "—")}
-{tile("Penalties", pen_txt)}
-</dl><p class="focus-foot">{" ".join(bits)}</p></section>'''
+{tile("Penalties", pen_v)}
+</div>
+</div>
+<p class="focus-foot">{" ".join(bits)}</p></section>'''
     body=hero(R)+bar+f'''<div class="dash{' mode-ink' if ink else ''}{' focus-on' if chart_focus else ''}"><div class="container grid">
 {card}
 {ctx}

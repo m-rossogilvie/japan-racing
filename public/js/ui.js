@@ -39,11 +39,14 @@
       opts().forEach((item) => item.classList.toggle("is-active", item === opt));
       if (opt) input.setAttribute("aria-activedescendant", opt.id);
       else input.removeAttribute("aria-activedescendant");
-      if (opt) {
-        const top = opt.offsetTop;
-        const bottom = top + opt.offsetHeight;
-        if (top < list.scrollTop) list.scrollTop = top;
-        else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+      if (opt && list.contains(opt)) {
+        const edge = () => list.getBoundingClientRect().top;
+        list.scrollTop += opt.getBoundingClientRect().top - edge();
+        const first = [...list.querySelectorAll("[role=option]")].find((item) => !item.hidden && item.getBoundingClientRect().bottom > edge() + 1);
+        if (first) {
+          const over = edge() - first.getBoundingClientRect().top;
+          if (over > 1) list.scrollTop -= over;
+        }
       }
     }
     function open() {
@@ -101,6 +104,29 @@
       if (event.key === "Escape" && !pop.hidden) close(true);
     });
   }
+
+  const bar = document.querySelector(".section-bar .container");
+  function fitBar() {
+    if (!bar) return;
+    bar.classList.remove("bar-row");
+    if (bar.getBoundingClientRect().width <= 1440) return;
+    bar.classList.add("bar-row");
+    const jump = bar.querySelector(".jump");
+    const val = bar.querySelector(".combo-val");
+    const sel = bar.querySelector(".sel");
+    const jumpBox = jump.getBoundingClientRect();
+    const linksFit = [...jump.querySelectorAll("a")].every((link) => {
+      const box = link.getBoundingClientRect();
+      return box.left >= jumpBox.left - 1 && box.right <= jumpBox.right + 1;
+    });
+    const nameFits = !val || val.scrollWidth <= val.clientWidth + 1;
+    const wrapped = sel.scrollHeight > sel.clientHeight + 8;
+    const overflow = bar.scrollWidth > bar.clientWidth + 1;
+    if (!linksFit || !nameFits || wrapped || overflow) bar.classList.remove("bar-row");
+  }
+  fitBar();
+  window.addEventListener("resize", fitBar);
+  document.fonts?.ready.then(fitBar);
 
   const focusRow = document.querySelector(".tower tr.focus");
   const towerWrap = focusRow?.closest(".table-wrap");
