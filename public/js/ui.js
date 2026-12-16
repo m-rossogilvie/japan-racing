@@ -185,6 +185,164 @@
   notes();
   matchMedia("(min-width:64em)").addEventListener("change", notes);
 
+  const packedWidth = new WeakMap();
+  function layoutGalleries(force) {
+    document.querySelectorAll(".gallery").forEach((gallery) => {
+      const container = gallery.clientWidth;
+      if (!container) return;
+      if (!force && packedWidth.get(gallery) === container) return;
+      packedWidth.set(gallery, container);
+      const gap = parseFloat(getComputedStyle(gallery).rowGap) || 0;
+      const shots = [...gallery.querySelectorAll(".shot")];
+      shots.forEach((shot) => gallery.appendChild(shot));
+      gallery.querySelectorAll(".grow").forEach((row) => row.remove());
+      const visible = shots.filter((shot) => !shot.hidden);
+      const featured = visible.filter((shot) => shot.classList.contains("featured"));
+      const rest = visible.filter((shot) => !shot.classList.contains("featured"));
+      const lines = [];
+      const per = container < 560 ? 1 : 2;
+      for (let i = 0; i < featured.length; i += per) lines.push(featured.slice(i, i + per));
+      const target = container < 560 ? 220 : Math.min(300, Math.max(180, container / 4.6));
+      lines.push(...pack(rest, container, gap, target));
+      const full = lines.reduce((max, line) => Math.max(max, line.length), 0);
+      lines.forEach((line) => {
+        const row = document.createElement("div");
+        row.className = "grow";
+        line.forEach((shot) => row.appendChild(shot));
+        gallery.appendChild(row);
+        const fill = (container - gap * (line.length - 1)) / sumAr(line);
+        const featuredRow = line.some((shot) => shot.classList.contains("featured"));
+        const capSingle = featuredRow && line.length === 1 && container >= 560 && fill > 640;
+        const capTail = !featuredRow && line.length < full && lines.length > 1 && fill > target * 1.25;
+        placeRow(line, container, gap, capSingle ? 640 : capTail ? target : fill);
+      });
+    });
+  }
+  function sumAr(row) {
+    return row.reduce((sum, shot) => sum + Number(shot.dataset.ar), 0);
+  }
+  function placeRow(row, container, gap, height) {
+    if (!row.length) return;
+    const fill = (container - gap * (row.length - 1)) / sumAr(row);
+    const h = Math.min(fill, height);
+    const stretch = Math.abs(h - fill) < 0.5;
+    const px = Math.max(1, Math.round(h));
+    let used = 0;
+    row.forEach((shot, i) => {
+      const width = stretch && i === row.length - 1
+        ? Math.max(1, container - gap * (row.length - 1) - used)
+        : Math.max(1, Math.round(px * Number(shot.dataset.ar)));
+      used += width;
+      shot.style.flex = "0 0 auto";
+      shot.style.width = width + "px";
+      shot.style.height = px + "px";
+    });
+  }
+  function pack(items, container, gap, target) {
+    const rows = [];
+    let row = [];
+    let aspect = 0;
+    items.forEach((shot) => {
+      const ar = Number(shot.dataset.ar);
+      const width = (aspect + ar) * target + gap * row.length;
+      if (row.length && width > container + 1) {
+        rows.push(row);
+        row = [];
+        aspect = 0;
+      }
+      row.push(shot);
+      aspect += ar;
+    });
+    if (row.length) rows.push(row);
+    if (rows.length > 1 && rows.at(-1).length < rows.at(-2).length) {
+      const merged = rows.at(-2).concat(rows.at(-1));
+      const mergedH = (container - gap * (merged.length - 1)) / sumAr(merged);
+      if (mergedH >= 150) rows.splice(-2, 2, merged);
+    }
+    return rows;
+  }
+
+  const filters = document.querySelector(".filters");
+  const lightbox = document.querySelector(".lightbox");
+  if (document.querySelector(".gallery")) {
+    layoutGalleries(true);
+    if ("ResizeObserver" in window) {
+      let frame = 0;
+      const relayout = () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => layoutGalleries(false));
+      };
+      document.querySelectorAll(".gallery").forEach((gallery) => new ResizeObserver(relayout).observe(gallery));
+    }
+  }
+  if (filters && lightbox) {
+    const shots = () => [...document.querySelectorAll(".shot")].filter((shot) => !shot.hidden);
+    let index = 0;
+    const img = lightbox.querySelector("#lb-img");
+    const cap = lightbox.querySelector("#lb-cap");
+    const credit = lightbox.querySelector("#lb-credit");
+    function show(i) {
+      const items = shots();
+      if (!items.length) return;
+      index = (i + items.length) % items.length;
+      const shot = items[index];
+      img.src = shot.dataset.full;
+      img.width = shot.dataset.w;
+      img.height = shot.dataset.h;
+      img.alt = shot.dataset.cap;
+      cap.textContent = shot.dataset.cap;
+      credit.textContent = shot.dataset.credit;
+    }
+    function openAt(shot) {
+      const items = shots();
+      show(items.indexOf(shot));
+      lightbox.showModal();
+      lightbox.querySelector(".lb-close").focus();
+    }
+    document.querySelectorAll(".shot-open").forEach((button) => {
+      button.addEventListener("click", () => openAt(button.closest(".shot")));
+    });
+    lightbox.querySelector(".lb-close").addEventListener("click", () => lightbox.close());
+    lightbox.querySelector(".lb-prev").addEventListener("click", () => show(index - 1));
+    lightbox.querySelector(".lb-next").addEventListener("click", () => show(index + 1));
+    lightbox.addEventListener("cancel", (event) => { event.preventDefault(); lightbox.close(); });
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") { event.preventDefault(); show(index - 1); }
+      else if (event.key === "ArrowRight") { event.preventDefault(); show(index + 1); }
+      else if (event.key === "Tab") {
+        const nodes = [...lightbox.querySelectorAll("button")];
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    let touchX = 0;
+    lightbox.addEventListener("touchstart", (event) => { touchX = event.changedTouches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", (event) => {
+      const dx = event.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-filter]");
+      if (!button) return;
+      const filter = button.dataset.filter;
+      filters.querySelectorAll("button").forEach((item) => item.setAttribute("aria-pressed", item === button ? "true" : "false"));
+      document.querySelectorAll(".gallery").forEach((gallery) => {
+        let shown = 0;
+        gallery.querySelectorAll(".shot").forEach((shot) => {
+          const cars = (shot.dataset.cars || "").split(/\s+/);
+          const keep = filter === "all" || cars.includes(filter);
+          shot.hidden = !keep;
+          if (keep) shown += 1;
+        });
+        const note = gallery.nextElementSibling;
+        if (note && note.classList.contains("none-photos")) note.hidden = shown !== 0;
+      });
+      layoutGalleries(true);
+    });
+  }
+
   const root = document.querySelector(".dash");
   if (root && "ResizeObserver" in window) {
     let frame = 0;

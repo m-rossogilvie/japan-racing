@@ -1,0 +1,1832 @@
+{
+ "generated": "2026-12-16",
+ "album": {
+  "url": "https://photos.app.goo.gl/18HmAD8fUdYBcM3d9",
+  "title": "26-12 Japan - Suzuka",
+  "owner": "Filip Zahradnik",
+  "camera": "OM Digital Solutions OM-5",
+  "photos_in_album": 52,
+  "exif_copyright": "(c) Filip Zahradnik"
+ },
+ "notes": [
+  "GPS and all other EXIF stripped; only Artist, Copyright and DateTimeOriginal written",
+  "Filip originals are 2560x1920 Lightroom exports, so the 2400 size is close to full resolution",
+  "Fuji R05 is a phone screenshot, so its sizes are smaller than nominal",
+  "Japanese captions are drafts for the Japanese Localisation bot to review",
+  "People are not named in Suzuka captions; identities unconfirmed"
+ ],
+ "photos": [
+  {
+   "id": "szf-01",
+   "source": "F01.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:10:43+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "#214 VITA-01 in the garage before the race",
+   "caption_ja_draft": "決勝前、ガレージで待機する#214 VITA-01",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-01-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-01-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-01-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-02",
+   "source": "F02.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:10:55+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "Rain on the shinko1 rear wing",
+   "caption_ja_draft": "雨粒が残るshinko1のリアウイング",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-02-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-02-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-02-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-03",
+   "source": "F03.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:11:06+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "shinko1 livery detail on the #214 VITA-01",
+   "caption_ja_draft": "#214 VITA-01のshinko1カラーリング",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-03-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-03-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-03-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-04",
+   "source": "F05.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:11:33+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Team mates clowning around at the #213 garage",
+   "caption_ja_draft": "#213のガレージで仲間たちと記念撮影",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-04-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-04-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-04-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-05",
+   "source": "F06.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:12:33+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "v.Granz cockpit display before start-up",
+   "caption_ja_draft": "始動前のv.Granzコックピットディスプレイ",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-05-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-05-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-05-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-06",
+   "source": "F07.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:12:46+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz ready in the Circuit Orange Racing garage",
+   "caption_ja_draft": "Circuit Orange Racingのガレージで準備が整った#213 v.Granz",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-06-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-06-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-06-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-07",
+   "source": "F10.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:14:40+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "shinko1 logo on the #214 nose",
+   "caption_ja_draft": "#214のノーズに入ったshinko1ロゴ",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-07-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-07-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-07-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-08",
+   "source": "F11.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:15:15+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "#214 VITA-01 head-on in the garage",
+   "caption_ja_draft": "ガレージ内の#214 VITA-01を正面から",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-08-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-08-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-08-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-09",
+   "source": "F12.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:15:39+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "Crew prepping the #214 VITA-01",
+   "caption_ja_draft": "#214 VITA-01の準備を進めるクルー",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-09-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-09-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-09-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-10",
+   "source": "F13.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:15:45+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "214"
+   ],
+   "caption_en": "#214 VITA-01 in shinko1 colours",
+   "caption_ja_draft": "shinko1カラーの#214 VITA-01",
+   "featured": true,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-10-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-10-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-10-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-11",
+   "source": "F15.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:17:09+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Thumbs up beside the #213 v.Granz",
+   "caption_ja_draft": "#213 v.Granzの横でサムズアップ",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-11-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-11-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-11-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-12",
+   "source": "F16.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:17:23+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "team"
+   ],
+   "caption_en": "Team room during the Suzuka Final weekend",
+   "caption_ja_draft": "鈴鹿ファイナル期間中のチームルーム",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-12-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-12-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-12-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-13",
+   "source": "F17.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:37:22+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Suzuka main straight and the Ferris wheel",
+   "caption_ja_draft": "鈴鹿サーキットのメインストレートと観覧車",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-13-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-13-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-13-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-14",
+   "source": "F18.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:42:09+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Looking out over the main grandstand",
+   "caption_ja_draft": "メインスタンドを見渡す",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-14-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-14-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-14-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-15",
+   "source": "F19.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:45:09+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Rain in the paddock",
+   "caption_ja_draft": "雨のパドック",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-15-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-15-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-15-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-16",
+   "source": "F20.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:54:49+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Driver heading to the garage under an umbrella",
+   "caption_ja_draft": "傘を差してガレージへ向かうドライバー",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-16-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-16-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-16-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-17",
+   "source": "F21.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:57:29+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Garage row in the pit building",
+   "caption_ja_draft": "ピットビルのガレージ",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-17-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-17-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-17-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-18",
+   "source": "F22.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T10:59:24+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Marshals in the pit lane",
+   "caption_ja_draft": "ピットレーンのオフィシャル",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-18-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-18-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-18-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-19",
+   "source": "F23.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:00:54+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Rain poncho on at the #213 garage",
+   "caption_ja_draft": "#213のガレージでレインポンチョ姿",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-19-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-19-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-19-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-20",
+   "source": "F24.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:07:09+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz in the garage",
+   "caption_ja_draft": "ガレージ内の#213 v.Granz",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-20-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-20-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-20-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-21",
+   "source": "F25.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:08:25+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Balaclava on before the race",
+   "caption_ja_draft": "決勝前、バラクラバを装着",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-21-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-21-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-21-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-22",
+   "source": "F26.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:08:46+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Helmet on and ready to go",
+   "caption_ja_draft": "ヘルメットを被り準備完了",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-22-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-22-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-22-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-23",
+   "source": "F27.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:10:17+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Crew working on the #213 v.Granz",
+   "caption_ja_draft": "#213 v.Granzを整備するクルー",
+   "featured": true,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-23-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-23-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-23-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-24",
+   "source": "F28.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:11:27+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Driver strapped into #213 with the crew around",
+   "caption_ja_draft": "クルーに囲まれ#213に乗り込むドライバー",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-24-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-24-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-24-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-25",
+   "source": "F29.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:12:16+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 waiting in garage 34",
+   "caption_ja_draft": "34番ガレージで待機する#213",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-25-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-25-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-25-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-26",
+   "source": "F30.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:12:25+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Crew and #213 ready to roll out",
+   "caption_ja_draft": "コースインを待つ#213とクルー",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-26-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-26-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-26-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-27",
+   "source": "F31.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:20:21+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz in the wet pit lane",
+   "caption_ja_draft": "雨のピットレーンを進む#213 v.Granz",
+   "featured": true,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-27-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-27-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-27-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-28",
+   "source": "F32.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:21:18+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 on the wet grid",
+   "caption_ja_draft": "ウェットのグリッドに並ぶ#213",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-28-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-28-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-28-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-29",
+   "source": "F33.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:21:21+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Umbrellas up on the grid for #213",
+   "caption_ja_draft": "グリッドで傘を差す#213のクルー",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-29-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-29-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-29-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-30",
+   "source": "F34.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:26:40+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Grid walk in the rain at Suzuka",
+   "caption_ja_draft": "雨の鈴鹿、グリッドの様子",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-30-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-30-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-30-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-31",
+   "source": "F35.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:26:56+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz on the grid, driver aboard",
+   "caption_ja_draft": "ドライバーが乗り込みグリッドに着く#213 v.Granz",
+   "featured": true,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-31-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-31-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-31-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-32",
+   "source": "F36.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:32:49+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Through the paddock tunnel",
+   "caption_ja_draft": "パドックトンネルを抜けて",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-32-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-32-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-32-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-33",
+   "source": "F37.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:34:32+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "The field in the wet",
+   "caption_ja_draft": "ウェットコンディションを走る車列",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-33-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-33-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-33-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-34",
+   "source": "F38.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:34:50+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz on track in the rain",
+   "caption_ja_draft": "雨のコースを走る#213 v.Granz",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-34-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-34-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-34-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-35",
+   "source": "F40.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:44:09+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz through the corner",
+   "caption_ja_draft": "コーナーを駆け抜ける#213 v.Granz",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-35-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-35-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-35-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-36",
+   "source": "F42.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:46:45+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz on the kerb in the wet",
+   "caption_ja_draft": "ウェット路面で縁石をかすめる#213 v.Granz",
+   "featured": true,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-36-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-36-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-36-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-37",
+   "source": "F44.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:49:25+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz throwing up spray",
+   "caption_ja_draft": "水しぶきを上げる#213 v.Granz",
+   "featured": true,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-37-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-37-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-37-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-38",
+   "source": "F45.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:55:10+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "VITA pack in the rain",
+   "caption_ja_draft": "雨の中を走るVITAの集団",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-38-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-38-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-38-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-39",
+   "source": "F46.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:55:14+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "v.Granz battle in the wet",
+   "caption_ja_draft": "ウェットでのv.Granzバトル",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-39-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-39-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-39-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-40",
+   "source": "F48.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:55:16+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "v.Granz train through the corner",
+   "caption_ja_draft": "コーナーを連なって走るv.Granz",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-40-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-40-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-40-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-41",
+   "source": "F51.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:58:05+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Marshals clearing the track",
+   "caption_ja_draft": "コースを清掃するオフィシャル",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-41-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-41-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-41-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "szf-42",
+   "source": "F52.jpg (Filip album)",
+   "event": "suzuka-final-2026-12",
+   "event_name_en": "Suzuka Final",
+   "event_name_ja": "鈴鹿ファイナル",
+   "circuit": "Suzuka Circuit",
+   "date_taken": "2026-12-06T11:58:17+09:00",
+   "credit": "Photo: Filip Zahradnik",
+   "credit_ja": "撮影：Filip Zahradnik",
+   "cars": [],
+   "caption_en": "Spectators in the rain",
+   "caption_ja_draft": "雨の中で観戦する観客",
+   "featured": false,
+   "original_size": [
+    2560,
+    1920
+   ],
+   "files": {
+    "2400": {
+     "file": "suzuka-final-2026-12/szf-42-2400.webp",
+     "width": 2400,
+     "height": 1800
+    },
+    "1200": {
+     "file": "suzuka-final-2026-12/szf-42-1200.webp",
+     "width": 1200,
+     "height": 900
+    },
+    "600": {
+     "file": "suzuka-final-2026-12/szf-42-600.webp",
+     "width": 600,
+     "height": 450
+    }
+   }
+  },
+  {
+   "id": "fuji4-01",
+   "source": "R01.jpg (Ross attachment)",
+   "event": "fuji-mec120-rd4-2026-12",
+   "event_name_en": "MEC120 Rd.4 Fuji",
+   "event_name_ja": "MEC120 第4戦 富士",
+   "circuit": "Fuji Speedway",
+   "date_taken": "2026-12-12T08:54:45+09:00",
+   "credit": "Photo: Ross Ogilvie",
+   "credit_ja": "撮影：Ross Ogilvie",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "#213 v.Granz under the driver board: Haruto Miyake / Ross Ogilvie",
+   "caption_ja_draft": "ドライバーボード「三宅 陽大 / Ross Ogilvie」の下で待機する#213 v.Granz",
+   "featured": true,
+   "original_size": [
+    4284,
+    5712
+   ],
+   "files": {
+    "2400": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-01-2400.webp",
+     "width": 1800,
+     "height": 2400
+    },
+    "1200": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-01-1200.webp",
+     "width": 900,
+     "height": 1200
+    },
+    "800": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-01-800.webp",
+     "width": 800,
+     "height": 1067
+    },
+    "600": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-01-600.webp",
+     "width": 450,
+     "height": 600
+    }
+   }
+  },
+  {
+   "id": "fuji4-02",
+   "source": "R02.jpg (Ross attachment)",
+   "event": "fuji-mec120-rd4-2026-12",
+   "event_name_en": "MEC120 Rd.4 Fuji",
+   "event_name_ja": "MEC120 第4戦 富士",
+   "circuit": "Fuji Speedway",
+   "date_taken": "2026-12-12T08:55:03+09:00",
+   "credit": "Photo: Ross Ogilvie",
+   "credit_ja": "撮影：Ross Ogilvie",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Ross Ogilvie putting on his helmet beside #213",
+   "caption_ja_draft": "#213の横でヘルメットを被るRoss Ogilvie",
+   "featured": true,
+   "original_size": [
+    4284,
+    5712
+   ],
+   "files": {
+    "2400": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-02-2400.webp",
+     "width": 1800,
+     "height": 2400
+    },
+    "1200": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-02-1200.webp",
+     "width": 900,
+     "height": 1200
+    },
+    "600": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-02-600.webp",
+     "width": 450,
+     "height": 600
+    }
+   }
+  },
+  {
+   "id": "fuji4-03",
+   "source": "R03.jpg (Ross attachment)",
+   "event": "fuji-mec120-rd4-2026-12",
+   "event_name_en": "MEC120 Rd.4 Fuji",
+   "event_name_ja": "MEC120 第4戦 富士",
+   "circuit": "Fuji Speedway",
+   "date_taken": "2026-12-12T08:58:08+09:00",
+   "credit": "Photo: Ross Ogilvie",
+   "credit_ja": "撮影：Ross Ogilvie",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Haruto Miyake in the #213 cockpit with the crew",
+   "caption_ja_draft": "クルーとともに#213のコックピットに座る三宅陽大",
+   "featured": false,
+   "original_size": [
+    4284,
+    5712
+   ],
+   "files": {
+    "2400": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-03-2400.webp",
+     "width": 1800,
+     "height": 2400
+    },
+    "1200": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-03-1200.webp",
+     "width": 900,
+     "height": 1200
+    },
+    "600": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-03-600.webp",
+     "width": 450,
+     "height": 600
+    }
+   }
+  },
+  {
+   "id": "fuji4-04",
+   "source": "R04.jpg (Ross attachment)",
+   "event": "fuji-mec120-rd4-2026-12",
+   "event_name_en": "MEC120 Rd.4 Fuji",
+   "event_name_ja": "MEC120 第4戦 富士",
+   "circuit": "Fuji Speedway",
+   "date_taken": "2026-12-12T10:12:00+09:00",
+   "credit": "Photo: Ross Ogilvie",
+   "credit_ja": "撮影：Ross Ogilvie",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Mechanic on the front-left hub after the bearing failure in qualifying",
+   "caption_ja_draft": "予選でのベアリングトラブル後、左フロントハブを整備するメカニック",
+   "featured": false,
+   "original_size": [
+    4284,
+    5712
+   ],
+   "files": {
+    "2400": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-04-2400.webp",
+     "width": 1800,
+     "height": 2400
+    },
+    "1200": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-04-1200.webp",
+     "width": 900,
+     "height": 1200
+    },
+    "600": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-04-600.webp",
+     "width": 450,
+     "height": 600
+    }
+   }
+  },
+  {
+   "id": "fuji4-05",
+   "source": "R05.png (Ross attachment)",
+   "event": "fuji-mec120-rd4-2026-12",
+   "event_name_en": "MEC120 Rd.4 Fuji",
+   "event_name_ja": "MEC120 第4戦 富士",
+   "circuit": "Fuji Speedway",
+   "date_taken": null,
+   "credit": "Photo: Ross Ogilvie",
+   "credit_ja": "撮影：Ross Ogilvie",
+   "cars": [
+    "213"
+   ],
+   "caption_en": "Engine work in the Fuji garage",
+   "caption_ja_draft": "富士のガレージでのエンジン作業",
+   "featured": false,
+   "original_size": [
+    1206,
+    2144
+   ],
+   "files": {
+    "2400": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-05-2400.webp",
+     "width": 1206,
+     "height": 2144
+    },
+    "1200": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-05-1200.webp",
+     "width": 675,
+     "height": 1200
+    },
+    "600": {
+     "file": "fuji-mec120-rd4-2026-12/fuji4-05-600.webp",
+     "width": 337,
+     "height": 600
+    }
+   },
+   "note": "phone screenshot; cropped black bars top 239px / bottom 239px; no original capture date"
+  }
+ ],
+ "dropped": [
+  {
+   "source": "F04.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "near-duplicate of F05"
+  },
+  {
+   "source": "F08.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "duplicate of F07"
+  },
+  {
+   "source": "F09.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "near-duplicate of F03"
+  },
+  {
+   "source": "F14.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "duplicate of F15 (F15 kept)"
+  },
+  {
+   "source": "F39.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "car tiny and partly out of frame"
+  },
+  {
+   "source": "F41.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "distant, car very small"
+  },
+  {
+   "source": "F43.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "near-duplicate of F42/F44 sequence"
+  },
+  {
+   "source": "F47.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "burst duplicate of F48"
+  },
+  {
+   "source": "F49.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "empty scene, weak"
+  },
+  {
+   "source": "F50.jpg",
+   "event": "suzuka-final-2026-12",
+   "reason": "duplicate of F51"
+  }
+ ]
+}
