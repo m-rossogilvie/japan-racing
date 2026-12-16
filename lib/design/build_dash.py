@@ -347,7 +347,11 @@ def dash(R, fam, group, car=None):
     c_start,c_fin=placement(fcls)
     def pos_sub(n):
         return T("P{n} in class").format(n=n) if n else ""
-    stints=" · ".join(f'{E(drv_name(a))} {T("{n} laps").format(n=b)}' for a,b,c in (focus_row.get("drivers") or []) if b) or "—"
+    stint_bits=[]
+    for a,b,c in (focus_row.get("drivers") or []):
+        if not b: continue
+        stint_bits.append(f'<span class="stint"><span class="who">{E(drv_name(a))}</span><span class="s">{T("{n} laps").format(n=b)}</span></span>')
+    stints="".join(stint_bits) or "—"
     avg=focus_row.get("avgLapSec_derived")
     avg_v=fmt(avg) if avg else "—"
     best_v=fmt(best(focus_row)) if best(focus_row) else "—"
@@ -361,24 +365,21 @@ def dash(R, fam, group, car=None):
         bits.append(T("Charts are showing {view}. This car ran in {cls}.").format(view=view, cls=E(focus_row["cls"])))
     chip="chip213" if focus==213 else "chip-focus"
     finish_v=(f"P{g_fin}" if focus_row.get("classified") and g_fin else T("Not classified"))
-    def tile(label, value, sub=""):
+    def tile(label, value, sub="", kind="", raw=False):
         sub_html=f'<span class="s">{sub}</span>' if sub else ""
-        return f'<div class="tile"><p class="k">{T(label)}</p><span class="v">{value}</span>{sub_html}</div>'
+        body=value if raw else f'<span class="v">{value}</span>{sub_html}'
+        return f'<div class="tile {kind}"><p class="k">{T(label)}</p>{body}</div>'
     card=f'''<section class="focus-card" aria-live="polite" aria-labelledby="focus-h"><div class="focus-head"><h2 id="focus-h"><span class="{chip}">#{focus}</span> <span lang="ja">{E(focus_row["team"])}</span></h2></div>
 <div class="focus-stats">
-<div class="focus-row main">
-{tile("Finish", finish_v, pos_sub(c_fin))}
-{tile("Start", f"P{g_start}" if g_start else "—", pos_sub(c_start))}
-{tile("Laps", focus_row.get("laps","—"))}
-{tile("Best lap", best_v)}
-{tile("Average lap", avg_v, "†")}
-</div>
-<div class="focus-row sub">
-{tile("Status", T("Classified") if focus_row.get("classified") else T("Not classified"))}
-{tile("Stints", stints)}
-{tile("Pit stops", "—")}
-{tile("Penalties", pen_v)}
-</div>
+{tile("Finish", finish_v, pos_sub(c_fin), "finish")}
+{tile("Start", f"P{g_start}" if g_start else "—", pos_sub(c_start), "start")}
+{tile("Laps", focus_row.get("laps","—"), "", "laps")}
+{tile("Best lap", best_v, "", "best")}
+{tile("Average lap", avg_v, "†", "avg")}
+{tile("Status", T("Classified") if focus_row.get("classified") else T("Not classified"), "", "status")}
+{tile("Stints", stints, "", "stints", stints!="—")}
+{tile("Pit stops", "—", "", "pits")}
+{tile("Penalties", pen_v, "", "pens")}
 </div>
 <p class="focus-foot">{" ".join(bits)}</p></section>'''
     body=hero(R)+bar+f'''<div class="dash{' mode-ink' if ink else ''}{' focus-on' if chart_focus else ''}"><div class="container grid">
