@@ -55,7 +55,7 @@ def load(r):
     return d
 for r in ROUNDS: r["d"]=load(r)
 
-NAV=[("Home","/"),("Races","/races"),("Season","/season"),("Drivers","/drivers"),("About","/about")]
+NAV=[("Home","/"),("Races","/races"),("2027 Race Schedule","/schedule"),("Season","/season"),("Drivers","/drivers"),("About","/about")]
 def href(path):
     return ("/ja"+path) if LANG=="ja" and path!="/" else ("/ja" if LANG=="ja" and path=="/" else path)
 def other_lang(path):
@@ -82,7 +82,7 @@ def header(cur, path="/"):
 def footer(path="/"):
     return f'''<footer class="site-footer inverse"><div class="container grid">
  <div class="f-brand"><img src="/brand/option-b-compact.svg" alt="Shinkō1 Racing" width="190" height="36"><p>{T("Car #213 · West Racing v.Granz · MEC120 Japan 2026.")}<br>{T("The past informs, refines, and builds our future.")}</p></div>
- <div class="f-col"><h2>{T("Season")}</h2><ul><li><a href="{href("/races")}">{T("All races")}</a></li><li><a href="{href("/season")}">{T("Season summary")}</a></li><li><a href="{href("/drivers")}">{T("Drivers")}</a></li></ul></div>
+ <div class="f-col"><h2>{T("Season")}</h2><ul><li><a href="{href("/races")}">{T("All races")}</a></li><li><a href="{href("/schedule")}">{T("2027 Race Schedule")}</a></li><li><a href="{href("/season")}">{T("Season summary")}</a></li><li><a href="{href("/drivers")}">{T("Drivers")}</a></li></ul></div>
  <div class="f-col"><h2>{T("Sources")}</h2><ul><li><a href="https://www.fsw.tv/motorsports/result/race2026.html">{T("Official results (fsw.tv)")}</a></li><li><a href="{other_lang(path)}">{T("日本語") if LANG=="en" else "English"}</a></li><li><a href="{href("/about")}">{T("About the team")}</a></li></ul></div>
  <p class="legal">{T("© 2026 Shinkō1. Results from official timing sheets; derived figures are marked.")}</p>
 </div></footer>'''

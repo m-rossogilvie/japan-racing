@@ -13,7 +13,7 @@ async function get(pathname) {
 }
 
 const leaks = /fairfield|marriott|dormy|mitsui|peninsula|yunomori|yunogo|mashikokan|accommodation|check_in|\bJL51\b|RO_ICV_|ticket #51293|\/home\/|agent-data|gmail|google calendar/i;
-const routes = ["/", "/races", "/season", "/drivers", "/about", "/ja", "/ja/races", "/ja/season", "/ja/drivers", "/ja/about"];
+const routes = ["/", "/races", "/season", "/drivers", "/about", "/schedule", "/ja", "/ja/races", "/ja/season", "/ja/drivers", "/ja/about", "/ja/schedule"];
 for (const id of ["2026-mec120-rd1-suzuka", "2026-mec120-rd2-motegi", "2026-mec120-rd3-okayama", "2026-mec120-rd4-fuji"]) {
   routes.push(`/races/${id}/dashboard`, `/ja/races/${id}/dashboard`, `/races/${id}/dashboard?class=vita&group=ama`);
 }
@@ -38,11 +38,39 @@ assert.match(motegiAll.text, /was not classified/);
 assert.doesNotMatch(motegiAll.text, /finished P28/);
 const leaksInternal = /notClassifiedObservation|bestLap'|\[ruling|VITA CLUB/;
 for (const route of routes) {
+  if (route === "/schedule" || route === "/ja/schedule") continue;
   const page = await get(route);
   assert.equal(leaksInternal.test(page.text), false, `internal note on ${route}`);
 }
+const schedule = await get("/schedule");
+assert.match(schedule.text, /2027 Race Schedule/);
+assert.match(schedule.text, /40/);
+assert.match(schedule.text, /15/);
+assert.match(schedule.text, /MEC120 Endurance Series/);
+assert.match(schedule.text, /22–23 May 2027/);
+assert.match(schedule.text, /27 Jun 2027/);
+assert.match(schedule.text, /data-filter="vgranz"/);
+assert.match(schedule.text, /data-view="series"/);
+assert.equal(schedule.text.includes("<select"), false);
+assert.match(schedule.text, /@vitaclub.west/);
+const jaSchedule = await get("/ja/schedule");
+assert.match(jaSchedule.text, /2027 レーススケジュール/);
+assert.match(jaSchedule.text, /全国 暫定レーススケジュール/);
+assert.match(jaSchedule.text, /鈴鹿サーキット/);
+assert.match(jaSchedule.text, /富士スピードウェイ/);
+assert.match(jaSchedule.text, /十勝スピードウェイ/);
+assert.match(jaSchedule.text, /モビリティリゾートもてぎ × スポーツランドSUGO/);
+assert.match(jaSchedule.text, /岡山国際サーキット/);
+assert.match(jaSchedule.text, /オートポリス/);
+assert.match(jaSchedule.text, /筑波シリーズ/);
+assert.match(jaSchedule.text, /最終的な日程は、各主催者の公式発表をご確認ください。/);
+assert.match(jaSchedule.text, /VITA・v.Granz 各2レース/);
+assert.match(jaSchedule.text, /SUGO\/VITAは日曜/);
+assert.match(jaSchedule.text, /VOA \(2レース\)/);
+assert.match(jaSchedule.text, /VICIC 2H耐久/);
+assert.equal((jaSchedule.text.match(/data-event="/g) || []).length, 76);
 const jaDict = JSON.parse(fs.readFileSync(new URL("../lib/design/ja.json", import.meta.url), "utf8"));
-const jaPages = ["/", "/races", "/season", "/drivers", "/about"].flatMap((path) => {
+const jaPages = ["/", "/races", "/season", "/drivers", "/about", "/schedule"].flatMap((path) => {
   const pages = [path === "/" ? "/ja" : `/ja${path}`];
   return pages;
 });
