@@ -26,6 +26,7 @@ const PAGES = {
   "/drivers": "drivers",
   "/drivers/profile": "drivers",
   "/about": "about",
+  "/schedule": "schedule",
   "/races/weekend": "races",
 };
 

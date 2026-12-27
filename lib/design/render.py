@@ -4,6 +4,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import build_common
 import build_pages
 import build_dash
+import build_schedule
 
 def main():
     req = json.loads(sys.argv[1])
@@ -19,6 +20,8 @@ def main():
         html = build_pages.drivers()
     elif page == "about":
         html = build_pages.about()
+    elif page == "schedule":
+        html = build_schedule.schedule()
     elif page == "dash":
         race = req.get("race")
         R = next(r for r in build_common.ROUNDS if build_common.RACE_ID[r["key"]] == race or r["key"] == race)

@@ -2,7 +2,7 @@
 
 The season sheet for Ross Ogilvie's 2026 Japan motor-racing year. Car **213**, West Racing v.Granz, entered by Circuit Orange Racing. Sprint rounds in the v.Granz Champion Cup meetings, and MEC120 endurance races with Kyle Wynne where he is named.
 
-The site is a small Node server. It reads `data/season.json` for the season and `data/results.json` for the official classifications. No build step. English is at `/`. Japanese is at `/ja/…`. Kyle Wynne's VITA page is `/kyle-wynne`.
+The site is a small Node server. It reads `data/season.json` for the season and `data/results.json` for the official classifications. No build step. English is at `/`. Japanese is at `/ja/…`. Kyle Wynne's VITA page is `/kyle-wynne`. The 2027 provisional national calendar is `/schedule` and `/ja/schedule`, from `data/schedule-2027.json`.
 
 ## Run
 
